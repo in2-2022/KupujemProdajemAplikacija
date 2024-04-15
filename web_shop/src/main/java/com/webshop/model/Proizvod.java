@@ -6,6 +6,10 @@ import java.time.LocalDate;
 
 import jakarta.persistence.*;
 
+import java.util.HashSet;
+import java.util.Set;
+
+
 @Entity
 @Table(name="proizvod")
 public class Proizvod implements Serializable {
@@ -42,13 +46,13 @@ public class Proizvod implements Serializable {
     private LocalDate datum_objavljivanja;
 
     //jedan proizvod moze da ima vise ponuda
-    /*  @OneToMany(fetch = FetchType.EAGER, cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(fetch = FetchType.EAGER, cascade = CascadeType.ALL, orphanRemoval = true)
     @Column(name="ponude")
-    private Set<Ponuda> ponude = new HashSet<>();   */
+    private Set<Ponuda> ponude = new HashSet<>();
 
-     /*   @ManyToOne(fetch = FetchType.EAGER, cascade = CascadeType.ALL)   //jedan prodavac prodaje vise proizvoda
+    @ManyToOne(fetch = FetchType.EAGER, cascade = CascadeType.ALL)   //jedan prodavac prodaje vise proizvoda
     @JoinColumn(name = "prodavacId", referencedColumnName = "id")
-    protected Prodavac prodavac = new Prodavac();    */
+    protected Prodavac prodavac = new Prodavac();
 
     @Column
     private boolean recenzija_kupac;
@@ -59,7 +63,7 @@ public class Proizvod implements Serializable {
     @Column
     private boolean prodat;
 
- /*   public Proizvod(long id, String naziv, String opis, URL slika, double cena, Tip_prodaje tip_prodaje, LocalDate datum_objavljivanja, Prodavac prodavac, boolean prodat) {
+   public Proizvod(long id, String naziv, String opis, URL slika, double cena, Tip_prodaje tip_prodaje, LocalDate datum_objavljivanja, Prodavac prodavac, boolean prodat) {
         this.id = id;
         this.naziv = naziv;
         this.opis = opis;
@@ -69,7 +73,7 @@ public class Proizvod implements Serializable {
         this.datum_objavljivanja = datum_objavljivanja;
         this.prodavac = prodavac;
         this.prodat = prodat;
-    }  */
+    }
 
     public Proizvod() {}
 

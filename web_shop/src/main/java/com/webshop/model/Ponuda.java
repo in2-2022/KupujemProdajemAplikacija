@@ -16,15 +16,15 @@ public class Ponuda implements Serializable {
     private double cena;
 
     //jedan kupac dao jednu ponudu?
-  /*  @OneToOne(cascade = CascadeType.ALL)
+   @OneToOne(cascade = CascadeType.ALL)
     @JoinColumn(name = "kupacId", referencedColumnName = "id")
-    protected Korisnik kupac;  */
+    protected Korisnik kupac;
 
-/*    public Ponuda(long id, double cena, Korisnik kupac) {
+  public Ponuda(long id, double cena, Korisnik kupac) {
         this.id = id;
         this.cena = cena;
         this.kupac = kupac;
-    }  */
+    }
 
     public Ponuda() {}
 

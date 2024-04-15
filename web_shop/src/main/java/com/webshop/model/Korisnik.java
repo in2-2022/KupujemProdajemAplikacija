@@ -1,22 +1,26 @@
-package com.webshop;
+package com.webshop.model;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+
+import java.io.Serializable;
+import java.time.LocalDate;
+import java.net.URL;
 
 import jakarta.persistence.*;
 
-import java.io.Serializable;
-import java.net.URL;
-import java.time.LocalDate;
 
 @Entity
-@Table (name = "com.webshop.model.Korisnik")
-
+@Table(name = "korisnik")
 public class Korisnik implements Serializable {
 
     public enum Uloga {KUPAC, PRODAVAC, ADMINISTRATOR}
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    
-    private long id;
+    private Long id;
 
     @Column (nullable = false)
     protected String ime;
@@ -30,15 +34,17 @@ public class Korisnik implements Serializable {
     @Column(unique = true, nullable = false)
     protected String mail;
 
-
     @Column
-    protected int broj_telefona;
+    protected Long broj_telefona;
 
     @Column
     protected String lozinka;
 
     @Column
     protected LocalDate datum_rodjenja;
+
+    @Column(nullable = true)
+    protected URL profilna_slika;
 
     @Column
     protected  String opis;
@@ -50,12 +56,13 @@ public class Korisnik implements Serializable {
     @Column
     protected boolean blokiran;
 
-    @Column
-    protected URL profilna_slika;
+    public Korisnik() {
+    }
 
-    public Korisnik() {}
-
-    public Korisnik(String ime, String prezime, String korisnickoIme, String mail, int broj_telefona, String lozinka, LocalDate datum_rodjenja, String opis, Uloga uloga, boolean blokiran, URL profilna_slika) {
+    public Korisnik(Long id, String ime, String prezime, String korisnickoIme, String mail,
+                    Long broj_telefona, String lozinka, LocalDate datum_rodjenja, URL profilna_slika,
+                    String opis, Uloga uloga, boolean blokiran) {
+        this.id = id;
         this.ime = ime;
         this.prezime = prezime;
         this.korisnickoIme = korisnickoIme;
@@ -63,10 +70,14 @@ public class Korisnik implements Serializable {
         this.broj_telefona = broj_telefona;
         this.lozinka = lozinka;
         this.datum_rodjenja = datum_rodjenja;
+        this.profilna_slika = profilna_slika;
         this.opis = opis;
         this.uloga = uloga;
         this.blokiran = blokiran;
-        this.profilna_slika = profilna_slika;
+    }
+
+    public Long getId() {
+        return id;
     }
 
     public String getIme() {
@@ -85,7 +96,7 @@ public class Korisnik implements Serializable {
         return mail;
     }
 
-    public int getBroj_telefona() {
+    public Long getBroj_telefona() {
         return broj_telefona;
     }
 
@@ -95,6 +106,10 @@ public class Korisnik implements Serializable {
 
     public LocalDate getDatum_rodjenja() {
         return datum_rodjenja;
+    }
+
+    public URL getProfilna_slika() {
+        return profilna_slika;
     }
 
     public String getOpis() {
@@ -109,20 +124,8 @@ public class Korisnik implements Serializable {
         return blokiran;
     }
 
-    public URL getProfilna_slika() {
-        return profilna_slika;
-    }
-
-    public long getId() {
-        return id;
-    }
-
-    public void setId(long id) {
+    public void setId(Long id) {
         this.id = id;
-    }
-
-    public void setBlokiran(boolean blokiran) {
-        this.blokiran = blokiran;
     }
 
     public void setIme(String ime) {
@@ -141,7 +144,7 @@ public class Korisnik implements Serializable {
         this.mail = mail;
     }
 
-    public void setBroj_telefona(int broj_telefona) {
+    public void setBroj_telefona(Long broj_telefona) {
         this.broj_telefona = broj_telefona;
     }
 
@@ -153,6 +156,10 @@ public class Korisnik implements Serializable {
         this.datum_rodjenja = datum_rodjenja;
     }
 
+    public void setProfilna_slika(URL profilna_slika) {
+        this.profilna_slika = profilna_slika;
+    }
+
     public void setOpis(String opis) {
         this.opis = opis;
     }
@@ -161,10 +168,7 @@ public class Korisnik implements Serializable {
         this.uloga = uloga;
     }
 
-    public void setProfilna_slika(URL profilna_slika) {
-        this.profilna_slika = profilna_slika;
+    public void setBlokiran(boolean blokiran) {
+        this.blokiran = blokiran;
     }
 }
-
-
-

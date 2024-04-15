@@ -1,0 +1,94 @@
+package com.webshop.model;
+
+import jakarta.persistence.*;
+
+import java.io.Serializable;
+import java.time.LocalDate;
+import java.util.HashSet;
+import java.util.Set;
+
+@Entity
+@Table(name = "prijava_profila")
+public class Prijava_profila implements Serializable {
+
+    public enum Status {PODNETA, ODBIJENA, PRIHVACENA}
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column
+    private String razlog_prijave;
+
+    @Column
+    protected LocalDate datum_podnosenja_prijave;
+
+    //korisnik koji je podneo prijavu
+    //jedan korisnik, više prijava? ili Many to One
+    @ManyToOne(fetch = FetchType.EAGER, cascade = CascadeType.ALL)
+    @JoinColumn(name = "KorisnikId", referencedColumnName = "id")
+    private Korisnik novi_korisnik = new Korisnik();
+
+
+    //korisnik na koga se odnosi prijava
+    @OneToOne(cascade = CascadeType.ALL)
+    private Korisnik korisnik;
+
+
+    @Enumerated(EnumType.STRING)
+    @Column
+    protected Status status;
+
+    public Prijava_profila() {
+    }
+
+    public Prijava_profila(Long id, String razlog_prijave, LocalDate datum_podnosenja_prijave, Korisnik korisnik, Korisnik korisnik1, Status status) {
+        this.id = id;
+        this.razlog_prijave = razlog_prijave;
+        this.datum_podnosenja_prijave = datum_podnosenja_prijave;
+        this.korisnik = korisnik;
+        this.korisnik = korisnik1;
+        this.status = status;
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public String getRazlog_prijave() {
+        return razlog_prijave;
+    }
+
+    public LocalDate getDatum_podnosenja_prijave() {
+        return datum_podnosenja_prijave;
+    }
+
+    public Korisnik getKorisnik() {
+        return korisnik;
+    }
+
+    public Status getStatus() {
+        return status;
+    }
+
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public void setRazlog_prijave(String razlog_prijave) {
+        this.razlog_prijave = razlog_prijave;
+    }
+
+    public void setDatum_podnosenja_prijave(LocalDate datum_podnosenja_prijave) {
+        this.datum_podnosenja_prijave = datum_podnosenja_prijave;
+    }
+
+    public void setKorisnik(Korisnik korisnik) {
+        this.korisnik = korisnik;
+    }
+
+    public void setStatus(Status status) {
+        this.status = status;
+    }
+}

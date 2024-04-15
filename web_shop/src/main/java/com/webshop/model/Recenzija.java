@@ -22,18 +22,18 @@ public class Recenzija implements Serializable {
     private Date datum_recenzije;
 
     //jedan korisnik je ostavio jednu recenziju za proizvod?
- /*   @OneToOne(cascade = CascadeType.ALL)
+    @OneToOne(cascade = CascadeType.ALL)
     @JoinColumn(name = "korisnikId", referencedColumnName = "id")
-    protected Korisnik korisnik;  */
+    protected Korisnik korisnik;
 
 
-/*   public Recenzija(long id, double ocena, String komentar, Date datum_recenzije, Korisnik korisnik) {
+     public Recenzija(long id, double ocena, String komentar, Date datum_recenzije, Korisnik korisnik) {
         this.id = id;
         this.ocena = ocena;
         this.komentar = komentar;
         this.datum_recenzije = datum_recenzije;
         this.korisnik = korisnik;
-    }   */
+    }
 
     public Recenzija() {}
 
