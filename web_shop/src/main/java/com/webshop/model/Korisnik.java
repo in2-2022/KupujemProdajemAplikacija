@@ -1,4 +1,4 @@
-package com.example.Projekat_Web.entity;
+package com.webshop;
 
 import jakarta.persistence.*;
 
@@ -7,7 +7,7 @@ import java.net.URL;
 import java.time.LocalDate;
 
 @Entity
-@Table (name = "Korisnik")
+@Table (name = "com.webshop.model.Korisnik")
 
 public class Korisnik implements Serializable {
 
@@ -15,7 +15,7 @@ public class Korisnik implements Serializable {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-
+    
     private long id;
 
     @Column (nullable = false)

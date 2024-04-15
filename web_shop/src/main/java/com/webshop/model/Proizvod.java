@@ -1,0 +1,163 @@
+package com.webshop.model;
+
+import java.io.Serializable;
+import java.net.URL;
+import java.time.LocalDate;
+
+import jakarta.persistence.*;
+
+@Entity
+@Table(name="proizvod")
+public class Proizvod implements Serializable {
+
+    public enum  Tip_prodaje {FIKSNA_CENA, AUKCIJA}
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column
+    private long id;
+
+    @Column
+    private String naziv;
+
+    @Column
+    private String opis;
+
+    @Column
+    private URL slika;
+
+    //jedna kategorija ima vise proizvoda
+    @ManyToOne(fetch = FetchType.EAGER, cascade = CascadeType.ALL)
+    @JoinColumn(name = "kategorijaId", referencedColumnName = "id")
+    private Kategorija kategorija = new Kategorija();
+
+    @Column
+    private double cena;
+
+    @Enumerated(EnumType.STRING)
+    @Column
+    private Proizvod.Tip_prodaje tip_prodaje;
+
+    @Column
+    private LocalDate datum_objavljivanja;
+
+    //jedan proizvod moze da ima vise ponuda
+    /*  @OneToMany(fetch = FetchType.EAGER, cascade = CascadeType.ALL, orphanRemoval = true)
+    @Column(name="ponude")
+    private Set<Ponuda> ponude = new HashSet<>();   */
+
+     /*   @ManyToOne(fetch = FetchType.EAGER, cascade = CascadeType.ALL)   //jedan prodavac prodaje vise proizvoda
+    @JoinColumn(name = "prodavacId", referencedColumnName = "id")
+    protected Prodavac prodavac = new Prodavac();    */
+
+    @Column
+    private boolean recenzija_kupac;
+
+    @Column
+    private boolean recenzija_prodavac;
+
+    @Column
+    private boolean prodat;
+
+ /*   public Proizvod(long id, String naziv, String opis, URL slika, double cena, Tip_prodaje tip_prodaje, LocalDate datum_objavljivanja, Prodavac prodavac, boolean prodat) {
+        this.id = id;
+        this.naziv = naziv;
+        this.opis = opis;
+        this.slika = slika;
+        this.cena = cena;
+        this.tip_prodaje = tip_prodaje;
+        this.datum_objavljivanja = datum_objavljivanja;
+        this.prodavac = prodavac;
+        this.prodat = prodat;
+    }  */
+
+    public Proizvod() {}
+
+    public long getId() {
+        return id;
+    }
+
+    public void setId(long id) {
+        this.id = id;
+    }
+
+    public String getNaziv() {
+        return naziv;
+    }
+
+    public void setNaziv(String naziv) {
+        this.naziv = naziv;
+    }
+
+    public String getOpis() {
+        return opis;
+    }
+
+    public void setOpis(String opis) {
+        this.opis = opis;
+    }
+
+    public URL getSlika() {
+        return slika;
+    }
+
+    public void setSlika(URL slika) {
+        this.slika = slika;
+    }
+
+    public Kategorija getKategorija() {
+        return kategorija;
+    }
+
+    public void setKategorija(Kategorija kategorija) {
+        this.kategorija = kategorija;
+    }
+
+    public double getCena() {
+        return cena;
+    }
+
+    public void setCena(double cena) {
+        this.cena = cena;
+    }
+
+    public Tip_prodaje getTip_prodaje() {
+        return tip_prodaje;
+    }
+
+    public void setTip_prodaje(Tip_prodaje tip_prodaje) {
+        this.tip_prodaje = tip_prodaje;
+    }
+
+    public LocalDate getDatum_objavljivanja() {
+        return datum_objavljivanja;
+    }
+
+    public void setDatum_objavljivanja(LocalDate datum_objavljivanja) {
+        this.datum_objavljivanja = datum_objavljivanja;
+    }
+
+    public boolean isRecenzija_kupac() {
+        return recenzija_kupac;
+    }
+
+    public void setRecenzija_kupac(boolean recenzija_kupac) {
+        this.recenzija_kupac = recenzija_kupac;
+    }
+
+    public boolean isRecenzija_prodavac() {
+        return recenzija_prodavac;
+    }
+
+    public void setRecenzija_prodavac(boolean recenzija_prodavac) {
+        this.recenzija_prodavac = recenzija_prodavac;
+    }
+
+    public boolean isProdat() {
+        return prodat;
+    }
+
+    public void setProdat(boolean prodat) {
+        this.prodat = prodat;
+    }
+}
