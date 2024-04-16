@@ -62,11 +62,11 @@ public class Recenzija implements Serializable {
         this.komentar = komentar;
     }
 
-    public Date getDatum_recenzije() {
+    public Date getDatumRecenzije() {
         return datum_recenzije;
     }
 
-    public void setDatum_recenzije(Date datum_recenzije) {
+    public void setDatumRecenzije(Date datum_recenzije) {
         this.datum_recenzije = datum_recenzije;
     }
 }

@@ -1,31 +1,14 @@
-INSERT INTO COMPANY (name, address) VALUES ('FTN', 'Trg Dositeja Obradovića 6');
-
-INSERT INTO DEPARTMENT (name, company_id) VALUES ('Menadžment', 1);
-INSERT INTO DEPARTMENT (name, company_id) VALUES ('Računarski centar', 1);
-
-INSERT INTO EMPLOYEE (first_name, last_name, position, department_id) VALUES ('Aleksandar', 'Aleksić', 'radnik', 1);
-INSERT INTO EMPLOYEE (first_name, last_name, position, department_id) VALUES ('Milica', 'Milić', 'menadžer', 1);
-INSERT INTO EMPLOYEE (first_name, last_name, position, department_id) VALUES ('Slavica', 'Slavić', 'radnik', 2);
-
-INSERT INTO PROJECT (name, deadline) VALUES ('Biću student FTN', '2019-02-10');
-INSERT INTO PROJECT (name, deadline) VALUES ('Podizanje sistema', '2019-05-1');
-
-INSERT INTO WORKING (project_id, employee_id) VALUES (1, 1);
-INSERT INTO WORKING (project_id, employee_id) VALUES (1, 2);
-INSERT INTO WORKING (project_id, employee_id) VALUES (2, 3);
-
-
-INSERT INTO proizvod (naziv, opis,slika,kategorija_id, cena, tip_prodaje, datum_objavljivanja,prodavac_id,recenzija_kupac, recenzija_prodavac, prodat) VALUES ('sto', 'drveni', 'abc',1, 10000, 'FIKSNA_CENA', '2023-01-11', 3, 1, 0, 1);
-INSERT INTO proizvod (naziv, opis,slika,kategorija_id, cena, tip_prodaje, datum_objavljivanja,prodavac_id,recenzija_kupac, recenzija_prodavac, prodat) VALUES ('muzicka ploca', 'fleetwood mac', 'def', 3, 3000, 'FIKSNA_CENA', '2024-2-3', 5, 0,0,0);
-INSERT INTO proizvod (naziv, opis,slika,kategorija_id, cena, tip_prodaje, datum_objavljivanja,prodavac_id,recenzija_kupac, recenzija_prodavac, prodat) VALUES ('stolica', 'kozna', 'ghi', 1, 17000, 'AUKCIJA', '2022-10-5', 1, 1,1,1);
+INSERT INTO proizvod (naziv, opis,slika,kategorija_id, cena, tip_prodaje, datum_objavljivanja,prodavac_id,recenzija_kupac, recenzija_prodavac, prodat) VALUES ('sto', 'drveni', 'abc',2, '10000', 'FIKSNA_CENA', '2023-01-11', 3, '1', '0', '1');
+INSERT INTO proizvod (naziv, opis,slika,kategorija_id, cena, tip_prodaje, datum_objavljivanja,prodavac_id,recenzija_kupac, recenzija_prodavac, prodat) VALUES ('muzicka ploca', 'fleetwood mac', 'def', 3, '3000', 'FIKSNA_CENA', '2024-2-3', 5, '0','0','0');
+INSERT INTO proizvod (naziv, opis,slika,kategorija_id, cena, tip_prodaje, datum_objavljivanja,prodavac_id,recenzija_kupac, recenzija_prodavac, prodat) VALUES ('stolica', 'kozna', 'ghi', 1, '17000', 'AUKCIJA', '2022-10-5', 3, '1','1','1');
 
 INSERT INTO proizvod_ponude(proizvod_id,ponude_id) VALUES (1,1);
 INSERT INTO proizvod_ponude(proizvod_id,ponude_id) VALUES (2,2);
 INSERT INTO proizvod_ponude(proizvod_id,ponude_id) VALUES (3,3);
 
-INSERT INTO ponuda(cena) VALUES (13.500);
-INSERT INTO ponuda(cena) VALUES (2.430);
-INSERT INTO ponuda(cena) VALUES (1.300);
+INSERT INTO ponuda(cena) VALUES ('13.500');
+INSERT INTO ponuda(cena) VALUES ('2.430');
+INSERT INTO ponuda(cena) VALUES ('1.300');
 
 INSERT INTO ponuda_kupci(ponuda_id, kupci_id) VALUES (1,1);
 INSERT INTO ponuda_kupci(ponuda_id, kupci_id) VALUES (2,2);

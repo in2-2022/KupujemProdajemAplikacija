@@ -14,7 +14,7 @@ import java.util.Set;
 @Table(name="proizvod")
 public class Proizvod implements Serializable {
 
-    public enum  Tip_prodaje {FIKSNA_CENA, AUKCIJA}
+    public enum  TipProdaje {FIKSNA_CENA, AUKCIJA}
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -40,7 +40,7 @@ public class Proizvod implements Serializable {
 
     @Enumerated(EnumType.STRING)
     @Column
-    private Proizvod.Tip_prodaje tip_prodaje;
+    private Proizvod.TipProdaje tip_prodaje;
 
     @Column
     private LocalDate datum_objavljivanja;
@@ -63,7 +63,7 @@ public class Proizvod implements Serializable {
     @Column
     private boolean prodat;
 
-   public Proizvod(long id, String naziv, String opis, URL slika, double cena, Tip_prodaje tip_prodaje, LocalDate datum_objavljivanja, Prodavac prodavac, boolean prodat) {
+   public Proizvod(long id, String naziv, String opis, URL slika, double cena, TipProdaje tip_prodaje, LocalDate datum_objavljivanja, Prodavac prodavac, boolean prodat) {
         this.id = id;
         this.naziv = naziv;
         this.opis = opis;
@@ -125,11 +125,11 @@ public class Proizvod implements Serializable {
         this.cena = cena;
     }
 
-    public Tip_prodaje getTip_prodaje() {
+    public TipProdaje getTipProdaje() {
         return tip_prodaje;
     }
 
-    public void setTip_prodaje(Tip_prodaje tip_prodaje) {
+    public void setTip_prodaje(TipProdaje tip_prodaje) {
         this.tip_prodaje = tip_prodaje;
     }
 

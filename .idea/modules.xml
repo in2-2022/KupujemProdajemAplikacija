@@ -3,7 +3,6 @@
   <component name="ProjectModuleManager">
     <modules>
       <module fileurl="file://$PROJECT_DIR$/.idea/project_web_in_2024_team_19.iml" filepath="$PROJECT_DIR$/.idea/project_web_in_2024_team_19.iml" />
-      <module fileurl="file://$PROJECT_DIR$/web_shop/web-shop.iml" filepath="$PROJECT_DIR$/web_shop/web-shop.iml" />
     </modules>
   </component>
 </project>

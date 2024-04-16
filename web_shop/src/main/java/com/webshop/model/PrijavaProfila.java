@@ -4,12 +4,10 @@ import jakarta.persistence.*;
 
 import java.io.Serializable;
 import java.time.LocalDate;
-import java.util.HashSet;
-import java.util.Set;
 
 @Entity
 @Table(name = "prijava_profila")
-public class Prijava_profila implements Serializable {
+public class PrijavaProfila implements Serializable {
 
     public enum Status {PODNETA, ODBIJENA, PRIHVACENA}
 
@@ -40,10 +38,10 @@ public class Prijava_profila implements Serializable {
     @Column
     protected Status status;
 
-    public Prijava_profila() {
+    public PrijavaProfila() {
     }
 
-    public Prijava_profila(Long id, String razlog_prijave, LocalDate datum_podnosenja_prijave, Korisnik korisnik, Korisnik korisnik1, Status status) {
+    public PrijavaProfila(Long id, String razlog_prijave, LocalDate datum_podnosenja_prijave, Korisnik korisnik, Korisnik korisnik1, Status status) {
         this.id = id;
         this.razlog_prijave = razlog_prijave;
         this.datum_podnosenja_prijave = datum_podnosenja_prijave;
