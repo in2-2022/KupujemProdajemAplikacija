@@ -47,7 +47,7 @@ public class Proizvod implements Serializable {
 
     //jedan proizvod moze da ima vise ponuda
     @OneToMany(fetch = FetchType.EAGER, cascade = CascadeType.ALL, orphanRemoval = true)
-    @Column(name="ponude")
+   // @Column(name="ponude")
     private Set<Ponuda> ponude = new HashSet<>();
 
     @ManyToOne(fetch = FetchType.EAGER, cascade = CascadeType.ALL)   //jedan prodavac prodaje vise proizvoda

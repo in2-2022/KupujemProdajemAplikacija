@@ -23,9 +23,13 @@ INSERT INTO proizvod_ponude(proizvod_id,ponude_id) VALUES (2,1);
 INSERT INTO proizvod_ponude(proizvod_id,ponude_id) VALUES (3,1);
 INSERT INTO proizvod_ponude(proizvod_id,ponude_id) VALUES (2,1);
 
-INSERT INTO ponuda(cena, kupacId) VALUES (13.500, 2);
-INSERT INTO ponuda(cena, kupacId) VALUES (2.430, 1);
-INSERT INTO ponuda(cena, kupacId) VALUES (1.300, 3);
+INSERT INTO ponuda(cena) VALUES (13.500);
+INSERT INTO ponuda(cena) VALUES (2.430);
+INSERT INTO ponuda(cena) VALUES (1.300);
+
+INSERT INTO ponuda_kupci(ponuda_id, kupci_id) VALUES ();
+INSERT INTO ponuda_kupci(ponuda_id, kupci_id) VALUES ();
+INSERT INTO ponuda_kupci(ponuda_id, kupci_id) VALUES ();
 
 INSERT INTO recenzija(ocena, komentar, datum_recenzije, korisnikId) VALUES(1, 'los kvalitet', '2023-02-12', 1);
 INSERT INTO recenzija(ocena, komentar, datum_recenzije, korisnikId) VALUES(5, 'odlicno!', '2024-02-2', 2);

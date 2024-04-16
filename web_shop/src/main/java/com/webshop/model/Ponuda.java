@@ -1,6 +1,9 @@
 package com.webshop.model;
 
 import java.io.Serializable;
+import java.util.HashSet;
+import java.util.Set;
+
 import jakarta.persistence.*;
 
 @Entity
@@ -15,15 +18,16 @@ public class Ponuda implements Serializable {
     @Column
     private double cena;
 
-    //jedan kupac dao jednu ponudu?
-   @OneToOne(cascade = CascadeType.ALL)
-    @JoinColumn(name = "kupacId", referencedColumnName = "id")
-    protected Korisnik kupac;
+    //jedan kupac daje vise ponuda?
+   @OneToMany(cascade = CascadeType.ALL)
+   // @JoinColumn(name = "kupacId", referencedColumnName = "id")
+    protected Set<Kupac> kupci = new HashSet<>();
 
-  public Ponuda(long id, double cena, Korisnik kupac) {
+
+    public Ponuda(long id, double cena, Set<Kupac> kupci) {
         this.id = id;
         this.cena = cena;
-        this.kupac = kupac;
+        this.kupci = kupci;
     }
 
     public Ponuda() {}
