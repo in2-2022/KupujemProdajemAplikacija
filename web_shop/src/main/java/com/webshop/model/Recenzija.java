@@ -21,8 +21,8 @@ public class Recenzija implements Serializable {
     @Column
     private Date datum_recenzije;
 
-    //jedan korisnik je ostavio jednu recenziju za proizvod?
-    @OneToOne(cascade = CascadeType.ALL)
+    //jedan korisnik je ostavio vise recenzija
+    @ManyToOne(cascade = CascadeType.ALL)
     @JoinColumn(name = "korisnikId", referencedColumnName = "id")
     protected Korisnik korisnik;
 

@@ -15,25 +15,25 @@ INSERT INTO WORKING (project_id, employee_id) VALUES (1, 2);
 INSERT INTO WORKING (project_id, employee_id) VALUES (2, 3);
 
 
-INSERT INTO proizvod (naziv, opis,slika,kategorijaId, cena, tip_prodaje, datum_objavljivanja,prodavacId,recenzija_kupac, recenzija_prodavac, prodat) VALUES ('sto', 'drveni', '',1,10000, 'FIKSNA_CENA', '2023-01-11', 3, 1, 0, 1);
-INSERT INTO proizvod (naziv, opis,slika,kategorijaId, cena, tip_prodaje, datum_objavljivanja,prodavacId,recenzija_kupac, recenzija_prodavac, prodat) VALUES ('muzicka ploca', 'fleetwood mac', '', 2, 3000, 'FIKSNA_CENA', '2024-2-3', 5, 0,0,0);
+INSERT INTO proizvod (naziv, opis,slika,kategorijaId, cena, tip_prodaje, datum_objavljivanja,prodavacId,recenzija_kupac, recenzija_prodavac, prodat) VALUES ('sto', 'drveni', '',1, 10000, 'FIKSNA_CENA', '2023-01-11', 3, 1, 0, 1);
+INSERT INTO proizvod (naziv, opis,slika,kategorijaId, cena, tip_prodaje, datum_objavljivanja,prodavacId,recenzija_kupac, recenzija_prodavac, prodat) VALUES ('muzicka ploca', 'fleetwood mac', '', 3, 3000, 'FIKSNA_CENA', '2024-2-3', 5, 0,0,0);
 INSERT INTO proizvod (naziv, opis,slika,kategorijaId, cena, tip_prodaje, datum_objavljivanja,prodavacId,recenzija_kupac, recenzija_prodavac, prodat) VALUES ('stolica', 'kozna', '', 1, 17000, 'AUKCIJA', '2022-10-5', 1, 1,1,1);
 
-INSERT INTO proizvod_ponude(proizvod_id,ponude_id) VALUES (2,1);
-INSERT INTO proizvod_ponude(proizvod_id,ponude_id) VALUES (3,1);
-INSERT INTO proizvod_ponude(proizvod_id,ponude_id) VALUES (2,1);
+INSERT INTO proizvod_ponude(proizvod_id,ponude_id) VALUES (1,1);
+INSERT INTO proizvod_ponude(proizvod_id,ponude_id) VALUES (2,2);
+INSERT INTO proizvod_ponude(proizvod_id,ponude_id) VALUES (3,3);
 
 INSERT INTO ponuda(cena) VALUES (13.500);
 INSERT INTO ponuda(cena) VALUES (2.430);
 INSERT INTO ponuda(cena) VALUES (1.300);
 
-INSERT INTO ponuda_kupci(ponuda_id, kupci_id) VALUES ();
-INSERT INTO ponuda_kupci(ponuda_id, kupci_id) VALUES ();
-INSERT INTO ponuda_kupci(ponuda_id, kupci_id) VALUES ();
+INSERT INTO ponuda_kupci(ponuda_id, kupci_id) VALUES (1,1);
+INSERT INTO ponuda_kupci(ponuda_id, kupci_id) VALUES (2,2);
+INSERT INTO ponuda_kupci(ponuda_id, kupci_id) VALUES (3,3);
 
 INSERT INTO recenzija(ocena, komentar, datum_recenzije, korisnikId) VALUES(1, 'los kvalitet', '2023-02-12', 1);
-INSERT INTO recenzija(ocena, komentar, datum_recenzije, korisnikId) VALUES(5, 'odlicno!', '2024-02-2', 2);
-INSERT INTO recenzija(ocena, komentar, datum_recenzije, korisnikId) VALUES(3, 'okej je', '2022-07-3', 3);
+INSERT INTO recenzija(ocena, komentar, datum_recenzije, korisnikId) VALUES(5, 'odlicno!', '2024-02-2', 1);
+INSERT INTO recenzija(ocena, komentar, datum_recenzije, korisnikId) VALUES(3, 'okej je', '2022-07-3', 2);
 
 INSERT INTO kategorija(naziv) VALUES('namestaj');
 INSERT INTO kategorija(naziv) VALUES('uredjaji');
