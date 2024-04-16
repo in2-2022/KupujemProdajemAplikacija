@@ -32,7 +32,7 @@ public class Proizvod implements Serializable {
 
     //jedna kategorija ima vise proizvoda
     @ManyToOne(fetch = FetchType.EAGER, cascade = CascadeType.ALL)
-    @JoinColumn(name = "kategorijaId", referencedColumnName = "id")
+    @JoinColumn(name = "kategorija_id", referencedColumnName = "id")
     private Kategorija kategorija = new Kategorija();
 
     @Column
@@ -51,7 +51,7 @@ public class Proizvod implements Serializable {
     private Set<Ponuda> ponude = new HashSet<>();
 
     @ManyToOne(fetch = FetchType.EAGER, cascade = CascadeType.ALL)   //jedan prodavac prodaje vise proizvoda
-    @JoinColumn(name = "prodavacId", referencedColumnName = "id")
+    @JoinColumn(name = "prodavac_id", referencedColumnName = "id")
     protected Prodavac prodavac = new Prodavac();
 
     @Column

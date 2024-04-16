@@ -26,12 +26,13 @@ public class Prijava_profila implements Serializable {
     //korisnik koji je podneo prijavu
     //jedan korisnik, više prijava? ili Many to One
     @ManyToOne(fetch = FetchType.EAGER, cascade = CascadeType.ALL)
-    @JoinColumn(name = "KorisnikId", referencedColumnName = "id")
+    @JoinColumn(name = "novi_korisnik_id", referencedColumnName = "id")
     private Korisnik novi_korisnik = new Korisnik();
 
 
     //korisnik na koga se odnosi prijava
     @OneToOne(cascade = CascadeType.ALL)
+    @JoinColumn(name = "korisnik_id", referencedColumnName = "id")
     private Korisnik korisnik;
 
 

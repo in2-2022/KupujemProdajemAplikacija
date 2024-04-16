@@ -11,18 +11,24 @@ public class Kupac extends Korisnik implements Serializable {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column
     private Long id;
 
-    @OneToMany(mappedBy = "kupac", fetch = FetchType.LAZY, cascade = CascadeType.ALL)
-    private Set<Proizvod> proizvodi = new HashSet<>();
+ /*   @OneToMany(mappedBy = "kupac", fetch = FetchType.LAZY, cascade = CascadeType.ALL)
+    private Set<Proizvod> kupljeni_proizvodi = new HashSet<>();   */
+
+    @OneToMany(fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
+    private Set<Proizvod> kupljeni_proizvodi = new HashSet<>();
+
+    @OneToMany(fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
+    private Set<Recenzija> recenzije = new HashSet<>();
 
 
-    @ManyToMany
+ /*   @ManyToMany
     @JoinTable(name = "kupac",
             joinColumns = @JoinColumn(name = "korisnik_id", referencedColumnName = "id"),
             inverseJoinColumns = @JoinColumn(name = "recenzija_id", referencedColumnName = "id"))
-    private Set<Recenzija> recenzije = new HashSet<>();
-
+    private Set<Recenzija> recenzije = new HashSet<>();    */
 
     @Column
     private double prosecna_ocena;
@@ -33,7 +39,7 @@ public class Kupac extends Korisnik implements Serializable {
 
     public Kupac(Long id, Set<Proizvod> proizvodi, Set<Recenzija> recenzije, double prosecna_ocena) {
         this.id = id;
-        this.proizvodi = proizvodi;
+        this.kupljeni_proizvodi = proizvodi;
         this.recenzije = recenzije;
         this.prosecna_ocena = prosecna_ocena;
     }
@@ -44,7 +50,7 @@ public class Kupac extends Korisnik implements Serializable {
     }
 
     public Set<Proizvod> getProizvodi() {
-        return proizvodi;
+        return kupljeni_proizvodi;
     }
 
     public Set<Recenzija> getRecenzije() {
@@ -61,7 +67,7 @@ public class Kupac extends Korisnik implements Serializable {
     }
 
     public void setProizvodi(Set<Proizvod> proizvodi) {
-        this.proizvodi = proizvodi;
+        this.kupljeni_proizvodi = proizvodi;
     }
 
     public void setRecenzije(Set<Recenzija> recenzije) {

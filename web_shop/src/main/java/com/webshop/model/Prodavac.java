@@ -11,16 +11,23 @@ public class Prodavac extends Korisnik implements Serializable {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column
     private Long id;
 
-    @OneToMany(mappedBy = "prodavac", fetch = FetchType.LAZY, cascade = CascadeType.ALL)
-    private Set<Proizvod> proizvodi = new HashSet<>();
+/*    @OneToMany(mappedBy = "prodavac", fetch = FetchType.LAZY, cascade = CascadeType.ALL)
+    private Set<Proizvod> proizvodi = new HashSet<>();  */
 
 
-    @ManyToMany
+ /*   @ManyToMany
     @JoinTable(name = "prodavac",
             joinColumns = @JoinColumn(name = "korisnik_id", referencedColumnName = "id"),
             inverseJoinColumns = @JoinColumn(name = "recenzija_id", referencedColumnName = "id"))
+    private Set<Recenzija> recenzije = new HashSet<>();     */
+
+    @OneToMany(fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
+    private Set<Proizvod> proizvodi_na_prodaju = new HashSet<>();
+
+    @OneToMany(fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
     private Set<Recenzija> recenzije = new HashSet<>();
 
 
@@ -32,7 +39,7 @@ public class Prodavac extends Korisnik implements Serializable {
 
     public Prodavac(Long id, Set<Proizvod> proizvodi, Set<Recenzija> recenzije, double prosecna_ocena) {
         this.id = id;
-        this.proizvodi = proizvodi;
+        this.proizvodi_na_prodaju = proizvodi;
         this.recenzije = recenzije;
         this.prosecna_ocena = prosecna_ocena;
     }
@@ -43,7 +50,7 @@ public class Prodavac extends Korisnik implements Serializable {
     }
 
     public Set<Proizvod> getProizvodi() {
-        return proizvodi;
+        return proizvodi_na_prodaju;
     }
 
     public Set<Recenzija> getRecenzije() {
@@ -60,7 +67,7 @@ public class Prodavac extends Korisnik implements Serializable {
     }
 
     public void setProizvodi(Set<Proizvod> proizvodi) {
-        this.proizvodi = proizvodi;
+        this.proizvodi_na_prodaju = proizvodi;
     }
 
     public void setRecenzije(Set<Recenzija> recenzije) {

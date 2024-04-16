@@ -10,6 +10,7 @@ import jakarta.persistence.*;
 public class Recenzija implements Serializable {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column
      private long id;
 
     @Column

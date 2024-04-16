@@ -7,6 +7,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.stereotype.Component;
 
 import java.util.List;
 
@@ -14,6 +15,7 @@ import java.util.List;
    @SpringBootApplication anotacija nastala je od @EnableAutoConfiguration anotacije koja
    upravlja konfiguracijom aplikacije.
  */
+@Component
 @SpringBootApplication
 public class WebShopApplication implements CommandLineRunner {
 	/* Da bismo testirali repozitorijum, direktno smo pozvali u glavnoj klasi metode,
