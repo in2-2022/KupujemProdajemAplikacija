@@ -14,6 +14,9 @@ import jakarta.persistence.*;
 
 @Entity
 @Table(name = "korisnik")
+
+@Inheritance(strategy = InheritanceType.JOINED)
+
 public class Korisnik implements Serializable {
 
     public enum Uloga {KUPAC, PRODAVAC, ADMINISTRATOR}
@@ -54,7 +57,7 @@ public class Korisnik implements Serializable {
     @Column
     protected Uloga uloga;
 
-    @Column
+    @Column(nullable = true)
     protected boolean blokiran;
 
     public Korisnik() {

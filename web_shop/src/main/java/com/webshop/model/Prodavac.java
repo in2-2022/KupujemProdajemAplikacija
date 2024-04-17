@@ -9,12 +9,14 @@ import java.util.HashSet;
 import java.util.Set;
 
 @Entity
+//@Inheritance(strategy = InheritanceType.JOINED)
+//@PrimaryKeyJoinColumn(name = "korisnik_id")
 public class Prodavac extends Korisnik implements Serializable {
 
- /*   @Id
+    /*@Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column
-    private Long id;  */
+    private Long id;*/
 
 /*    @OneToMany(mappedBy = "prodavac", fetch = FetchType.LAZY, cascade = CascadeType.ALL)
     private Set<Proizvod> proizvodi = new HashSet<>();  */
@@ -33,14 +35,14 @@ public class Prodavac extends Korisnik implements Serializable {
     private Set<Recenzija> recenzije = new HashSet<>();
 
 
-    @Column
+    @Column(nullable = true)
     private double prosecna_ocena;
 
     public Prodavac() {
     }
 
     public Prodavac(Long id, Set<Proizvod> proizvodi, Set<Recenzija> recenzije, double prosecna_ocena) {
-      //  this.id = id;
+       //this.id = id;
         this.proizvodi_na_prodaju = proizvodi;
         this.recenzije = recenzije;
         this.prosecna_ocena = prosecna_ocena;
@@ -55,9 +57,9 @@ public class Prodavac extends Korisnik implements Serializable {
     }
 
  //   @Override
- /*   public Long getId() {
+ /*  public Long getId() {
         return id;
-    }  */
+    }*/
 
     public Set<Proizvod> getProizvodi() {
         return proizvodi_na_prodaju;
@@ -72,9 +74,9 @@ public class Prodavac extends Korisnik implements Serializable {
     }
 
  //   @Override
-/*    public void setId(Long id) {
+  /* public void setId(Long id) {
         this.id = id;
-    }  */
+    }*/
 
     public void setProizvodi(Set<Proizvod> proizvodi) {
         this.proizvodi_na_prodaju = proizvodi;
