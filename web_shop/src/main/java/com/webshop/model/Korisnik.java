@@ -39,7 +39,7 @@ public class Korisnik implements Serializable {
     protected String mail;
 
     @Column
-    protected Long broj_telefona;
+    protected String broj_telefona;
 
     @Column
     protected String lozinka;
@@ -64,7 +64,7 @@ public class Korisnik implements Serializable {
     }
 
     public Korisnik(Long id, String ime, String prezime, String korisnickoIme, String mail,
-                    Long broj_telefona, String lozinka, LocalDate datum_rodjenja, URL profilna_slika,
+                    String broj_telefona, String lozinka, LocalDate datum_rodjenja, URL profilna_slika,
                     String opis, Uloga uloga, boolean blokiran) {
         this.id = id;
         this.ime = ime;
@@ -100,7 +100,7 @@ public class Korisnik implements Serializable {
         return mail;
     }
 
-    public Long getBroj_telefona() {
+    public String getBroj_telefona() {
         return broj_telefona;
     }
 
@@ -148,7 +148,7 @@ public class Korisnik implements Serializable {
         this.mail = mail;
     }
 
-    public void setBroj_telefona(Long broj_telefona) {
+    public void setBroj_telefona(String broj_telefona) {
         this.broj_telefona = broj_telefona;
     }
 
