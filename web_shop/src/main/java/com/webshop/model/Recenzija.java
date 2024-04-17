@@ -24,7 +24,7 @@ public class Recenzija implements Serializable {
 
     //jedan korisnik je ostavio vise recenzija
     @ManyToOne(cascade = CascadeType.ALL)
-    @JoinColumn(name = "korisnikId", referencedColumnName = "id")
+    @JoinColumn(name = "korisnik_id", referencedColumnName = "id")
     protected Korisnik korisnik;
 
 

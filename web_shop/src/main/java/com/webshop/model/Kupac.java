@@ -3,16 +3,19 @@ package com.webshop.model;
 import jakarta.persistence.*;
 
 import java.io.Serializable;
+import java.net.URL;
+import java.time.LocalDate;
 import java.util.HashSet;
 import java.util.Set;
 
 @Entity
+@Inheritance(strategy = InheritanceType.JOINED)
 public class Kupac extends Korisnik implements Serializable {
 
-    @Id
+/*    @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column
-    private Long id;
+    private Long id;   */
 
  /*   @OneToMany(mappedBy = "kupac", fetch = FetchType.LAZY, cascade = CascadeType.ALL)
     private Set<Proizvod> kupljeni_proizvodi = new HashSet<>();   */
@@ -38,16 +41,16 @@ public class Kupac extends Korisnik implements Serializable {
 
 
     public Kupac(Long id, Set<Proizvod> proizvodi, Set<Recenzija> recenzije, double prosecna_ocena) {
-        this.id = id;
+      //  this.id = id;
         this.kupljeni_proizvodi = proizvodi;
         this.recenzije = recenzije;
         this.prosecna_ocena = prosecna_ocena;
     }
 
-    @Override
+/*    @Override
     public Long getId() {
         return id;
-    }
+    }   */
 
     public Set<Proizvod> getProizvodi() {
         return kupljeni_proizvodi;
@@ -61,10 +64,10 @@ public class Kupac extends Korisnik implements Serializable {
         return prosecna_ocena;
     }
 
-    @Override
+ /*   @Override
     public void setId(Long id) {
         this.id = id;
-    }
+    }  */
 
     public void setProizvodi(Set<Proizvod> proizvodi) {
         this.kupljeni_proizvodi = proizvodi;
@@ -75,6 +78,14 @@ public class Kupac extends Korisnik implements Serializable {
     }
 
     public void setProsecna_ocena(double prosecna_ocena) {
+        this.prosecna_ocena = prosecna_ocena;
+    }
+
+    public Kupac(Long id, String ime, String prezime, String korisnickoIme, String mail, Long broj_telefona, String lozinka, LocalDate datum_rodjenja, URL profilna_slika, String opis, Uloga uloga, boolean blokiran, Long id1, Set<Proizvod> kupljeni_proizvodi, Set<Recenzija> recenzije, double prosecna_ocena) {
+        super(id, ime, prezime, korisnickoIme, mail, broj_telefona, lozinka, datum_rodjenja, profilna_slika, opis, uloga, blokiran);
+        //this.id = id1;
+        this.kupljeni_proizvodi = kupljeni_proizvodi;
+        this.recenzije = recenzije;
         this.prosecna_ocena = prosecna_ocena;
     }
 }

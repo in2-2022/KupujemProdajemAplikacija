@@ -21,6 +21,7 @@ public class Ponuda implements Serializable {
     //jedan kupac daje vise ponuda?
    @OneToMany(cascade = CascadeType.ALL)
    // @JoinColumn(name = "kupacId", referencedColumnName = "id")
+   @Column(name="kupci_id")
     protected Set<Kupac> kupci = new HashSet<>();
 
 
