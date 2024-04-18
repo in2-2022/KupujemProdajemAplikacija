@@ -18,17 +18,28 @@ public class Ponuda implements Serializable {
     @Column
     private double cena;
 
-    //jedan kupac daje vise ponuda?
-   @OneToMany(cascade = CascadeType.ALL)
+
+  /* @OneToMany(cascade = CascadeType.ALL)
    // @JoinColumn(name = "kupacId", referencedColumnName = "id")
    @Column(name="kupci_id")
-    protected Set<Kupac> kupci = new HashSet<>();
+    protected Set<Kupac> kupci = new HashSet<>();   */
+
+    //jedan kupac daje vise ponuda
+    @ManyToOne(fetch = FetchType.EAGER,cascade = CascadeType.ALL)
+     @JoinColumn(name = "kupac_id", referencedColumnName = "id")
+    protected Kupac kupac = new Kupac();
 
 
-    public Ponuda(long id, double cena, Set<Kupac> kupci) {
+  /*  public Ponuda(long id, double cena, Set<Kupac> kupci) {
         this.id = id;
         this.cena = cena;
         this.kupci = kupci;
+    }   */
+
+    public Ponuda(long id, double cena, Kupac kupac) {
+        this.id = id;
+        this.cena = cena;
+        this.kupac = kupac;
     }
 
     public Ponuda() {}

@@ -30,17 +30,17 @@ INSERT INTO proizvod (naziv, opis,slika,kategorija_id, cena, tip_prodaje, datum_
 INSERT INTO proizvod (naziv, opis,slika,kategorija_id, cena, tip_prodaje, datum_objavljivanja,prodavac_id,recenzija_kupac, recenzija_prodavac, prodat) VALUES ('stolica', 'kozna', '', 1, '17000', 'AUKCIJA', '2022-10-5', 3, 1,0,1);
 INSERT INTO proizvod (naziv, opis,slika,kategorija_id, cena, tip_prodaje, datum_objavljivanja,prodavac_id,recenzija_kupac, recenzija_prodavac, prodat) VALUES ('mikser', 'beli', '', 2, '1900', 'FIKSNA_CENA', '2023-10-5', 4, 1,0,1);
 
-INSERT INTO ponuda(cena) VALUES ('9000');
-INSERT INTO ponuda(cena) VALUES ('2500');
-INSERT INTO ponuda(cena) VALUES ('16000');
+INSERT INTO ponuda(cena,kupac_id) VALUES ('9000',1);
+INSERT INTO ponuda(cena,kupac_id) VALUES ('2500',2);
+INSERT INTO ponuda(cena,kupac_id) VALUES ('16000',5);
 
 INSERT INTO proizvod_ponude(proizvod_id,ponude_id) VALUES (1,1);
 INSERT INTO proizvod_ponude(proizvod_id,ponude_id) VALUES (2,2);
 INSERT INTO proizvod_ponude(proizvod_id,ponude_id) VALUES (3,3);
 
-INSERT INTO ponuda_kupci(ponuda_id, kupci_id) VALUES (1,1);
+/*INSERT INTO ponuda_kupci(ponuda_id, kupci_id) VALUES (1,1);
 INSERT INTO ponuda_kupci(ponuda_id, kupci_id) VALUES (2,2);
-INSERT INTO ponuda_kupci(ponuda_id, kupci_id) VALUES (3,5);
+INSERT INTO ponuda_kupci(ponuda_id, kupci_id) VALUES (3,5);  */
 
 INSERT INTO prodavac_proizvodi_na_prodaju(prodavac_id, proizvodi_na_prodaju_id) VALUES (3,1);
 INSERT INTO prodavac_proizvodi_na_prodaju(prodavac_id, proizvodi_na_prodaju_id) VALUES (4,2);

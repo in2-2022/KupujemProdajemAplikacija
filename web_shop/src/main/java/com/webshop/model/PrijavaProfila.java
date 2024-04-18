@@ -22,7 +22,7 @@ public class PrijavaProfila implements Serializable {
     protected LocalDate datum_podnosenja_prijave;
 
     //korisnik koji je podneo prijavu
-    //jedan korisnik, više prijava? ili Many to One
+    //jedan korisnik moze podneti vise prijava
     @ManyToOne(fetch = FetchType.EAGER, cascade = CascadeType.ALL)
     @JoinColumn(name = "novi_korisnik_id", referencedColumnName = "id")
     private Korisnik novi_korisnik = new Korisnik();
