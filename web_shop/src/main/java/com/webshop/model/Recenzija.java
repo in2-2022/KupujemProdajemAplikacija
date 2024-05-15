@@ -27,6 +27,24 @@ public class Recenzija implements Serializable {
     @JoinColumn(name = "korisnik_id", referencedColumnName = "id")
     protected Korisnik korisnik;
 
+    /*
+      Druga strana bidirekcione veze 1:n
+   */
+    @ManyToOne(fetch = FetchType.EAGER, cascade = CascadeType.ALL)
+    private Prodavac prodavac;
+
+    /*
+   Druga strana bidirekcione veze 1:n
+*/
+    @ManyToOne(fetch = FetchType.EAGER, cascade = CascadeType.ALL)
+    private Kupac kupac;
+/*
+    @ManyToOne(cascade = CascadeType.ALL)
+    @JoinColumn(name = "korisnik_id", referencedColumnName = "id")
+    protected Korisnik korisnik;*/
+
+
+
 
      public Recenzija(long id, double ocena, String komentar, Date datum_recenzije, Korisnik korisnik) {
         this.id = id;

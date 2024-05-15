@@ -20,11 +20,11 @@ public class Kupac extends Korisnik implements Serializable {
  /*   @OneToMany(mappedBy = "kupac", fetch = FetchType.LAZY, cascade = CascadeType.ALL)
     private Set<Proizvod> kupljeni_proizvodi = new HashSet<>();   */
 
-    @OneToMany(fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
-    private Set<Proizvod> kupljeni_proizvodi = new HashSet<>();
+    @OneToMany(mappedBy = "kupac", fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
+    private Set<Proizvod> kupljeni_proizvodi;  //= new HashSet<>();
 
-    @OneToMany(fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
-    private Set<Recenzija> recenzije = new HashSet<>();
+    @OneToMany(mappedBy = "kupac", fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
+    private Set<Recenzija> recenzije; // = new HashSet<>();
 
 
  /*   @ManyToMany

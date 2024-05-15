@@ -28,11 +28,11 @@ public class Prodavac extends Korisnik implements Serializable {
             inverseJoinColumns = @JoinColumn(name = "recenzija_id", referencedColumnName = "id"))
     private Set<Recenzija> recenzije = new HashSet<>();     */
 
-    @OneToMany(fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
-    private Set<Proizvod> proizvodi_na_prodaju = new HashSet<>();
+    @OneToMany(mappedBy = "prodavac", fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
+    private Set<Proizvod> proizvodi_na_prodaju; // = new HashSet<>();
 
-    @OneToMany(fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
-    private Set<Recenzija> recenzije = new HashSet<>();
+    @OneToMany(mappedBy = "prodavac", fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
+    private Set<Recenzija> recenzije;    // = new HashSet<>();
 
 
     @Column(nullable = true)

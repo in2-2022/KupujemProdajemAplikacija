@@ -33,7 +33,7 @@ public class Proizvod implements Serializable {
     //jedna kategorija ima vise proizvoda
     @ManyToOne(fetch = FetchType.EAGER, cascade = CascadeType.ALL)
     @JoinColumn(name = "kategorija_id", referencedColumnName = "id")
-    private Kategorija kategorija = new Kategorija();
+    private Kategorija kategorija;  //bez inicijalizacije
 
     @Column
     private double cena;
@@ -46,13 +46,17 @@ public class Proizvod implements Serializable {
     private LocalDate datum_objavljivanja;
 
     //jedan proizvod moze da ima vise ponuda
-    @OneToMany(fetch = FetchType.EAGER, cascade = CascadeType.ALL, orphanRemoval = true)
-   // @Column(name="ponude")
-    private Set<Ponuda> ponude = new HashSet<>();
+    //drugi deo bidirekcione veze
+    @OneToMany(mappedBy = "proizvod", fetch = FetchType.EAGER, cascade = CascadeType.ALL, orphanRemoval = true)
+    private Set<Ponuda> ponude;  //bez inicijalizacije
 
     @ManyToOne(fetch = FetchType.EAGER, cascade = CascadeType.ALL)   //jedan prodavac prodaje vise proizvoda
     @JoinColumn(name = "prodavac_id", referencedColumnName = "id")
-    protected Prodavac prodavac = new Prodavac();
+    protected Prodavac prodavac;
+
+    @ManyToOne(fetch = FetchType.EAGER, cascade = CascadeType.ALL)
+    @JoinColumn(name = "kupac_id", referencedColumnName = "id")
+    protected Kupac kupac;
 
     @Column
     private boolean recenzija_kupac;
