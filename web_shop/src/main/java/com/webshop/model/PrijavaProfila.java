@@ -27,18 +27,12 @@ public class PrijavaProfila implements Serializable {
     @JoinColumn(name = "novi_korisnik_id", referencedColumnName = "id")
     private Korisnik novi_korisnik;
 
-    //ovde treba many to one
+
     //korisnik na koga se odnosi prijava
     @ManyToOne(fetch = FetchType.EAGER, cascade = CascadeType.ALL)
     @JoinColumn(name = "korisnik_id", referencedColumnName = "id")
     private Korisnik korisnik;
 
-    //svugde da izbrišemo inicijalizaciju =new Proizvod()...     URAĐENO
-
-    //svuda gde je one to many stavljati mapped by               URAĐENO
-    //izbrisati tabelu prodavac_proizvodi na prodaju             URAĐENO
-    //u prodavcu referencirati na proizvode, i za kupca isto     URAĐENO
-    //da u tabeli ponuda bude proizvod koji je na ponudi -> bez tabele ponuda_proizvod  URAĐENO
 
     @Enumerated(EnumType.STRING)
     @Column

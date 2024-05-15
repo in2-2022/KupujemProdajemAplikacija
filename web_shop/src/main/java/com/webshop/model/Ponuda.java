@@ -19,10 +19,6 @@ public class Ponuda implements Serializable {
     private double cena;
 
 
-  /* @OneToMany(cascade = CascadeType.ALL)
-   // @JoinColumn(name = "kupacId", referencedColumnName = "id")
-   @Column(name="kupci_id")
-    protected Set<Kupac> kupci = new HashSet<>();   */
 
     //zbog veze sa proizvodom
     @ManyToOne(cascade = CascadeType.ALL)
@@ -35,11 +31,6 @@ public class Ponuda implements Serializable {
     protected Kupac kupac; //= new Kupac();
 
 
-  /*  public Ponuda(long id, double cena, Set<Kupac> kupci) {
-        this.id = id;
-        this.cena = cena;
-        this.kupci = kupci;
-    }   */
 
     public Ponuda(long id, double cena, Kupac kupac) {
         this.id = id;

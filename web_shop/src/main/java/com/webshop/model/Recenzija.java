@@ -38,11 +38,6 @@ public class Recenzija implements Serializable {
 */
     @ManyToOne(fetch = FetchType.EAGER, cascade = CascadeType.ALL)
     private Kupac kupac;
-/*
-    @ManyToOne(cascade = CascadeType.ALL)
-    @JoinColumn(name = "korisnik_id", referencedColumnName = "id")
-    protected Korisnik korisnik;*/
-
 
 
 
