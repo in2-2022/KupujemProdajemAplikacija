@@ -44,6 +44,7 @@ public class Korisnik implements Serializable {
     @Column
     protected String lozinka;
 
+
     @Column
     protected LocalDate datum_rodjenja;
 
