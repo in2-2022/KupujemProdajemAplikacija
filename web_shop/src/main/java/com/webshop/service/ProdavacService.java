@@ -19,14 +19,15 @@ public class ProdavacService {
         return prodavacRepository.findByKorisnickoIme(korisnickoIme);
     }
 
-    Prodavac findByEmail(String email){
-        return prodavacRepository.findByEmail(email);
-    }
+ /*   public Prodavac findByEmail(String email){
+        return prodavacRepository.findByEmail(mail);
+    }  */
 
-    Prodavac save(Prodavac prodavac){
+    public Prodavac save(Prodavac prodavac){
         return prodavacRepository.save(prodavac);
     }
-    Prodavac getById(long id){
+
+    public Prodavac getById(long id){
         return prodavacRepository.getById(id);
 
     }

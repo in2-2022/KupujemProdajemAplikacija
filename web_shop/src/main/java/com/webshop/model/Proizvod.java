@@ -79,6 +79,15 @@ public class Proizvod implements Serializable {
         this.prodat = prodat;
     }
 
+    public Proizvod(String naziv, String opis, URL slika, double cena, Kategorija kategorija, TipProdaje tip_prodaje) {
+        this.naziv = naziv;
+        this.opis = opis;
+        this.slika = slika;
+        this.cena = cena;
+        this.kategorija = kategorija;
+        this.tip_prodaje = tip_prodaje;
+    }
+
     public Proizvod() {}
 
     public long getId() {

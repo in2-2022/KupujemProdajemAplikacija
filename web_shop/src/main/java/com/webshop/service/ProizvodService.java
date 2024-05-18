@@ -1,4 +1,28 @@
 package com.webshop.service;
 
+import com.webshop.model.Proizvod;
+import com.webshop.repository.ProizvodRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+@Service
 public class ProizvodService {
+
+
+    @Autowired
+    private ProizvodRepository proizvodRepository;
+
+    public Proizvod save(Proizvod proizvod){return this.proizvodRepository.save(proizvod);}
+
+    List<Proizvod> findAll(){return proizvodRepository.findAll();}
+
+    //Proizvod findById(long id);
+
+    Proizvod getByNaziv(String naziv){return proizvodRepository.getByNaziv(naziv);}
+
+    Proizvod findByNaziv(String naziv){return proizvodRepository.findByNaziv(naziv);}
+
+    Proizvod getById(Long id){return this.proizvodRepository.getById(id);}
 }

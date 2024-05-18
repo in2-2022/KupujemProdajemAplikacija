@@ -1,5 +1,7 @@
 package com.webshop.dto;
 
+
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.webshop.model.Korisnik;
 import com.webshop.model.Prodavac;
 import com.webshop.model.Proizvod;
@@ -9,6 +11,8 @@ import java.net.URL;
 import java.time.LocalDate;
 import java.util.HashSet;
 import java.util.Set;
+
+
 
 public class ProdavacDto {
 
@@ -25,6 +29,9 @@ public class ProdavacDto {
     private Set<Proizvod> proizvodi_na_prodaju = new HashSet<>();
     private Set<Recenzija> recenzije_od_korisnika = new HashSet<>();
     private double prosecna_ocena;
+
+    @JsonIgnore
+    private String lozinka;
 
     public ProdavacDto() {}
 
@@ -60,5 +67,59 @@ public class ProdavacDto {
         this.prosecna_ocena=prodavac.getProsecna_ocena();
     }
 
+    public String getIme() {
+        return ime;
+    }
 
+    public String getPrezime() {
+        return prezime;
+    }
+
+    public String getKorisnicko_ime() {
+        return korisnicko_ime;
+    }
+
+    public String getMail() {
+        return mail;
+    }
+
+    public String getBr_telefona() {
+        return br_telefona;
+    }
+
+    public LocalDate getDatum_rodjenja() {
+        return datum_rodjenja;
+    }
+
+    public URL getProfilna_slika() {
+        return profilna_slika;
+    }
+
+    public String getOpis() {
+        return opis;
+    }
+
+    public Korisnik.Uloga getUloga() {
+        return uloga;
+    }
+
+    public boolean isBlokiran() {
+        return blokiran;
+    }
+
+    public Set<Proizvod> getProizvodi_na_prodaju() {
+        return proizvodi_na_prodaju;
+    }
+
+    public Set<Recenzija> getRecenzije_od_korisnika() {
+        return recenzije_od_korisnika;
+    }
+
+    public double getProsecna_ocena() {
+        return prosecna_ocena;
+    }
+
+    public String getLozinka() {
+        return lozinka;
+    }
 }
