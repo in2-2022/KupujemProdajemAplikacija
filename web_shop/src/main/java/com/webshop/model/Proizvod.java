@@ -177,4 +177,8 @@ public class Proizvod implements Serializable {
     public void setProdat(boolean prodat) {
         this.prodat = prodat;
     }
+
+    public Set<Ponuda> getPonude() {
+        return ponude;
+    }
 }

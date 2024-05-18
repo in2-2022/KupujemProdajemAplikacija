@@ -1,16 +1,12 @@
 package com.webshop.controller;
 
 
-import com.webshop.dto.KorisnikDto;
-import com.webshop.dto.LoginDto;
-import com.webshop.dto.ProdavacDto;
-import com.webshop.dto.ProizvodDto;
-import com.webshop.model.Korisnik;
-import com.webshop.model.Prodavac;
-import com.webshop.model.Proizvod;
+import com.webshop.dto.*;
+import com.webshop.model.*;
 import com.webshop.service.KorisnikService;
 import com.webshop.service.ProdavacService;
 import com.webshop.service.ProizvodService;
+import com.webshop.service.RecenzijaService;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -31,6 +27,10 @@ public class ProdavacRestController {
 
     @Autowired
     private ProizvodService proizvodService;
+
+    @Autowired
+    private RecenzijaService recenzijaService;
+
 
     //3.1
     @PutMapping(value="/azuriranje-profila")
@@ -150,9 +150,100 @@ public class ProdavacRestController {
         prodavacService.save(prodavac);
 
         ProizvodDto proizvodDto1=new ProizvodDto(proizvod);
-        return new ResponseEntity<>(proizvodDto, HttpStatus.OK);
+        return new ResponseEntity<>(proizvodDto1, HttpStatus.OK);
 
         //kako dodati kategoriju koja ne postoji?
+    }
+
+    //3.5
+    @PutMapping(value = "/azuriraj-proizvod/{id}")
+    public ResponseEntity<ProizvodDto> azurirajProizvod(@PathVariable Long id, @RequestBody ProizvodDto proizvodDto, HttpSession httpSession) {
+
+        Prodavac prijavljeniKorisnik = (Prodavac) httpSession.getAttribute("korisnik");
+        Proizvod proizvod=proizvodService.getById(id);
+
+     /*   if(proizvod==null) {
+            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+        }   */
+
+        if(proizvod.getTipProdaje()!= Proizvod.TipProdaje.AUKCIJA) {
+            proizvod.setCena(proizvodDto.getCena());
+            proizvod.setOpis(proizvodDto.getOpis());
+            proizvod.setSlika(proizvodDto.getSlika());
+            proizvod.setNaziv(proizvodDto.getNaziv());
+            proizvod.setKategorija(proizvodDto.getKategorija());
+            proizvod.setTip_prodaje(proizvodDto.getTipProdaje());
+            proizvod.setDatum_objavljivanja(proizvodDto.getDatum_objavljivanja());
+            proizvod.setProdat(proizvodDto.isProdat());
+
+            proizvodService.save(proizvod);
+
+            Prodavac prodavac = prodavacService.getById(prijavljeniKorisnik.getId());
+            Set<Proizvod> proizvodi = new HashSet<>();
+            proizvodi = prodavac.getProizvodi();
+            proizvodi.add(proizvod);
+            prodavac.setProizvodi(proizvodi);
+            prodavacService.save(prodavac);
+
+            ProizvodDto proizvodDto1 = new ProizvodDto(proizvod);
+            return new ResponseEntity<>(proizvodDto1, HttpStatus.OK);
+        }else if(proizvod.getPonude().isEmpty()){
+            proizvod.setCena(proizvodDto.getCena());
+            proizvod.setOpis(proizvodDto.getOpis());
+            proizvod.setSlika(proizvodDto.getSlika());
+            proizvod.setNaziv(proizvodDto.getNaziv());
+            proizvod.setKategorija(proizvodDto.getKategorija());
+            proizvod.setTip_prodaje(proizvodDto.getTipProdaje());
+            proizvod.setDatum_objavljivanja(proizvodDto.getDatum_objavljivanja());
+            proizvod.setProdat(proizvodDto.isProdat());
+
+            proizvodService.save(proizvod);
+
+            Prodavac prodavac = prodavacService.getById(prijavljeniKorisnik.getId());
+            Set<Proizvod> proizvodi = new HashSet<>();
+            proizvodi = prodavac.getProizvodi();
+            proizvodi.add(proizvod);
+            prodavac.setProizvodi(proizvodi);
+            prodavacService.save(prodavac);
+
+            ProizvodDto proizvodDto1 = new ProizvodDto(proizvod);
+            return new ResponseEntity<>(proizvodDto1, HttpStatus.OK);
+        } else{
+            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+        }
+
+    }
+
+
+    //3.6
+    @PostMapping("/dodaj-ocenu/{korisnickoIme}")
+    public  ResponseEntity<String> dodajOcenu(@PathVariable(value = "korisnickoIme") String korisnickoIme, @RequestBody RecenzijaDto recenzijaDto, HttpSession httpSession){
+
+        Prodavac prijavljeniKorisnik = (Prodavac) httpSession.getAttribute("korisnik");
+
+        if(prijavljeniKorisnik == null){
+            return new ResponseEntity<>("Korisnik nije prijavljen",HttpStatus.UNAUTHORIZED);
+        }
+
+       // Kupac kupac=kupacService.getByKorisnickoIme(korisnickoIme);
+        Korisnik korisnik=korisnikService.findByKorisnickoIme(korisnickoIme);
+
+        if(korisnik == null){
+            return new ResponseEntity<>("Korisnik nije pronadjen",HttpStatus.NOT_FOUND);
+        }
+
+        //ideja: id proizvoda od prodavca je isti kao id od kupljenog proizvoda kupca
+        //...
+
+        Recenzija novaRecenzija=new Recenzija();
+        novaRecenzija.setOcena(recenzijaDto.getOcena());
+        novaRecenzija.setKomentar(recenzijaDto.getKomentar());
+        recenzijaService.save(novaRecenzija);
+
+       // kupac.setRecenzije(novaRecenzija);
+        
+        return new ResponseEntity<>("Kupac je ocenjen",HttpStatus.OK);
+
     }
 
 

@@ -1,9 +1,13 @@
 package com.webshop.dto;
 
 import com.webshop.model.Kategorija;
+import com.webshop.model.Ponuda;
 import com.webshop.model.Proizvod;
 
 import java.net.URL;
+import java.time.LocalDate;
+import java.util.HashSet;
+import java.util.Set;
 
 public class ProizvodDto {
 
@@ -13,6 +17,9 @@ public class ProizvodDto {
     private double cena;
     private Kategorija kategorija;
     private Proizvod.TipProdaje tipProdaje;
+    private LocalDate datum_objavljivanja;
+    private boolean prodat;
+    private Set<Ponuda> ponude=new HashSet<>();
 
 
     public ProizvodDto() {}
@@ -57,5 +64,13 @@ public class ProizvodDto {
 
     public Proizvod.TipProdaje getTipProdaje() {
         return tipProdaje;
+    }
+
+    public LocalDate getDatum_objavljivanja() {
+        return datum_objavljivanja;
+    }
+
+    public boolean isProdat() {
+        return prodat;
     }
 }

@@ -1,0 +1,38 @@
+package com.webshop.dto;
+
+import com.webshop.model.Recenzija;
+
+import java.util.Date;
+
+public class RecenzijaDto {
+
+    private double ocena;
+    private String komentar;
+    private Date datum_recenzije;
+
+    public double getOcena() {
+        return ocena;
+    }
+
+    public String getKomentar() {
+        return komentar;
+    }
+
+    public Date getDatum_recenzije() {
+        return datum_recenzije;
+    }
+
+    public RecenzijaDto(){}
+
+    public  RecenzijaDto(Recenzija recenzija){
+        this.ocena = recenzija.getOcena();
+        this.komentar = recenzija.getKomentar();
+        this.datum_recenzije=recenzija.getDatumRecenzije();
+    }
+
+    public RecenzijaDto(double ocena, String komentar, Date datum_recenzije) {
+        this.ocena = ocena;
+        this.komentar = komentar;
+        this.datum_recenzije = datum_recenzije;
+    }
+}
