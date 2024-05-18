@@ -14,8 +14,6 @@ public class KorisnikService {
     @Autowired
     private KorisnikRepository korisnikRepository;
 
-        // metode iz KorisnikRepository
-        //zašto?
     public Korisnik save(Korisnik korisnik)
     {
         return this.korisnikRepository.save(korisnik);
@@ -35,6 +33,7 @@ public class KorisnikService {
     }
 
     //find One da li ce nam trebati?
+    //vraca korisnika po id-u
 
     public Korisnik login(String korisnicko_ime, String lozinka) {
         Korisnik korisnik = korisnikRepository.findByKorisnickoIme(korisnicko_ime);
@@ -42,9 +41,5 @@ public class KorisnikService {
             return null;
         return  korisnik;
     }
-
-
-
-
 
 }

@@ -1,7 +1,21 @@
 package com.webshop.repository;
 
+import com.webshop.dto.ProizvodDto;
+import com.webshop.model.Kategorija;
 import com.webshop.model.Proizvod;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
 
+import java.util.List;
+
+@Repository
 public interface ProizvodRepository  extends JpaRepository<Proizvod, Long> {
+
+    List<Proizvod> findByNazivAndOpis(String naziv, String opis);
+
+    List<Proizvod> findByCenaBetween(double cena1, double cena2);
+
+   // List<Proizvod> findByTipProdaje(ProizvodDto.TipProdaje tip_prodaje);
+
+    List<Proizvod> findByKategorija(Kategorija kategorija);
 }

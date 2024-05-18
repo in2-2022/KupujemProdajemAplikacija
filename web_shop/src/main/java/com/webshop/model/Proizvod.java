@@ -40,7 +40,7 @@ public class Proizvod implements Serializable {
 
     @Enumerated(EnumType.STRING)
     @Column
-    private Proizvod.TipProdaje tip_prodaje;
+    private TipProdaje tip_prodaje;
 
     @Column
     private LocalDate datum_objavljivanja;

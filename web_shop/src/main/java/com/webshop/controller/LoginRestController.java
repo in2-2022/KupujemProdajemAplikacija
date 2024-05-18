@@ -13,7 +13,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 public class LoginRestController {
-
+/*
     @Autowired
     private KorisnikService korisnikService;
 
@@ -33,7 +33,7 @@ public class LoginRestController {
         return ResponseEntity.ok("{\"message\": \"Uspesna prijava!\"}");
     }
 
-
+*/
 
 
 }

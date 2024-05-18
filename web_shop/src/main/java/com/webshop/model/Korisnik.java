@@ -44,11 +44,13 @@ public class Korisnik implements Serializable {
     @Column
     protected String lozinka;
 
+    protected String potvrda_lozinke;
+
     @Column
     protected LocalDate datum_rodjenja;
 
     @Column(nullable = true)
-    protected URL profilna_slika;
+    protected String profilna_slika;
 
     @Column
     protected  String opis;
@@ -64,7 +66,7 @@ public class Korisnik implements Serializable {
     }
 
     public Korisnik(Long id, String ime, String prezime, String korisnickoIme, String mail,
-                    String broj_telefona, String lozinka, LocalDate datum_rodjenja, URL profilna_slika,
+                    String broj_telefona, String lozinka, LocalDate datum_rodjenja, String profilna_slika,
                     String opis, Uloga uloga, boolean blokiran) {
         this.id = id;
         this.ime = ime;
@@ -79,6 +81,22 @@ public class Korisnik implements Serializable {
         this.uloga = uloga;
         this.blokiran = blokiran;
     }
+
+    //konstruktor po specifikaciji za registraciju
+
+    public Korisnik(String ime, String prezime, String korisnickoIme, String mail, String broj_telefona, String lozinka,
+                    String potvrda_lozinke, Korisnik.Uloga uloga) {
+        this.ime = ime;
+        this.prezime = prezime;
+        this.korisnickoIme = korisnickoIme;
+        this.mail = mail;
+        this.broj_telefona = broj_telefona;
+        this.lozinka = lozinka;
+        this.potvrda_lozinke = potvrda_lozinke;
+        this.uloga = uloga;
+    }
+
+
 
     public Long getId() {
         return id;
@@ -112,7 +130,7 @@ public class Korisnik implements Serializable {
         return datum_rodjenja;
     }
 
-    public URL getProfilna_slika() {
+    public String getProfilna_slika() {
         return profilna_slika;
     }
 
@@ -160,7 +178,7 @@ public class Korisnik implements Serializable {
         this.datum_rodjenja = datum_rodjenja;
     }
 
-    public void setProfilna_slika(URL profilna_slika) {
+    public void setProfilna_slika(String profilna_slika) {
         this.profilna_slika = profilna_slika;
     }
 
