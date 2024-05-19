@@ -22,6 +22,11 @@ public class KorisnikRestController {
     @Autowired
     private KorisnikService korisnikService;
 
+    /*public KorisnikRestController(KorisnikService korisnikService) {
+        this.korisnikService = korisnikService;
+    }*/
+
+    //radi
     @GetMapping("/pocetna-stranica")
     public String welcome(){
         return "Dobrodosli na stranicu!";
@@ -45,18 +50,20 @@ public class KorisnikRestController {
             throw new Exception("Neispravna lozinka!!!");
         }
 
-        Korisnik korisnik = new Korisnik (korisnikDto.getIme(), korisnikDto.getPrezime(), korisnikDto.getKorisnickoIme(), korisnikDto.getMail(),
-                korisnikDto.getBroj_telefona(), korisnikDto.getLozinka(),
-                korisnikDto.getPotvrda_lozinke(), korisnikDto.getUloga());
+        //pravi korisnika koji ima sva polja iz Korisnik klase
+        Korisnik korisnik = new Korisnik (korisnikDto.getId(), korisnikDto.getIme(), korisnikDto.getPrezime(), korisnikDto.getKorisnickoIme(), korisnikDto.getMail(),
+                korisnikDto.getBroj_telefona(), korisnikDto.getLozinka(), korisnikDto.getDatum_rodjenja(), korisnikDto.getProfilnaSlika(), korisnikDto.getOpis(),
+                korisnikDto.getUloga(), korisnikDto.isBlokiran());
 
+        //korisnikService.save(korisnik);
 
         Korisnik noviKorisnik= this.korisnikService.save(korisnik);
 
 
-        //konstruktor bez korisnickog id-a i uloge
-        KorisnikDto noviKorisnikDto = new KorisnikDto(noviKorisnik.getIme(), noviKorisnik.getPrezime(),
-                noviKorisnik.getKorisnickoIme(), noviKorisnik.getMail(), noviKorisnik.getBroj_telefona(), noviKorisnik.getLozinka(), noviKorisnik.getDatum_rodjenja(),
-                noviKorisnik.getProfilna_slika(), noviKorisnik.getOpis(), noviKorisnik.isBlokiran());
+        //konstruktor koji odgovara formatu KorisnikDto
+        KorisnikDto noviKorisnikDto = new KorisnikDto(noviKorisnik.getId(), noviKorisnik.getIme(), noviKorisnik.getPrezime(),
+                noviKorisnik.getKorisnickoIme(), noviKorisnik.getMail(), noviKorisnik.getBroj_telefona(), noviKorisnik.getDatum_rodjenja(),
+                noviKorisnik.getProfilna_slika(), noviKorisnik.getOpis(), noviKorisnik.getUloga(), noviKorisnik.isBlokiran());
 
 
         // videti sta da prosledjujemo korisniku !!!
@@ -78,11 +85,16 @@ public class KorisnikRestController {
 
         session.setAttribute("korisnik", ulogovaniKorisnik);
 
-        return ResponseEntity.ok("{}");
+        return ResponseEntity.ok("Uspesno ste se ulogovali!");
     }
+
+
 
         //da li umesto ovoga treba izbor uloge?
         //PostMapping
+
+    //radi - ispisuje kada korisnik nije ulogovan
+    //kada je ulogovan -
     @GetMapping("/dobavljanjeUloge")
     public ResponseEntity<String> getUserRole(HttpSession session) {
         Korisnik korisnik = (Korisnik) session.getAttribute("korisnik");
@@ -96,6 +108,7 @@ public class KorisnikRestController {
         return ResponseEntity.ok(userRole);
     }
 
+    //radi
     @PostMapping("/logout")
     public ResponseEntity Logout(HttpSession session){
         Korisnik ulogovaniKorisnik = (Korisnik) session.getAttribute("korisnik");
@@ -124,7 +137,7 @@ public class KorisnikRestController {
 
     }
 
-
+    //radi
     @GetMapping(value= "/prikaz-profila/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<KorisnikDto> getKorisnik(@PathVariable Long id)
     {
@@ -132,8 +145,8 @@ public class KorisnikRestController {
         Optional<Korisnik> optKorisnik = this.korisnikService.findById(id);
         Korisnik korisnik = optKorisnik.get();
 
-        //konstruktor sa svim
-        KorisnikDto korisnikDto = new KorisnikDto(korisnik.getLozinka(), korisnik.getId(), korisnik.getIme(), korisnik.getPrezime(), korisnik.getKorisnickoIme(),
+        //konstruktor bez lozinke i potvrde lozinke
+        KorisnikDto korisnikDto = new KorisnikDto(korisnik.getId(), korisnik.getIme(), korisnik.getPrezime(), korisnik.getKorisnickoIme(),
                 korisnik.getMail(), korisnik.getBroj_telefona(), korisnik.getDatum_rodjenja(), korisnik.getProfilna_slika(), korisnik.getOpis(), korisnik.getUloga(),
                 korisnik.isBlokiran());
 
@@ -144,10 +157,6 @@ public class KorisnikRestController {
         return new ResponseEntity<>(korisnikDto, HttpStatus.OK);
     }
 
-
-    //tacke 1.1, 1.2, 1.3
-    //Proizvod Dto
-    //Kategorija Dto
 
 
 }

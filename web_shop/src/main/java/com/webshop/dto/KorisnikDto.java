@@ -1,5 +1,6 @@
 package com.webshop.dto;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.webshop.model.Korisnik;
 
 import java.net.URL;
@@ -15,7 +16,9 @@ public class KorisnikDto {
     private String korisnickoIme;
     private String mail;
     private String broj_telefona;
+    @JsonIgnore
     private String lozinka;
+    @JsonIgnore
     private String potvrda_lozinke;
     private LocalDate datum_rodjenja;
     private String profilnaSlika;
@@ -28,21 +31,23 @@ public class KorisnikDto {
 
     //konstruktor sa svim poljima
 
-    public KorisnikDto(String lozinka, Long id, String ime, String prezime, String korisnickoIme, String mail, String broj_telefona,
-                       LocalDate datum_rodjenja, String profilnaSlika, String opis, Korisnik.Uloga uloga, boolean blokiran) {
-        this.lozinka = lozinka;
+    public KorisnikDto(Long id, String ime, String prezime, String korisnickoIme, String mail, String broj_telefona, String lozinka,
+                       String potvrda_lozinke, LocalDate datum_rodjenja, String profilnaSlika, String opis, Korisnik.Uloga uloga, boolean blokiran) {
         this.id = id;
         this.ime = ime;
         this.prezime = prezime;
         this.korisnickoIme = korisnickoIme;
         this.mail = mail;
         this.broj_telefona = broj_telefona;
+        this.lozinka = lozinka;
+        this.potvrda_lozinke = potvrda_lozinke;
         this.datum_rodjenja = datum_rodjenja;
         this.profilnaSlika = profilnaSlika;
         this.opis = opis;
         this.uloga = uloga;
         this.blokiran = blokiran;
     }
+
 
     //konstruktor bez korisnickog imena i lozinke
 
@@ -92,6 +97,22 @@ public class KorisnikDto {
         this.uloga = uloga;
     }
 
+    //konstruktor bez lozinke i potvrde lozinke
+    //koriscen za prikaz podataka u postmanu
+    public KorisnikDto(Long id, String ime, String prezime, String korisnickoIme, String mail, String broj_telefona, LocalDate datum_rodjenja,
+                       String profilnaSlika, String opis, Korisnik.Uloga uloga, boolean blokiran) {
+        this.id = id;
+        this.ime = ime;
+        this.prezime = prezime;
+        this.korisnickoIme = korisnickoIme;
+        this.mail = mail;
+        this.broj_telefona = broj_telefona;
+        this.datum_rodjenja = datum_rodjenja;
+        this.profilnaSlika = profilnaSlika;
+        this.opis = opis;
+        this.uloga = uloga;
+        this.blokiran = blokiran;
+    }
 
     public Long getId() {
         return id;

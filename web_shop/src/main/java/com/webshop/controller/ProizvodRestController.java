@@ -75,4 +75,15 @@ public class ProizvodRestController {
         return new ResponseEntity<>(proizvodi, HttpStatus.OK);
     }
 
+    @GetMapping(value ="/kategorija/{kategorijaId}")
+    public ResponseEntity<List<Proizvod>> getProductsByCategory(@PathVariable Long kategorijaId) {
+        List<Proizvod> products = proizvodService.findByKategorijaId(kategorijaId);
+        if (products.isEmpty()) {
+            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+        }
+        return new ResponseEntity<>(products, HttpStatus.OK);
+    }
+
+
+
 }

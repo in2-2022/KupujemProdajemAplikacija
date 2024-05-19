@@ -21,13 +21,13 @@ public class KategorijaService {
     @Autowired
     private KategorijaRepository kategorijaRepository;
 
-    public List<Proizvod> findById(long id) {
+   /* public List<Proizvod> findById(long id) {
         return kategorijaRepository.findById(id);
     }
 
     public List<Proizvod> findByNaziv(String naziv){
         return kategorijaRepository.findByNaziv(naziv);
-    }
+    }*/
 
 
 }

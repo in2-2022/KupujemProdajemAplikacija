@@ -35,8 +35,8 @@ public class KorisnikService {
     //find One da li ce nam trebati?
     //vraca korisnika po id-u
 
-    public Korisnik login(String korisnicko_ime, String lozinka) {
-        Korisnik korisnik = korisnikRepository.findByKorisnickoIme(korisnicko_ime);
+    public Korisnik login(String korisnickoIme, String lozinka) {
+        Korisnik korisnik = korisnikRepository.findByKorisnickoIme(korisnickoIme);
         if(korisnik == null || !korisnik.getLozinka().equals(lozinka))
             return null;
         return  korisnik;

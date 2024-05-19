@@ -19,4 +19,6 @@ public interface ProizvodRepository  extends JpaRepository<Proizvod, Long> {
     List<Proizvod> findByKategorija(Kategorija kategorija);
 
     List<Proizvod> findByNaziv(String naziv);
+
+    List<Proizvod> findByKategorijaId(Long kategorijaId);
 }

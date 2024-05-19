@@ -12,8 +12,8 @@ import java.util.Optional;
 @Repository
 public interface KategorijaRepository extends JpaRepository<Kategorija, Long> {
 
-    List<Proizvod> findById(long id);
+    //List<Proizvod> findById(long id);
 
-    List<Proizvod> findByNaziv(String naziv);
+   // List<Proizvod> findByNaziv(String naziv);
 
 }
