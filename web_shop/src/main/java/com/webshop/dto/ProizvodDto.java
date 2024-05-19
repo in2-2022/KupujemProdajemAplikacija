@@ -15,7 +15,7 @@ public class ProizvodDto {
     private double cena;
     private String SlikaUrl;
 
-  //  @Enumerated(EnumType.STRING)
+    @Enumerated(EnumType.STRING)
     private TipProdaje tipProdaje;
 
 

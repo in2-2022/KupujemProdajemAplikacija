@@ -29,7 +29,6 @@ public class ProizvodService {
         return null;
     }
 
-    //public Korisnik findByMail(String mail) { return this.korisnikRepository.findByMail(mail); }
 
     public List<Proizvod> findByNazivAndOpis (String naziv, String opis){
         return proizvodRepository.findByNazivAndOpis(naziv, opis);
@@ -40,12 +39,16 @@ public class ProizvodService {
     }
 
 
-   /* public List<Proizvod> findByTipProdaje(ProizvodDto.TipProdaje tipProdaje) {
+    public List<Proizvod> findByTipProdaje(Proizvod.TipProdaje tipProdaje) {
         return proizvodRepository.findByTipProdaje(tipProdaje);
-    } //this.*/
+    } //this.
 
     public List<Proizvod> findByKategorija (Kategorija kategorija) {
         return proizvodRepository.findByKategorija(kategorija);
     }
+
+    public List<Proizvod> findByNaziv(String naziv){return proizvodRepository.findByNaziv(naziv);}
+
+    public Proizvod getById(Long id){return this.proizvodRepository.getById(id);}
 
 }

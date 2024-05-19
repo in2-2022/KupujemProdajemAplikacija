@@ -40,7 +40,7 @@ public class Proizvod implements Serializable {
 
     @Enumerated(EnumType.STRING)
     @Column
-    private TipProdaje tip_prodaje;
+    private TipProdaje tipProdaje;
 
     @Column
     private LocalDate datum_objavljivanja;
@@ -73,7 +73,7 @@ public class Proizvod implements Serializable {
         this.opis = opis;
         this.slika = slika;
         this.cena = cena;
-        this.tip_prodaje = tip_prodaje;
+        this.tipProdaje = tip_prodaje;
         this.datum_objavljivanja = datum_objavljivanja;
         this.prodavac = prodavac;
         this.prodat = prodat;
@@ -130,11 +130,11 @@ public class Proizvod implements Serializable {
     }
 
     public TipProdaje getTipProdaje() {
-        return tip_prodaje;
+        return tipProdaje;
     }
 
     public void setTip_prodaje(TipProdaje tip_prodaje) {
-        this.tip_prodaje = tip_prodaje;
+        this.tipProdaje = tip_prodaje;
     }
 
     public LocalDate getDatum_objavljivanja() {

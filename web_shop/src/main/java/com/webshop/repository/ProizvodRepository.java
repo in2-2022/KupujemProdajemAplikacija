@@ -1,6 +1,5 @@
 package com.webshop.repository;
 
-import com.webshop.dto.ProizvodDto;
 import com.webshop.model.Kategorija;
 import com.webshop.model.Proizvod;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -15,7 +14,9 @@ public interface ProizvodRepository  extends JpaRepository<Proizvod, Long> {
 
     List<Proizvod> findByCenaBetween(double cena1, double cena2);
 
-   // List<Proizvod> findByTipProdaje(ProizvodDto.TipProdaje tip_prodaje);
+    List<Proizvod> findByTipProdaje(Proizvod.TipProdaje tipProdaje);
 
     List<Proizvod> findByKategorija(Kategorija kategorija);
+
+    List<Proizvod> findByNaziv(String naziv);
 }
