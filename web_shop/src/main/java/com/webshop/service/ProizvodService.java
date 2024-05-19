@@ -22,7 +22,7 @@ public class ProizvodService {
 
     Proizvod getByNaziv(String naziv){return proizvodRepository.getByNaziv(naziv);}
 
-    Proizvod findByNaziv(String naziv){return proizvodRepository.findByNaziv(naziv);}
+    public Proizvod findByNaziv(String naziv){return proizvodRepository.findByNaziv(naziv);}
 
     public Proizvod getById(Long id){return this.proizvodRepository.getById(id);}
 }

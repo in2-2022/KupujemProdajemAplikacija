@@ -90,4 +90,12 @@ public class PrijavaProfila implements Serializable {
     public void setStatus(Status status) {
         this.status = status;
     }
+
+    public Korisnik getNovi_korisnik() {
+        return novi_korisnik;
+    }
+
+    public PrijavaProfila(String razlog_prijave) {
+        this.razlog_prijave = razlog_prijave;
+    }
 }

@@ -7,6 +7,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class ProdavacService {
@@ -22,6 +23,10 @@ public class ProdavacService {
  /*   public Prodavac findByEmail(String email){
         return prodavacRepository.findByEmail(mail);
     }  */
+
+    public Optional<Prodavac> findById(Long id) {
+        return this.prodavacRepository.findById(id);
+    }
 
     public Prodavac save(Prodavac prodavac){
         return prodavacRepository.save(prodavac);

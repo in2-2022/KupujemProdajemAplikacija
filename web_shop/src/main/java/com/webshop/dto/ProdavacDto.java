@@ -16,13 +16,14 @@ import java.util.Set;
 
 public class ProdavacDto {
 
+    private Long id;
     private String ime;
     private String prezime;
     private String korisnicko_ime;
     private String mail;
     private String br_telefona;
     private LocalDate datum_rodjenja;
-    private URL profilna_slika;
+    private String profilna_slika;
     private String opis;
     private Korisnik.Uloga uloga;
     private boolean blokiran;
@@ -35,7 +36,7 @@ public class ProdavacDto {
 
     public ProdavacDto() {}
 
-    public ProdavacDto(String prezime, String korisnicko_ime, String ime, String mail, String br_telefona, LocalDate datum_rodjenja, URL profilna_slika, String opis, boolean blokiran, Korisnik.Uloga uloga, Set<Proizvod> proizvodi_na_prodaju, Set<Recenzija> recenzije_od_korisnika, double prosecna_ocena) {
+    public ProdavacDto(String prezime, String korisnicko_ime, String ime, String mail, String br_telefona, LocalDate datum_rodjenja, String profilna_slika, String opis, boolean blokiran, Korisnik.Uloga uloga, Set<Proizvod> proizvodi_na_prodaju, Set<Recenzija> recenzije_od_korisnika, double prosecna_ocena) {
         this.prezime = prezime;
         this.korisnicko_ime = korisnicko_ime;
         this.ime = ime;
@@ -91,7 +92,7 @@ public class ProdavacDto {
         return datum_rodjenja;
     }
 
-    public URL getProfilna_slika() {
+    public String getProfilna_slika() {
         return profilna_slika;
     }
 
@@ -121,5 +122,9 @@ public class ProdavacDto {
 
     public String getLozinka() {
         return lozinka;
+    }
+
+    public Long getId() {
+        return id;
     }
 }

@@ -60,7 +60,7 @@ public class Kupac extends Korisnik implements Serializable {
         this.prosecna_ocena = prosecna_ocena;
     }
 
-    public Kupac(Long id, String ime, String prezime, String korisnickoIme, String mail, String broj_telefona, String lozinka, LocalDate datum_rodjenja, URL profilna_slika, String opis, Uloga uloga, boolean blokiran, Long id1, Set<Proizvod> kupljeni_proizvodi, Set<Recenzija> recenzije, double prosecna_ocena) {
+    public Kupac(Long id, String ime, String prezime, String korisnickoIme, String mail, String broj_telefona, String lozinka, LocalDate datum_rodjenja, String profilna_slika, String opis, Uloga uloga, boolean blokiran, Long id1, Set<Proizvod> kupljeni_proizvodi, Set<Recenzija> recenzije, double prosecna_ocena) {
         super(id, ime, prezime, korisnickoIme, mail, broj_telefona, lozinka, datum_rodjenja, profilna_slika, opis, uloga, blokiran);
         this.kupljeni_proizvodi = kupljeni_proizvodi;
         this.recenzije = recenzije;

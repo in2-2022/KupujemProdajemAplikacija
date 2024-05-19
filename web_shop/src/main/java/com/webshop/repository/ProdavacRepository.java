@@ -5,6 +5,7 @@ import com.webshop.model.Prodavac;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;
+import java.util.Optional;
 
 public interface ProdavacRepository extends JpaRepository<Prodavac, Long> {
 
@@ -14,4 +15,6 @@ public interface ProdavacRepository extends JpaRepository<Prodavac, Long> {
     public Prodavac getById(long id);
     List<Prodavac> findAll();
     List<Prodavac> findByImeAndPrezime(String ime, String prezime);
+
+    public Optional<Prodavac> findById(Long id);
 }
