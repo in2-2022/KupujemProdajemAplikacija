@@ -28,7 +28,7 @@ public class Proizvod implements Serializable {
     private String opis;
 
     @Column
-    private URL slika;
+    private String slika;
 
     //jedna kategorija ima vise proizvoda
     @ManyToOne(fetch = FetchType.EAGER, cascade = CascadeType.ALL)
@@ -67,7 +67,7 @@ public class Proizvod implements Serializable {
     @Column
     private boolean prodat;
 
-   public Proizvod(long id, String naziv, String opis, URL slika, double cena, TipProdaje tip_prodaje, LocalDate datum_objavljivanja, Prodavac prodavac, boolean prodat) {
+   public Proizvod(long id, String naziv, String opis, String slika, double cena, TipProdaje tip_prodaje, LocalDate datum_objavljivanja, Prodavac prodavac, boolean prodat) {
         this.id = id;
         this.naziv = naziv;
         this.opis = opis;
@@ -79,7 +79,7 @@ public class Proizvod implements Serializable {
         this.prodat = prodat;
     }
 
-    public Proizvod(String naziv, String opis, URL slika, double cena, Kategorija kategorija, TipProdaje tip_prodaje) {
+    public Proizvod(String naziv, String opis, String slika, double cena, Kategorija kategorija, TipProdaje tip_prodaje) {
         this.naziv = naziv;
         this.opis = opis;
         this.slika = slika;
@@ -114,11 +114,11 @@ public class Proizvod implements Serializable {
         this.opis = opis;
     }
 
-    public URL getSlika() {
+    public String getSlika() {
         return slika;
     }
 
-    public void setSlika(URL slika) {
+    public void setSlika(String slika) {
         this.slika = slika;
     }
 
@@ -180,5 +180,9 @@ public class Proizvod implements Serializable {
 
     public Set<Ponuda> getPonude() {
         return ponude;
+    }
+
+    public Kupac getKupac() {
+        return kupac;
     }
 }

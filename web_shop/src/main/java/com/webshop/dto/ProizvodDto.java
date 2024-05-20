@@ -13,7 +13,7 @@ public class ProizvodDto {
 
     private String naziv;
     private String opis;
-    private URL slika;
+    private String slika;
     private double cena;
     private Kategorija kategorija;
     private Proizvod.TipProdaje tipProdaje;
@@ -33,13 +33,24 @@ public class ProizvodDto {
         this.tipProdaje = proizvod.getTipProdaje();
     }
 
-    public ProizvodDto(String naziv, String opis, URL slika, double cena, Kategorija kategorija, Proizvod.TipProdaje tipProdaje) {
+    public ProizvodDto(String naziv, String opis, String slika, double cena, Kategorija kategorija, Proizvod.TipProdaje tipProdaje) {
         this.naziv = naziv;
         this.opis = opis;
         this.slika = slika;
         this.cena = cena;
         this.kategorija = kategorija;
         this.tipProdaje = tipProdaje;
+    }
+
+    public ProizvodDto(String naziv, String opis, String slika, double cena, Kategorija kategorija, Proizvod.TipProdaje tipProdaje, LocalDate datum_objavljivanja, boolean prodat) {
+        this.naziv = naziv;
+        this.opis = opis;
+        this.slika = slika;
+        this.cena = cena;
+        this.kategorija = kategorija;
+        this.tipProdaje = tipProdaje;
+        this.datum_objavljivanja = datum_objavljivanja;
+        this.prodat = prodat;
     }
 
     public String getNaziv() {
@@ -50,7 +61,7 @@ public class ProizvodDto {
         return opis;
     }
 
-    public URL getSlika() {
+    public String getSlika() {
         return slika;
     }
 

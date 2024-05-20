@@ -27,7 +27,9 @@ public class ProdavacDto {
     private String opis;
     private Korisnik.Uloga uloga;
     private boolean blokiran;
+   // @JsonIgnore
     private Set<Proizvod> proizvodi_na_prodaju = new HashSet<>();
+    @JsonIgnore
     private Set<Recenzija> recenzije_od_korisnika = new HashSet<>();
     private double prosecna_ocena;
 
@@ -49,6 +51,21 @@ public class ProdavacDto {
         this.uloga = uloga;
         this.proizvodi_na_prodaju = proizvodi_na_prodaju;
         this.recenzije_od_korisnika = recenzije_od_korisnika;
+        this.prosecna_ocena = prosecna_ocena;
+    }
+
+    public ProdavacDto(Long id, String ime, String prezime, String korisnicko_ime, String mail, String br_telefona, LocalDate datum_rodjenja, String profilna_slika, String opis, Korisnik.Uloga uloga, boolean blokiran, double prosecna_ocena) {
+        this.id = id;
+        this.ime = ime;
+        this.prezime = prezime;
+        this.korisnicko_ime = korisnicko_ime;
+        this.mail = mail;
+        this.br_telefona = br_telefona;
+        this.datum_rodjenja = datum_rodjenja;
+        this.profilna_slika = profilna_slika;
+        this.opis = opis;
+        this.uloga = uloga;
+        this.blokiran = blokiran;
         this.prosecna_ocena = prosecna_ocena;
     }
 

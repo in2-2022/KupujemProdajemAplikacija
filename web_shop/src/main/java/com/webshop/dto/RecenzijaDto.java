@@ -1,5 +1,6 @@
 package com.webshop.dto;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.webshop.model.Korisnik;
 import com.webshop.model.Recenzija;
 
@@ -10,6 +11,7 @@ public class RecenzijaDto {
     private double ocena;
     private String komentar;
     private Date datum_recenzije;
+    @JsonIgnore
     private Korisnik korisnik;
 
     public double getOcena() {

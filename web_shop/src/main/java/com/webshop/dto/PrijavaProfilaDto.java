@@ -50,4 +50,8 @@ public class PrijavaProfilaDto {
         this.prijavljeniKorisnik=prijavaProfila.getKorisnik();
         this.status_prijave=prijavaProfila.getStatus();
     }
+
+    public PrijavaProfilaDto(String razlog_prijave) {
+        this.razlog_prijave = razlog_prijave;
+    }
 }

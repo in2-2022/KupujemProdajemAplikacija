@@ -1,5 +1,6 @@
 package com.webshop.dto;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.webshop.model.Korisnik;
 import com.webshop.model.Kupac;
 import com.webshop.model.Proizvod;
@@ -22,7 +23,9 @@ public class KupacDto {
     private String opis;
     private Korisnik.Uloga uloga;
     private boolean blokiran;
+    @JsonIgnore
     private Set<Proizvod> kupljeni_proizvodi = new HashSet<>();
+    @JsonIgnore
     private Set<Recenzija> recenzije_od_korisnika = new HashSet<>();
     private double prosecna_ocena;
 
@@ -116,6 +119,21 @@ public class KupacDto {
         this.blokiran = blokiran;
         this.kupljeni_proizvodi = kupljeni_proizvodi;
         this.recenzije_od_korisnika = recenzije_od_korisnika;
+        this.prosecna_ocena = prosecna_ocena;
+    }
+
+    public KupacDto(Long id, String ime, String prezime, String korisnicko_ime, String mail, String br_telefona, LocalDate datum_rodjenja, String profilna_slika, String opis, Korisnik.Uloga uloga, boolean blokiran, double prosecna_ocena) {
+        this.id = id;
+        this.ime = ime;
+        this.prezime = prezime;
+        this.korisnicko_ime = korisnicko_ime;
+        this.mail = mail;
+        this.br_telefona = br_telefona;
+        this.datum_rodjenja = datum_rodjenja;
+        this.profilna_slika = profilna_slika;
+        this.opis = opis;
+        this.uloga = uloga;
+        this.blokiran = blokiran;
         this.prosecna_ocena = prosecna_ocena;
     }
 }
