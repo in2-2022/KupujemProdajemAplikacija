@@ -52,8 +52,8 @@ public class ProizvodService {
     public Proizvod getById(Long id){return this.proizvodRepository.getById(id);}
 
 
-    public List<Proizvod> findByKategorijaId(Long kategorijaId) {
-        return proizvodRepository.findByKategorijaId(kategorijaId);
+    public List<Proizvod> findByKategorijaNaziv(String kategorijaNaziv) {
+        return proizvodRepository.findByKategorijaNaziv(kategorijaNaziv);
     }
 
 

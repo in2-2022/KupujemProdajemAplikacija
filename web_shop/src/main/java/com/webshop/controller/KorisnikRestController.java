@@ -5,6 +5,7 @@ import com.webshop.dto.LoginDto;
 import com.webshop.model.Korisnik;
 import com.webshop.service.KorisnikService;
 import jakarta.servlet.http.HttpSession;
+import org.apache.coyote.BadRequestException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -51,11 +52,12 @@ public class KorisnikRestController {
         }
 
         //pravi korisnika koji ima sva polja iz Korisnik klase
-        Korisnik korisnik = new Korisnik (korisnikDto.getId(), korisnikDto.getIme(), korisnikDto.getPrezime(), korisnikDto.getKorisnickoIme(), korisnikDto.getMail(),
+        //bez id-a zato što ga automatski generiše
+        Korisnik korisnik = new Korisnik (null, korisnikDto.getIme(), korisnikDto.getPrezime(), korisnikDto.getKorisnickoIme(), korisnikDto.getMail(),
                 korisnikDto.getBroj_telefona(), korisnikDto.getLozinka(), korisnikDto.getDatum_rodjenja(), korisnikDto.getProfilnaSlika(), korisnikDto.getOpis(),
                 korisnikDto.getUloga(), korisnikDto.isBlokiran());
 
-        //korisnikService.save(korisnik);
+        korisnikService.save(korisnik);
 
         Korisnik noviKorisnik= this.korisnikService.save(korisnik);
 
@@ -65,13 +67,12 @@ public class KorisnikRestController {
                 noviKorisnik.getKorisnickoIme(), noviKorisnik.getMail(), noviKorisnik.getBroj_telefona(), noviKorisnik.getDatum_rodjenja(),
                 noviKorisnik.getProfilna_slika(), noviKorisnik.getOpis(), noviKorisnik.getUloga(), noviKorisnik.isBlokiran());
 
-
-        // videti sta da prosledjujemo korisniku !!!
-
         return new ResponseEntity<>(noviKorisnikDto, HttpStatus.CREATED);
 
     }
 
+
+    //radi
     @PostMapping("/login")
     public ResponseEntity<String> login(@RequestBody LoginDto loginDto, HttpSession session){
         // proverimo da li su podaci validni
@@ -108,7 +109,7 @@ public class KorisnikRestController {
         return ResponseEntity.ok(userRole);
     }
 
-    //radi
+    //radi - ispisuje zabranjeno
     @PostMapping("/logout")
     public ResponseEntity Logout(HttpSession session){
         Korisnik ulogovaniKorisnik = (Korisnik) session.getAttribute("korisnik");
@@ -117,7 +118,7 @@ public class KorisnikRestController {
             return new ResponseEntity("Zabranjeno.", HttpStatus.FORBIDDEN);
 
         session.invalidate();
-        return new ResponseEntity("Uspesno izlogan.", HttpStatus.OK);
+        return new ResponseEntity("Uspesno izlogovan.", HttpStatus.OK);
     }
 
     @PostMapping("/potvrda-lozinke")
