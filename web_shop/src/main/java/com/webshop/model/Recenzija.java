@@ -82,4 +82,8 @@ public class Recenzija implements Serializable {
     public void setDatumRecenzije(Date datum_recenzije) {
         this.datum_recenzije = datum_recenzije;
     }
+
+    public Korisnik getKorisnik() {
+        return korisnik;
+    }
 }

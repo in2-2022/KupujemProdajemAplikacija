@@ -1,5 +1,6 @@
 package com.webshop.dto;
 
+import com.webshop.model.Korisnik;
 import com.webshop.model.Recenzija;
 
 import java.util.Date;
@@ -9,6 +10,7 @@ public class RecenzijaDto {
     private double ocena;
     private String komentar;
     private Date datum_recenzije;
+    private Korisnik korisnik;
 
     public double getOcena() {
         return ocena;
@@ -20,6 +22,10 @@ public class RecenzijaDto {
 
     public Date getDatum_recenzije() {
         return datum_recenzije;
+    }
+
+    public Korisnik getKorisnik() {
+        return korisnik;
     }
 
     public RecenzijaDto(){}
@@ -34,5 +40,12 @@ public class RecenzijaDto {
         this.ocena = ocena;
         this.komentar = komentar;
         this.datum_recenzije = datum_recenzije;
+    }
+
+    public RecenzijaDto(double ocena, String komentar, Date datum_recenzije, Korisnik korisnik) {
+        this.ocena = ocena;
+        this.komentar = komentar;
+        this.datum_recenzije = datum_recenzije;
+        this.korisnik = korisnik;
     }
 }
