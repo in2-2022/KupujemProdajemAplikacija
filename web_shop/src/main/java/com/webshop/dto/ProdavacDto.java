@@ -27,7 +27,7 @@ public class ProdavacDto {
     private String opis;
     private Korisnik.Uloga uloga;
     private boolean blokiran;
-   // @JsonIgnore
+    @JsonIgnore
     private Set<Proizvod> proizvodi_na_prodaju = new HashSet<>();
     @JsonIgnore
     private Set<Recenzija> recenzije_od_korisnika = new HashSet<>();

@@ -31,9 +31,9 @@ public class Proizvod implements Serializable {
     private String slika;
 
     //jedna kategorija ima vise proizvoda
-    @ManyToOne(fetch = FetchType.EAGER, cascade = CascadeType.ALL)
+    @ManyToOne
     @JoinColumn(name = "kategorija_id", referencedColumnName = "id")
-    private Kategorija kategorija;  //bez inicijalizacije
+    private Kategorija kategorija=new Kategorija();  //bez inicijalizacije
 
     @Column
     private double cena;

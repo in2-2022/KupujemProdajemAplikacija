@@ -4,6 +4,7 @@ import com.webshop.model.Kategorija;
 
 public class KategorijaDto {
 
+    private long id;
     private String naziv;
 
     public KategorijaDto() {}
@@ -16,7 +17,12 @@ public class KategorijaDto {
         return naziv;
     }
 
-    public KategorijaDto(String naziv) {
+    public long getId() {
+        return id;
+    }
+
+    public KategorijaDto(long id, String naziv) {
+        this.id = id;
         this.naziv = naziv;
     }
 }
