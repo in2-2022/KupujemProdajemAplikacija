@@ -9,8 +9,10 @@ public class PrijavaProfilaDto {
 
     private String razlog_prijave;
     private LocalDate datum_podnosenja_prijave;
-    private Korisnik korisnik_koji_je_podneo;
-    private Korisnik prijavljeniKorisnik;
+   // private Korisnik korisnik_koji_je_podneo;
+   // private Korisnik prijavljeniKorisnik;
+    private Long korisnik_koji_je_podneoId;
+    private Long prijavljeniKorisnikId;
     private PrijavaProfila.Status status_prijave;
 
     public PrijavaProfilaDto() {}
@@ -23,35 +25,53 @@ public class PrijavaProfilaDto {
         return datum_podnosenja_prijave;
     }
 
-    public Korisnik getKorisnik_koji_je_podneo() {
-        return korisnik_koji_je_podneo;
+    public Long getKorisnik_koji_je_podneoId() {
+        return korisnik_koji_je_podneoId;
     }
+
+    public Long getPrijavljeniKorisnikId() {
+        return prijavljeniKorisnikId;
+    }
+
+    /*  public Korisnik getKorisnik_koji_je_podneo() {
+        return korisnik_koji_je_podneo;
+    }  */
 
     public PrijavaProfila.Status getStatus_prijave() {
         return status_prijave;
     }
 
-    public Korisnik getPrijavljeniKorisnik() {
+ /*   public Korisnik getPrijavljeniKorisnik() {
         return prijavljeniKorisnik;
-    }
+    }   */
 
-    public PrijavaProfilaDto(String razlog_prijave, LocalDate datum_podnosenja_prijave, Korisnik korisnik_koji_je_podneo, Korisnik prijavljeniKorisnik, PrijavaProfila.Status status_prijave) {
+    public PrijavaProfilaDto(String razlog_prijave, LocalDate datum_podnosenja_prijave, Long korisnik_koji_je_podneoId, Long prijavljeniKorisnikId, PrijavaProfila.Status status_prijave) {
         this.razlog_prijave = razlog_prijave;
         this.datum_podnosenja_prijave = datum_podnosenja_prijave;
-        this.korisnik_koji_je_podneo = korisnik_koji_je_podneo;
-        this.prijavljeniKorisnik = prijavljeniKorisnik;
+        this.korisnik_koji_je_podneoId = korisnik_koji_je_podneoId;
+        this.prijavljeniKorisnikId = prijavljeniKorisnikId;
         this.status_prijave = status_prijave;
     }
 
-    public PrijavaProfilaDto(PrijavaProfila prijavaProfila) {
+  /*  public PrijavaProfilaDto(PrijavaProfila prijavaProfila) {
         this.razlog_prijave=prijavaProfila.getRazlog_prijave();
         this.datum_podnosenja_prijave=prijavaProfila.getDatum_podnosenja_prijave();
-        this.korisnik_koji_je_podneo=prijavaProfila.getNovi_korisnik();
-        this.prijavljeniKorisnik=prijavaProfila.getKorisnik();
+        this.korisnik_koji_je_podneoId=prijavaProfila.getKorisnik_koji_podnosi_prijavu().getId();
+        this.prijavljeniKorisnikId=prijavaProfila.getPrijavljeni_korisnik().getId();
         this.status_prijave=prijavaProfila.getStatus();
-    }
+    }  */
 
     public PrijavaProfilaDto(String razlog_prijave) {
         this.razlog_prijave = razlog_prijave;
     }
+
+    public  PrijavaProfilaDto(PrijavaProfila pr){
+        this.razlog_prijave=pr.getRazlog_prijave();
+        this.datum_podnosenja_prijave=pr.getDatum_podnosenja_prijave();
+        this.korisnik_koji_je_podneoId=pr.getKorisnik_koji_podnosi_prijavu().getId();
+        this.prijavljeniKorisnikId=pr.getPrijavljeni_korisnik().getId();
+        this.status_prijave=pr.getStatus();
+    }
+
+
 }

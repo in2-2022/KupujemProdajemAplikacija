@@ -1,5 +1,6 @@
 package com.webshop.dto;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.webshop.model.Korisnik;
 
 import java.time.LocalDate;
@@ -12,7 +13,9 @@ public class KorisnikDto {
     private String korisnickoIme;
     private String mail;
     private String broj_telefona;
+    @JsonIgnore
     private String lozinka;
+    @JsonIgnore
     private String potvrda_lozinke;
     private LocalDate datum_rodjenja;
     private String profilnaSlika;

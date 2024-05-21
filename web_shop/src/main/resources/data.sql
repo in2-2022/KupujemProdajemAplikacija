@@ -4,6 +4,7 @@ INSERT INTO korisnik( ime, prezime, korisnicko_ime, mail, broj_telefona, lozinka
 INSERT INTO korisnik( ime, prezime, korisnicko_ime, mail, broj_telefona, lozinka, datum_rodjenja, profilna_slika, opis, uloga, blokiran) VALUES ( 'Luka', 'Rakic', 'lukisa', 'lukaa@gmail.com', '0627131899', 'boban12', '1995-01-05', ' ', 'kul stvari prodajem', 'PRODAVAC', 0);
 INSERT INTO korisnik( ime, prezime, korisnicko_ime, mail, broj_telefona, lozinka, datum_rodjenja, profilna_slika, opis, uloga, blokiran) VALUES ( 'Gordana', 'Zaric', 'goca', 'gordana@gmail.com', '0607624409', 'valjevo234', '1967-05-08', ' ', 'majka dvoje dece', 'KUPAC', 0);
 INSERT INTO korisnik( ime, prezime, korisnicko_ime, mail, broj_telefona, lozinka, datum_rodjenja, profilna_slika, opis, uloga, blokiran) VALUES ( 'Petra', 'Matic', 'peki', 'petra@gmail.com', '0627821199', 'lozinka456', '2002-06-09', ' ', 'student', 'PRODAVAC', 0);
+INSERT INTO korisnik( ime, prezime, korisnicko_ime, mail, broj_telefona, lozinka, datum_rodjenja, profilna_slika, opis, uloga, blokiran) VALUES ( 'Milos', 'Mikic', 'mile88', 'milos@gmail.com', '0645672199', 'bg234', '1988-01-01', ' ', 'beograd', 'ADMINISTRATOR', 0);
 
 INSERT INTO prodavac(prosecna_ocena,id) VALUES (2.4,3);
 INSERT INTO prodavac(prosecna_ocena,id) VALUES (5,4);
@@ -33,9 +34,10 @@ INSERT INTO ponuda(cena,kupac_id, proizvod_id) VALUES ('9000',1, 1);
 INSERT INTO ponuda(cena,kupac_id, proizvod_id) VALUES ('2500',2, 2);
 INSERT INTO ponuda(cena,kupac_id, proizvod_id) VALUES ('16000',5, 3);
 
-INSERT INTO prijava_profila(razlog_prijave, datum_podnosenja_prijave, novi_korisnik_id,korisnik_id, status) VALUES ('prodaja', '2024-03-05', 6, 6, 'PODNETA');
-INSERT INTO prijava_profila(razlog_prijave, datum_podnosenja_prijave, novi_korisnik_id,korisnik_id, status) VALUES ('kupovina', '2020-03-08', 5, 5, 'PRIHVACENA');
-INSERT INTO prijava_profila(razlog_prijave, datum_podnosenja_prijave, novi_korisnik_id,korisnik_id, status) VALUES ('kupovina', '2020-02-09', 2,2, 'PRIHVACENA');
+INSERT INTO prijava_profila(razlog_prijave, datum_podnosenja_prijave, podnosi_id,prijavljeni_id, status) VALUES ('nije preuzeo proizvod na vreme', '2024-03-05', 3, 1, 'PODNETA');
+INSERT INTO prijava_profila(razlog_prijave, datum_podnosenja_prijave, podnosi_id,prijavljeni_id, status) VALUES ('platio je manje nego obecano', '2024-03-08', 4, 2, 'PRIHVACENA');
+INSERT INTO prijava_profila(razlog_prijave, datum_podnosenja_prijave, podnosi_id,prijavljeni_id, status) VALUES ('nepristojan je', '2023-02-09', 2,4, 'ODBIJENA');
+INSERT INTO prijava_profila(razlog_prijave, datum_podnosenja_prijave, podnosi_id,prijavljeni_id, status) VALUES ('predugo cekam paket', '2023-03-09', 2,4, 'PODNETA');
 
 
 

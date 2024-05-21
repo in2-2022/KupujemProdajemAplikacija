@@ -34,6 +34,8 @@ public class ProdavacRestController {
 
     @Autowired
     private KategorijaService kategorijaService;
+    @Autowired
+    private PrijavaProfilaService prijavaProfilaService;
 
 
     //treba videti sta se tacno unosi
@@ -433,22 +435,42 @@ public class ProdavacRestController {
 
 
 
-    //radi?
     //3.8
     @PostMapping(value = "/api/podnesi-prijavu/{korisnickoIme}")
     public  ResponseEntity<PrijavaProfilaDto> prijaviKupca(@PathVariable(value = "korisnickoIme") String korisnickoIme, @RequestBody PrijavaProfilaDto prijavaProfilaDto, HttpSession httpSession){
 
         Prodavac prijavljeniKorisnik = (Prodavac) httpSession.getAttribute("korisnik");
-
         Kupac kupac=kupacService.findByKorisnickoIme(korisnickoIme);
-        PrijavaProfila prijavaProfila=new PrijavaProfila(prijavaProfilaDto.getRazlog_prijave());  //da li treba datum i ostalo
-        //mozda samo prijava profila dto(razlog)
 
-        //prijavaProfila.setRazlog_prijave(prijavaProfilaDto.getRazlog_prijave());
+        //treba proveriti da li mu je prodao proizvod
 
-        //verovatno treba napraviti neku listu prijava za Administratora
+        Set<Proizvod> proizvodi_prodavca = new HashSet<>();
+        proizvodi_prodavca = prijavljeniKorisnik.getProizvodi();
+        boolean prodatKupcu = false;
 
-        PrijavaProfilaDto prijavaProfilaDto1=new PrijavaProfilaDto(prijavaProfila);  //mozda treba save(prijava)
+        for(Proizvod proizvod : proizvodi_prodavca) {
+            if(proizvod.getKupac().getId() == kupac.getId()){
+                prodatKupcu = true;
+                break;
+
+            }
+        }
+
+        if (!prodatKupcu) {
+            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+        }
+
+        PrijavaProfila prijavaProfila=new PrijavaProfila(prijavaProfilaDto.getRazlog_prijave(), prijavaProfilaDto.getDatum_podnosenja_prijave(),
+                (Korisnik) prijavljeniKorisnik,  (Korisnik) kupac, PrijavaProfila.Status.PODNETA);
+
+        PrijavaProfilaDto prijavaProfilaDto1=new PrijavaProfilaDto(prijavaProfila);
+        prijavaProfilaService.save(prijavaProfila);
+
+
+        List<PrijavaProfila> sve_prijave=prijavaProfilaService.findAll();
+        sve_prijave.add(prijavaProfila);
+
+
 
         return new ResponseEntity<>(prijavaProfilaDto1, HttpStatus.OK);
 
