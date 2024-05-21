@@ -1,12 +1,13 @@
 package com.webshop.dto;
 
 import com.webshop.model.Kategorija;
+import com.webshop.model.Proizvod;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
 
 public class ProizvodDto {
 
-    public enum  TipProdaje {FIKSNA_CENA, AUKCIJA}
+    //public enum  TipProdaje {FIKSNA_CENA, AUKCIJA}
 
    // private Long id;
     private String naziv;
@@ -16,13 +17,13 @@ public class ProizvodDto {
     private String SlikaUrl;
 
     @Enumerated(EnumType.STRING)
-    private TipProdaje tipProdaje;
+    private Proizvod.TipProdaje tipProdaje;
 
 
     public ProizvodDto() {}
 
     //konstruktor sa svim poljima
-    public ProizvodDto(String naziv,String opis, Kategorija kategorija, Long cena, String slikaUrl, TipProdaje tipProdaje) {
+    public ProizvodDto(String naziv,String opis, Kategorija kategorija, double cena, String slikaUrl, Proizvod.TipProdaje tipProdaje) {
         this.naziv = naziv;
        // this.id = id;
         this.opis = opis;
@@ -56,7 +57,7 @@ public class ProizvodDto {
         return cena;
     }
 
-    public TipProdaje getTipProdaje() {
+    public Proizvod.TipProdaje getTipProdaje() {
         return tipProdaje;
     }
 
@@ -84,7 +85,7 @@ public class ProizvodDto {
         SlikaUrl = slikaUrl;
     }
 
-    public void setTipProdaje(TipProdaje tipProdaje) {
+    public void setTipProdaje(Proizvod.TipProdaje tipProdaje) {
         this.tipProdaje = tipProdaje;
     }
 }

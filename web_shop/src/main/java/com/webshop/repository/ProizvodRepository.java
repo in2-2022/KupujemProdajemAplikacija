@@ -20,5 +20,5 @@ public interface ProizvodRepository  extends JpaRepository<Proizvod, Long> {
 
     List<Proizvod> findByKategorijaNaziv(String kategorijaNaziv);
 
-
+    List<Proizvod> findByKupacKorisnickoIme(String korisnickoIme);
 }

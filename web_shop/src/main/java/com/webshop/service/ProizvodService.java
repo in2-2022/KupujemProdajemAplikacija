@@ -52,6 +52,8 @@ public class ProizvodService {
         return proizvodRepository.findByKategorijaNaziv(kategorijaNaziv);
     }
 
-
+    public List<Proizvod> findByKupacKorisnickoIme (String korisnickoIme) {
+        return proizvodRepository.findByKupacKorisnickoIme(korisnickoIme);
+    }
 
 }

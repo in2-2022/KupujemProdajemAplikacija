@@ -1,9 +1,8 @@
 package com.webshop.controller;
 
-import com.webshop.dto.KorisnikDto;
-import com.webshop.dto.LoginDto;
-import com.webshop.model.Korisnik;
-import com.webshop.service.KorisnikService;
+import com.webshop.dto.*;
+import com.webshop.model.*;
+import com.webshop.service.*;
 import jakarta.servlet.http.HttpSession;
 import org.apache.coyote.BadRequestException;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -12,16 +11,28 @@ import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.Optional;
+import java.time.LocalDate;
+import java.util.*;
 
 
 @CrossOrigin
 @RestController
-@RequestMapping(value = "/api/korisnici")
+@RequestMapping(value = "/api/korisnici")            //možda izbaciti ovo iz URL-a
 public class KorisnikRestController {
 
     @Autowired
     private KorisnikService korisnikService;
+
+    @Autowired
+    private ProdavacService prodavacService;
+
+    @Autowired
+    private KupacService kupacService;
+
+    @Autowired
+    private RecenzijaService recenzijaService;
+    @Autowired
+    private ProizvodService proizvodService;
 
 
     @GetMapping("/pocetna-stranica")
@@ -128,9 +139,9 @@ public class KorisnikRestController {
 
     }
 
-    //ova metoda nije navedena u specifikacijama!
 
-    @GetMapping(value= "/prikaz-profila/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
+    //ovo radi kako treba -> ispisuje format KorisnikDto
+   /* @GetMapping(value= "/prikaz-profila/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<KorisnikDto> getKorisnik(@PathVariable Long id)
     {
 
@@ -146,6 +157,208 @@ public class KorisnikRestController {
         }
 
         return new ResponseEntity<>(korisnikDto, HttpStatus.OK);
+    }*/
+
+    //tačke 2.2 i 3.2 (identične)
+    @GetMapping(value= "/prikaz-profila-prodavca/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<ProdavacDto> getProdavac(@PathVariable Long id)
+    {
+
+        Optional<Prodavac> optProdavac = this.prodavacService.findById(id);
+        Prodavac prodavac = optProdavac.get();
+
+        //konstruktor po specifikaciji (ProdavacDto)
+
+        ProdavacDto prodavacDto = new ProdavacDto(prodavac.getId(), prodavac.getIme(), prodavac.getPrezime(), prodavac.getKorisnickoIme(),
+                prodavac.getMail(), prodavac.getBroj_telefona(), prodavac.getDatum_rodjenja(), prodavac.getProfilna_slika(),
+                prodavac.getOpis(), prodavac.getUloga(), prodavac.isBlokiran(), prodavac.getProsecna_ocena());
+
+        if(prodavacDto==null)  {
+            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+        }
+
+        return new ResponseEntity<>(prodavacDto, HttpStatus.OK);
     }
+
+    @GetMapping(value= "/prikaz-profila-kupca/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<KupacDto> getKupac(@PathVariable Long id)
+    {
+
+        Optional<Kupac> optKupac = this.kupacService.findById(id);
+        Kupac kupac = optKupac.get();
+
+        /* public KupacDto(Long id, String ime, String prezime, String korisnicko_ime, String mail, String broj_telefona, LocalDate datum_rodjenja,
+                    String profilna_slika, String opis, Korisnik.Uloga uloga, boolean blokiran, double prosecna_ocena)*/
+
+        //konstruktor po specifikaciji (KorisnikDto)
+
+        KupacDto kupacDto = new KupacDto(kupac.getId(), kupac.getIme(), kupac.getPrezime(), kupac.getKorisnickoIme(),
+                kupac.getMail(), kupac.getBroj_telefona(), kupac.getDatum_rodjenja(), kupac.getProfilna_slika(),
+                kupac.getOpis(), kupac.getUloga(), kupac.isBlokiran(), kupac.getProsecna_ocena());
+
+        if(kupacDto==null)  {
+            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+        }
+
+        return new ResponseEntity<>(kupacDto, HttpStatus.OK);
+    }
+
+    @GetMapping(value = "prodavac/{korisnikId}/proizvodi-na-prodaju")
+    public ResponseEntity<List<ProizvodDto>> proizvodiNaProdaju(@PathVariable String korisnikId) {
+
+        Optional optionalKorisnik=korisnikService.findById(Long.parseLong(korisnikId));
+        if(optionalKorisnik.isPresent()){
+            Prodavac prodavac=(Prodavac) optionalKorisnik.get();
+            Set<Proizvod> proizvodi_na_prodaju=prodavac.getProizvodi();
+            //List<Proizvod> proizvodi=new ArrayList<>();
+            List<ProizvodDto> proizvodDtos=new ArrayList<>();
+
+            for(Proizvod proizvod : proizvodi_na_prodaju){
+
+                ProizvodDto proizvodDto = new ProizvodDto(proizvod.getNaziv(), proizvod.getOpis(), proizvod.getKategorija(), proizvod.getCena(), proizvod.getSlika(),
+                         proizvod.getTipProdaje());
+
+                proizvodDtos.add(proizvodDto);
+            }
+            return new ResponseEntity<>(proizvodDtos, HttpStatus.OK);
+        }
+        return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+    }
+
+    @GetMapping(value = "kupac/{korisnikId}/kupljeni-proizvodi")
+    public ResponseEntity<List<ProizvodDto>> kupljeniProizvodi(@PathVariable String korisnikId) {
+
+        Optional optionalKorisnik=korisnikService.findById(Long.parseLong(korisnikId));
+
+        if(optionalKorisnik.isPresent()){
+            Kupac kupac=(Kupac) optionalKorisnik.get();
+            Set<Proizvod> kupljeni_proizvodi=kupac.getProizvodi();
+            List<ProizvodDto> proizvodDtos=new ArrayList<>();
+
+            for(Proizvod proizvod : kupljeni_proizvodi){
+                ProizvodDto proizvodDto = new ProizvodDto(proizvod.getNaziv(), proizvod.getOpis(), proizvod.getKategorija(), proizvod.getCena(), proizvod.getSlika(),
+                        proizvod.getTipProdaje());
+
+                proizvodDtos.add(proizvodDto);
+            }
+            return new ResponseEntity<>(proizvodDtos, HttpStatus.OK);
+        }
+        return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+
+    }
+
+    //FALI DEO ZA PRIKAZ RECENZIJA I ZA KUPCE I ZA PRODAVCE
+
+
+
+    //3.6
+    @PostMapping("/ocenjivanje-kupca/{korisnickoIme}")
+
+    public  ResponseEntity<RecenzijaDto> dodajOcenuKupcu(@PathVariable(value = "korisnickoIme") String korisnickoIme, @RequestBody RecenzijaDto
+            recenzijaDto, HttpSession httpSession){
+
+        Prodavac prijavljeniKorisnik = (Prodavac) httpSession.getAttribute("korisnik");
+        Kupac kupac = kupacService.findByKorisnickoIme(korisnickoIme);
+
+        Set<Proizvod> proizvodi_prodavca = new HashSet<>();
+        proizvodi_prodavca = prijavljeniKorisnik.getProizvodi();
+        boolean prodatKupcu = false;
+
+        for(Proizvod proizvod : proizvodi_prodavca) {
+            if(proizvod.getKupac().getId() == kupac.getId()){
+                prodatKupcu = true;
+                break;
+
+            }
+        }
+        if (!prodatKupcu) {
+            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+        }
+
+        Recenzija novaRecenzija = new Recenzija();
+        novaRecenzija.setOcena(recenzijaDto.getOcena());
+        novaRecenzija.setKomentar(recenzijaDto.getKomentar());
+        novaRecenzija.setDatumRecenzije(recenzijaDto.getDatum_recenzije());
+
+        recenzijaService.save(novaRecenzija);
+
+        Set<Recenzija> recenzije = new HashSet<>();
+        recenzije = kupac.getRecenzije();
+        recenzije.add(novaRecenzija);
+        kupac.setRecenzije(recenzije);
+        kupacService.save(kupac);
+
+        RecenzijaDto recenzijaDto1 = new RecenzijaDto(novaRecenzija);
+        return new ResponseEntity<>(recenzijaDto1, HttpStatus.OK);
+
+
+    }
+
+
+    //2.4
+    @PostMapping("/ocenjivanje-prodavca/{korisnickoIme}")
+
+    public  ResponseEntity<RecenzijaDto> dodajOcenuProdavcu(@PathVariable(value = "korisnickoIme") String korisnickoIme, @RequestBody RecenzijaDto
+            recenzijaDto, HttpSession httpSession){
+
+        Kupac prijavljeniKorisnik = (Kupac) httpSession.getAttribute("korisnik");
+
+        /*if(prijavljeniKorisnik == null){
+            return new ResponseEntity<>("Korisnik nije prijavljen",HttpStatus.UNAUTHORIZED);
+        }  */
+
+        Prodavac prodavac = prodavacService.findByKorisnickoIme(korisnickoIme);
+
+
+        //ideja: id proizvoda od prodavca je isti kao id od kupljenog proizvoda kupca
+
+
+        //List<Proizvod> products = proizvodService.findByKategorijaNaziv(naziv);
+
+        Set<Proizvod> proizvodi_kupca = new HashSet<>();                             //vidi na stackoverflow ono za fetch
+        proizvodi_kupca = prijavljeniKorisnik.getProizvodi();
+        boolean kupioProdavac = false;
+
+        for(Proizvod proizvod : proizvodi_kupca) {
+            if(proizvod.getProdavac().getId() == prodavac.getId()){
+                kupioProdavac = true;
+                break;
+
+            }
+        }
+
+        if (!kupioProdavac) {
+            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+        }
+
+
+        Recenzija novaRecenzija = new Recenzija();
+        novaRecenzija.setOcena(recenzijaDto.getOcena());
+        novaRecenzija.setKomentar(recenzijaDto.getKomentar());
+        novaRecenzija.setDatumRecenzije(recenzijaDto.getDatum_recenzije());
+
+        recenzijaService.save(novaRecenzija);
+
+        Set<Recenzija> recenzije = new HashSet<>();
+        recenzije = prodavac.getRecenzije();
+        recenzije.add(novaRecenzija);
+        prodavac.setRecenzije(recenzije);
+        prodavacService.save(prodavac);
+
+        RecenzijaDto recenzijaDto1 = new RecenzijaDto(novaRecenzija);
+        return new ResponseEntity<>(recenzijaDto1, HttpStatus.OK);
+
+
+    }
+
+
+
+
+
+
+
+
+
+
 
 }

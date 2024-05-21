@@ -39,14 +39,20 @@ public class Recenzija implements Serializable {
     @ManyToOne(fetch = FetchType.EAGER, cascade = CascadeType.ALL)
     private Kupac kupac;
 
-
-
-     public Recenzija(long id, double ocena, String komentar, Date datum_recenzije, Korisnik korisnik) {
+    public Recenzija(long id, double ocena, String komentar, Date datum_recenzije, Korisnik korisnik) {
         this.id = id;
         this.ocena = ocena;
         this.komentar = komentar;
         this.datum_recenzije = datum_recenzije;
         this.korisnik = korisnik;
+    }
+
+    public void setProdavac(Prodavac prodavac) {
+        this.prodavac = prodavac;
+    }
+
+    public void setKupac(Kupac kupac) {
+        this.kupac = kupac;
     }
 
     public Recenzija() {}

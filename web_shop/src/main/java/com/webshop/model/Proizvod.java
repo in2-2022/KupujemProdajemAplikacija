@@ -54,7 +54,7 @@ public class Proizvod implements Serializable {
     @JoinColumn(name = "prodavac_id", referencedColumnName = "id")
     protected Prodavac prodavac;
 
-    @ManyToOne(fetch = FetchType.EAGER, cascade = CascadeType.ALL)
+    @ManyToOne(cascade = CascadeType.ALL)
     @JoinColumn(name = "kupac_id", referencedColumnName = "id")
     protected Kupac kupac;
 
@@ -67,7 +67,8 @@ public class Proizvod implements Serializable {
     @Column
     private boolean prodat;
 
-   public Proizvod(long id, String naziv, String opis, String slika, double cena, TipProdaje tip_prodaje, LocalDate datum_objavljivanja, Prodavac prodavac, boolean prodat) {
+   public Proizvod(long id, String naziv, String opis, String slika, double cena, TipProdaje tip_prodaje, LocalDate datum_objavljivanja,
+                   Prodavac prodavac, boolean prodat) {
         this.id = id;
         this.naziv = naziv;
         this.opis = opis;
@@ -77,6 +78,14 @@ public class Proizvod implements Serializable {
         this.datum_objavljivanja = datum_objavljivanja;
         this.prodavac = prodavac;
         this.prodat = prodat;
+    }
+
+    public Kupac getKupac() {
+        return kupac;
+    }
+
+    public Prodavac getProdavac() {
+        return prodavac;
     }
 
     public Proizvod() {}
