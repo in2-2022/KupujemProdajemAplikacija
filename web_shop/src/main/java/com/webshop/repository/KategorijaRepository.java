@@ -1,5 +1,6 @@
 package com.webshop.repository;
 
+import com.webshop.dto.KategorijaDto;
 import com.webshop.model.Kategorija;
 import com.webshop.model.Korisnik;
 import com.webshop.model.Proizvod;
@@ -11,9 +12,5 @@ import java.util.Optional;
 
 @Repository
 public interface KategorijaRepository extends JpaRepository<Kategorija, Long> {
-
-    //List<Proizvod> findById(long id);
-
-   // List<Proizvod> findByNaziv(String naziv);
 
 }

@@ -22,22 +22,6 @@ public class KategorijaRestController {
     @Autowired
     private KategorijaService kategorijaService;
 
-   /* @GetMapping(value = "/api/kategorija/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
-    public ResponseEntity<List<Proizvod>> getProizvodi(@PathVariable(name = "id") Long id){
-        List<Proizvod> proizvodi = kategorijaService.findById(id);
-        if(proizvodi == null)
-            return new ResponseEntity<>(proizvodi, HttpStatus.NOT_FOUND);
-        return new ResponseEntity<>(proizvodi, HttpStatus.OK);
-    }
-
-    @GetMapping(value = "/api/kategorija/{naziv}", produces = MediaType.APPLICATION_JSON_VALUE)
-    public ResponseEntity<List<Proizvod>> getProizvodi(@PathVariable(name = "naziv") String naziv){
-        List<Proizvod> proizvodi = kategorijaService.findByNaziv(naziv);
-        if(proizvodi == null)
-            return new ResponseEntity<>(proizvodi, HttpStatus.NOT_FOUND);
-        return new ResponseEntity<>(proizvodi, HttpStatus.OK);
-    }
-*/
 
 
 }

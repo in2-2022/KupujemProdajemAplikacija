@@ -85,7 +85,7 @@ public class Korisnik implements Serializable {
     //konstruktor po specifikaciji za registraciju
 
     public Korisnik(String ime, String prezime, String korisnickoIme, String mail, String broj_telefona, String lozinka,
-                    String potvrda_lozinke, Korisnik.Uloga uloga) {
+                    String potvrda_lozinke, Uloga uloga) {
         this.ime = ime;
         this.prezime = prezime;
         this.korisnickoIme = korisnickoIme;
@@ -96,7 +96,14 @@ public class Korisnik implements Serializable {
         this.uloga = uloga;
     }
 
-
+    /*public Korisnik(String ime, String prezime, String korisnickoIme, String mail, String broj_telefona, Uloga uloga) {
+        this.ime = ime;
+        this.prezime = prezime;
+        this.korisnickoIme = korisnickoIme;
+        this.mail = mail;
+        this.broj_telefona = broj_telefona;
+        this.uloga = uloga;
+    }*/
 
     public Long getId() {
         return id;
@@ -132,6 +139,10 @@ public class Korisnik implements Serializable {
 
     public String getProfilna_slika() {
         return profilna_slika;
+    }
+
+    public String getPotvrda_lozinke() {
+        return potvrda_lozinke;
     }
 
     public String getOpis() {

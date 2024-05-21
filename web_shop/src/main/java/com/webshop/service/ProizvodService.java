@@ -22,13 +22,14 @@ public class ProizvodService {
         return proizvodRepository.findAll();
     }
 
+    public Proizvod getById(Long id){return this.proizvodRepository.getById(id);}
+
     public Proizvod findOne(Long id){
         Optional<Proizvod> foundProizvod = proizvodRepository.findById(id);
         if (foundProizvod.isPresent())
             return foundProizvod.get();
         return null;
     }
-
 
     public List<Proizvod> findByNazivAndOpis (String naziv, String opis){
         return proizvodRepository.findByNazivAndOpis(naziv, opis);
@@ -41,16 +42,11 @@ public class ProizvodService {
 
     public List<Proizvod> findByTipProdaje(Proizvod.TipProdaje tipProdaje) {
         return proizvodRepository.findByTipProdaje(tipProdaje);
-    } //this.
+    }
 
     public List<Proizvod> findByKategorija (Kategorija kategorija) {
         return proizvodRepository.findByKategorija(kategorija);
     }
-
-    public List<Proizvod> findByNaziv(String naziv){return proizvodRepository.findByNaziv(naziv);}
-
-    public Proizvod getById(Long id){return this.proizvodRepository.getById(id);}
-
 
     public List<Proizvod> findByKategorijaNaziv(String kategorijaNaziv) {
         return proizvodRepository.findByKategorijaNaziv(kategorijaNaziv);

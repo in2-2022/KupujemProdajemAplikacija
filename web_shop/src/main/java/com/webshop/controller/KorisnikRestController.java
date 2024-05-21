@@ -15,7 +15,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.Optional;
 
 
-@CrossOrigin            //security feature
+@CrossOrigin
 @RestController
 @RequestMapping(value = "/api/korisnici")
 public class KorisnikRestController {
@@ -23,11 +23,7 @@ public class KorisnikRestController {
     @Autowired
     private KorisnikService korisnikService;
 
-    /*public KorisnikRestController(KorisnikService korisnikService) {
-        this.korisnikService = korisnikService;
-    }*/
 
-    //radi
     @GetMapping("/pocetna-stranica")
     public String welcome(){
         return "Dobrodosli na stranicu!";
@@ -53,26 +49,25 @@ public class KorisnikRestController {
 
         //pravi korisnika koji ima sva polja iz Korisnik klase
         //bez id-a zato što ga automatski generiše
-        Korisnik korisnik = new Korisnik (null, korisnikDto.getIme(), korisnikDto.getPrezime(), korisnikDto.getKorisnickoIme(), korisnikDto.getMail(),
-                korisnikDto.getBroj_telefona(), korisnikDto.getLozinka(), korisnikDto.getDatum_rodjenja(), korisnikDto.getProfilnaSlika(), korisnikDto.getOpis(),
-                korisnikDto.getUloga(), korisnikDto.isBlokiran());
+        Korisnik korisnik = new Korisnik (korisnikDto.getIme(), korisnikDto.getPrezime(), korisnikDto.getKorisnickoIme(), korisnikDto.getMail(),
+                korisnikDto.getBroj_telefona(), korisnikDto.getLozinka(), korisnikDto.getPotvrda_lozinke(), korisnikDto.getUloga());
 
         korisnikService.save(korisnik);
 
         Korisnik noviKorisnik= this.korisnikService.save(korisnik);
 
 
-        //konstruktor koji odgovara formatu KorisnikDto
-        KorisnikDto noviKorisnikDto = new KorisnikDto(noviKorisnik.getId(), noviKorisnik.getIme(), noviKorisnik.getPrezime(),
-                noviKorisnik.getKorisnickoIme(), noviKorisnik.getMail(), noviKorisnik.getBroj_telefona(), noviKorisnik.getDatum_rodjenja(),
-                noviKorisnik.getProfilna_slika(), noviKorisnik.getOpis(), noviKorisnik.getUloga(), noviKorisnik.isBlokiran());
+        //konstruktor nad Korisnik objektom
+        KorisnikDto noviKorisnikDto = new KorisnikDto(noviKorisnik.getIme(), noviKorisnik.getPrezime(),
+                noviKorisnik.getKorisnickoIme(), noviKorisnik.getMail(), noviKorisnik.getBroj_telefona(), noviKorisnik.getLozinka(),
+                noviKorisnik.getPotvrda_lozinke(), noviKorisnik.getUloga());
 
         return new ResponseEntity<>(noviKorisnikDto, HttpStatus.CREATED);
 
     }
 
 
-    //radi
+    //1.5
     @PostMapping("/login")
     public ResponseEntity<String> login(@RequestBody LoginDto loginDto, HttpSession session){
         // proverimo da li su podaci validni
@@ -90,12 +85,6 @@ public class KorisnikRestController {
     }
 
 
-
-        //da li umesto ovoga treba izbor uloge?
-        //PostMapping
-
-    //radi - ispisuje kada korisnik nije ulogovan
-    //kada je ulogovan -
     @GetMapping("/dobavljanjeUloge")
     public ResponseEntity<String> getUserRole(HttpSession session) {
         Korisnik korisnik = (Korisnik) session.getAttribute("korisnik");
@@ -109,13 +98,13 @@ public class KorisnikRestController {
         return ResponseEntity.ok(userRole);
     }
 
-    //radi - ispisuje zabranjeno
+
     @PostMapping("/logout")
     public ResponseEntity Logout(HttpSession session){
         Korisnik ulogovaniKorisnik = (Korisnik) session.getAttribute("korisnik");
 
         if (ulogovaniKorisnik == null)
-            return new ResponseEntity("Zabranjeno.", HttpStatus.FORBIDDEN);
+            return new ResponseEntity("Zabranjeno. Korisnik nije ulogovan.", HttpStatus.FORBIDDEN);
 
         session.invalidate();
         return new ResponseEntity("Uspesno izlogovan.", HttpStatus.OK);
@@ -123,6 +112,7 @@ public class KorisnikRestController {
 
     @PostMapping("/potvrda-lozinke")
     public ResponseEntity<String> potvrdiLozinku(@RequestBody LoginDto loginDTO,  HttpSession session) {
+
         // Provera da li je korisnik prijavljen
         Korisnik prijavljeniKorisnik = (Korisnik) session.getAttribute("korisnik");
         if (prijavljeniKorisnik == null) {
@@ -138,7 +128,8 @@ public class KorisnikRestController {
 
     }
 
-    //radi
+    //ova metoda nije navedena u specifikacijama!
+
     @GetMapping(value= "/prikaz-profila/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<KorisnikDto> getKorisnik(@PathVariable Long id)
     {
@@ -146,10 +137,9 @@ public class KorisnikRestController {
         Optional<Korisnik> optKorisnik = this.korisnikService.findById(id);
         Korisnik korisnik = optKorisnik.get();
 
-        //konstruktor bez lozinke i potvrde lozinke
-        KorisnikDto korisnikDto = new KorisnikDto(korisnik.getId(), korisnik.getIme(), korisnik.getPrezime(), korisnik.getKorisnickoIme(),
-                korisnik.getMail(), korisnik.getBroj_telefona(), korisnik.getDatum_rodjenja(), korisnik.getProfilna_slika(), korisnik.getOpis(), korisnik.getUloga(),
-                korisnik.isBlokiran());
+        //konstruktor po specifikaciji (KorisnikDto)
+        KorisnikDto korisnikDto = new KorisnikDto(korisnik.getIme(), korisnik.getPrezime(), korisnik.getKorisnickoIme(),
+                korisnik.getMail(), korisnik.getBroj_telefona(), korisnik.getUloga());
 
         if(korisnikDto==null)  {
             return new ResponseEntity<>(HttpStatus.NOT_FOUND);
@@ -157,7 +147,5 @@ public class KorisnikRestController {
 
         return new ResponseEntity<>(korisnikDto, HttpStatus.OK);
     }
-
-
 
 }
