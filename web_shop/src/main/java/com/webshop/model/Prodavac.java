@@ -15,10 +15,10 @@ public class Prodavac extends Korisnik implements Serializable {
 
 
 
-    @OneToMany(mappedBy = "prodavac", fetch = FetchType.EAGER, cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(mappedBy = "prodavac", fetch = FetchType.EAGER, orphanRemoval = true)
     private Set<Proizvod> proizvodi_na_prodaju  = new HashSet<>();
 
-    @OneToMany(mappedBy = "prodavac", fetch = FetchType.EAGER, cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(mappedBy = "prodavac", fetch = FetchType.EAGER, orphanRemoval = true)
     private Set<Recenzija> recenzije = new HashSet<>();
 
 

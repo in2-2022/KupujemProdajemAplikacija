@@ -31,8 +31,12 @@ public class KorisnikRestController {
 
     @Autowired
     private RecenzijaService recenzijaService;
+
     @Autowired
     private ProizvodService proizvodService;
+
+    @Autowired
+    private PrijavaProfilaService prijavaProfilaService;
 
 
     @GetMapping("/pocetna-stranica")
@@ -62,6 +66,10 @@ public class KorisnikRestController {
         //bez id-a zato što ga automatski generiše
         Korisnik korisnik = new Korisnik (korisnikDto.getIme(), korisnikDto.getPrezime(), korisnikDto.getKorisnickoIme(), korisnikDto.getMail(),
                 korisnikDto.getBroj_telefona(), korisnikDto.getLozinka(), korisnikDto.getPotvrda_lozinke(), korisnikDto.getUloga());
+
+        if (korisnik.getUloga() == Korisnik.Uloga.ADMINISTRATOR) {
+            return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
+        }
 
         korisnikService.save(korisnik);
 
@@ -139,6 +147,41 @@ public class KorisnikRestController {
 
     }
 
+    @PutMapping(value = "/azuriranje-profila")
+    public ResponseEntity<String> azuriranjeProfila(@RequestBody KorisnikAzuriranjeDto korisnikAzuriranjeDto, HttpSession httpSession) {
+
+        Korisnik prijavljeniKorisnik = (Korisnik) httpSession.getAttribute("korisnik");
+
+        if (prijavljeniKorisnik.getUloga() == Korisnik.Uloga.PRODAVAC || prijavljeniKorisnik.getUloga() == Korisnik.Uloga.KUPAC) {
+            if (prijavljeniKorisnik == null) {
+                return new ResponseEntity<>(HttpStatus.UNAUTHORIZED);
+            }
+
+            prijavljeniKorisnik.setDatum_rodjenja(korisnikAzuriranjeDto.getDatum_rodjenja());
+            prijavljeniKorisnik.setProfilna_slika(korisnikAzuriranjeDto.getProfilna_slika());
+            prijavljeniKorisnik.setOpis(korisnikAzuriranjeDto.getOpis());
+            prijavljeniKorisnik.setUloga(korisnikAzuriranjeDto.getUloga());
+            prijavljeniKorisnik.setIme(korisnikAzuriranjeDto.getIme());
+            prijavljeniKorisnik.setPrezime(korisnikAzuriranjeDto.getPrezime());
+            prijavljeniKorisnik.setBroj_telefona(korisnikAzuriranjeDto.getBroj_telefona());
+            prijavljeniKorisnik.setKorisnickoIme(korisnikAzuriranjeDto.getKorisnickoIme());
+            prijavljeniKorisnik.setMail(korisnikAzuriranjeDto.getMail());
+            prijavljeniKorisnik.setLozinka(korisnikAzuriranjeDto.getLozinka());
+
+            // cuvamo izmenjenog korisnika u bazi podataka
+            korisnikService.save(prijavljeniKorisnik);
+            return new ResponseEntity<>("Profil uspešno ažuriran!", HttpStatus.OK);
+        }
+        return new ResponseEntity(HttpStatus.FORBIDDEN);
+
+    }
+
+
+
+
+
+
+
 
     //ovo radi kako treba -> ispisuje format KorisnikDto
    /* @GetMapping(value= "/prikaz-profila/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
@@ -215,8 +258,9 @@ public class KorisnikRestController {
 
             for(Proizvod proizvod : proizvodi_na_prodaju){
 
-                ProizvodDto proizvodDto = new ProizvodDto(proizvod.getNaziv(), proizvod.getOpis(), proizvod.getKategorija(), proizvod.getCena(), proizvod.getSlika(),
-                         proizvod.getTipProdaje());
+                ProizvodDto proizvodDto=new ProizvodDto(proizvod.getNaziv(), proizvod.getOpis(),proizvod.getKategorija(), proizvod.getCena(), proizvod.getSlika(),
+                         proizvod.getTipProdaje(), proizvod.getDatum_objavljivanja(), proizvod.isProdat());
+
 
                 proizvodDtos.add(proizvodDto);
             }
@@ -236,8 +280,10 @@ public class KorisnikRestController {
             List<ProizvodDto> proizvodDtos=new ArrayList<>();
 
             for(Proizvod proizvod : kupljeni_proizvodi){
-                ProizvodDto proizvodDto = new ProizvodDto(proizvod.getNaziv(), proizvod.getOpis(), proizvod.getKategorija(), proizvod.getCena(), proizvod.getSlika(),
-                        proizvod.getTipProdaje());
+                ProizvodDto proizvodDto=new ProizvodDto(proizvod.getNaziv(), proizvod.getOpis(),proizvod.getKategorija(), proizvod.getCena(), proizvod.getSlika(),
+                        proizvod.getTipProdaje(), proizvod.getDatum_objavljivanja(), proizvod.isProdat());
+
+
 
                 proizvodDtos.add(proizvodDto);
             }
@@ -247,7 +293,48 @@ public class KorisnikRestController {
 
     }
 
-    //FALI DEO ZA PRIKAZ RECENZIJA I ZA KUPCE I ZA PRODAVCE
+
+    @GetMapping(value = "/prodavac-recenzije-od-korisnika/{korisnikId}")
+    public ResponseEntity<List<RecenzijaDto>> recenzijeProdavac(@PathVariable String korisnikId) {
+
+        Optional optionalKorisnik = korisnikService.findById(Long.parseLong(korisnikId));
+
+        if(optionalKorisnik.isPresent()){
+            Prodavac prodavac=(Prodavac) optionalKorisnik.get();
+            Set<Recenzija> recenzije=prodavac.getRecenzije();
+            List<RecenzijaDto> recenzijaDtos=new ArrayList<>();
+
+            for(Recenzija recenzija : recenzije){
+                RecenzijaDto recenzijaDto=new RecenzijaDto(recenzija.getOcena(), recenzija.getKomentar(), recenzija.getDatumRecenzije(),recenzija.getKorisnik().getId());
+
+                recenzijaDtos.add(recenzijaDto);
+            }
+            return new ResponseEntity<>(recenzijaDtos, HttpStatus.OK);
+        }
+        return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+
+    }
+
+    @GetMapping(value = "/kupac-recenzije-od-korisnika/{korisnikId}")
+    public ResponseEntity<List<RecenzijaDto>> recenzijeKupac(@PathVariable String korisnikId) {
+
+        Optional optionalKorisnik=korisnikService.findById(Long.parseLong(korisnikId));
+
+        if(optionalKorisnik.isPresent()){
+            Kupac kupac=(Kupac) optionalKorisnik.get();
+            Set<Recenzija> recenzije=kupac.getRecenzije();
+            List<RecenzijaDto> recenzijaDtos=new ArrayList<>();
+
+            for(Recenzija recenzija : recenzije){
+                RecenzijaDto recenzijaDto=new RecenzijaDto(recenzija.getOcena(), recenzija.getKomentar(), recenzija.getDatumRecenzije(),recenzija.getKorisnik().getId());
+
+                recenzijaDtos.add(recenzijaDto);
+            }
+            return new ResponseEntity<>(recenzijaDtos, HttpStatus.OK);
+        }
+        return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+
+    }
 
 
 
@@ -275,11 +362,16 @@ public class KorisnikRestController {
             return new ResponseEntity<>(HttpStatus.NOT_FOUND);
         }
 
+
         Recenzija novaRecenzija = new Recenzija();
+
+        //if provere da li je ocena od 1 do 5
         novaRecenzija.setOcena(recenzijaDto.getOcena());
         novaRecenzija.setKomentar(recenzijaDto.getKomentar());
         novaRecenzija.setDatumRecenzije(recenzijaDto.getDatum_recenzije());
 
+        novaRecenzija.setProdavac(prijavljeniKorisnik);
+        novaRecenzija.setKupac(kupac);
         recenzijaService.save(novaRecenzija);
 
         Set<Recenzija> recenzije = new HashSet<>();
@@ -337,6 +429,8 @@ public class KorisnikRestController {
         novaRecenzija.setKomentar(recenzijaDto.getKomentar());
         novaRecenzija.setDatumRecenzije(recenzijaDto.getDatum_recenzije());
 
+        novaRecenzija.setKupac(prijavljeniKorisnik);
+        novaRecenzija.setProdavac(prodavac);
         recenzijaService.save(novaRecenzija);
 
         Set<Recenzija> recenzije = new HashSet<>();
@@ -352,9 +446,85 @@ public class KorisnikRestController {
     }
 
 
+    //3.8
+    @PostMapping(value = "/podnesi-prijavu-kupac/{korisnickoIme}")
+    public  ResponseEntity<PrijavaProfilaDto> prijaviProdavca(@PathVariable(value = "korisnickoIme") String korisnickoIme, @RequestBody PrijavaProfilaDto prijavaProfilaDto, HttpSession httpSession){
+
+        Prodavac prijavljeniKorisnik = (Prodavac) httpSession.getAttribute("korisnik");
+        Kupac kupac=kupacService.findByKorisnickoIme(korisnickoIme);
+
+        //treba proveriti da li mu je prodao proizvod
+
+        Set<Proizvod> proizvodi_prodavca = new HashSet<>();
+        proizvodi_prodavca = prijavljeniKorisnik.getProizvodi();
+        boolean prodatKupcu = false;
+
+        for(Proizvod proizvod : proizvodi_prodavca) {
+            if(proizvod.getKupac().getId() == kupac.getId()){
+                prodatKupcu = true;
+                break;
+
+            }
+        }
+
+        if (!prodatKupcu) {
+            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+        }
+
+        PrijavaProfila prijavaProfila=new PrijavaProfila(prijavaProfilaDto.getRazlog_prijave(), prijavaProfilaDto.getDatum_podnosenja_prijave(),
+                (Korisnik) prijavljeniKorisnik,  (Korisnik) kupac, PrijavaProfila.Status.PODNETA);
+
+        PrijavaProfilaDto prijavaProfilaDto1=new PrijavaProfilaDto(prijavaProfila);
+        prijavaProfilaService.save(prijavaProfila);
 
 
+        List<PrijavaProfila> sve_prijave=prijavaProfilaService.findAll();
+        sve_prijave.add(prijavaProfila);
 
+
+        return new ResponseEntity<>(prijavaProfilaDto1, HttpStatus.OK);
+
+    }
+
+    //2.6
+    @PostMapping(value = "/podnesi-prijavu-prodavac/{korisnickoIme}")
+    public  ResponseEntity<PrijavaProfilaDto> prijaviKupca(@PathVariable(value = "korisnickoIme") String korisnickoIme, @RequestBody PrijavaProfilaDto prijavaProfilaDto, HttpSession httpSession){
+
+        Kupac prijavljeniKorisnik = (Kupac) httpSession.getAttribute("korisnik");
+        Prodavac prodavac=prodavacService.findByKorisnickoIme(korisnickoIme);
+
+        //treba proveriti da li mu je prodao proizvod
+
+        Set<Proizvod> kupljeni_proizvodi = new HashSet<>();
+        kupljeni_proizvodi = prijavljeniKorisnik.getProizvodi();
+        boolean kupljenOdProdavca = false;
+
+        for(Proizvod proizvod : kupljeni_proizvodi) {
+            if(proizvod.getProdavac().getId() == prodavac.getId()){
+                kupljenOdProdavca = true;
+                break;
+
+            }
+        }
+
+        if (!kupljenOdProdavca) {
+            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+        }
+
+        PrijavaProfila prijavaProfila=new PrijavaProfila(prijavaProfilaDto.getRazlog_prijave(), prijavaProfilaDto.getDatum_podnosenja_prijave(),
+                (Korisnik) prijavljeniKorisnik,  (Korisnik) prodavac, PrijavaProfila.Status.PODNETA);
+
+        PrijavaProfilaDto prijavaProfilaDto1=new PrijavaProfilaDto(prijavaProfila);
+        prijavaProfilaService.save(prijavaProfila);
+
+
+        List<PrijavaProfila> sve_prijave=prijavaProfilaService.findAll();
+        sve_prijave.add(prijavaProfila);
+
+
+        return new ResponseEntity<>(prijavaProfilaDto1, HttpStatus.OK);
+
+    }
 
 
 

@@ -1,9 +1,11 @@
 package com.webshop.model;
 
 import java.io.Serializable;
+import java.time.LocalDate;
 import java.util.Date;
 
 import jakarta.persistence.*;
+import org.springframework.cglib.core.Local;
 
 @Entity
 @Table(name = "recenzija")
@@ -20,7 +22,7 @@ public class Recenzija implements Serializable {
     private String komentar;
 
     @Column
-    private Date datum_recenzije;
+    private LocalDate datum_recenzije;
 
     //jedan korisnik je ostavio vise recenzija
     @ManyToOne(cascade = CascadeType.ALL)
@@ -30,16 +32,24 @@ public class Recenzija implements Serializable {
     /*
       Druga strana bidirekcione veze 1:n
    */
-    @ManyToOne(fetch = FetchType.EAGER, cascade = CascadeType.ALL)
+    @ManyToOne(fetch = FetchType.EAGER)
     private Prodavac prodavac;
 
     /*
    Druga strana bidirekcione veze 1:n
 */
-    @ManyToOne(fetch = FetchType.EAGER, cascade = CascadeType.ALL)
+    @ManyToOne(fetch = FetchType.EAGER)
     private Kupac kupac;
 
-    public Recenzija(long id, double ocena, String komentar, Date datum_recenzije, Korisnik korisnik) {
+    public Korisnik getKorisnik() {
+        return korisnik;
+    }
+
+    public void setKorisnik(Korisnik korisnik) {
+        this.korisnik = korisnik;
+    }
+
+    public Recenzija(long id, double ocena, String komentar, LocalDate datum_recenzije, Korisnik korisnik) {
         this.id = id;
         this.ocena = ocena;
         this.komentar = komentar;
@@ -81,11 +91,11 @@ public class Recenzija implements Serializable {
         this.komentar = komentar;
     }
 
-    public Date getDatumRecenzije() {
+    public LocalDate getDatumRecenzije() {
         return datum_recenzije;
     }
 
-    public void setDatumRecenzije(Date datum_recenzije) {
+    public void setDatumRecenzije(LocalDate datum_recenzije) {
         this.datum_recenzije = datum_recenzije;
     }
 }

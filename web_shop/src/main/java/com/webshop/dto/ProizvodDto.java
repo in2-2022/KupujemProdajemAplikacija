@@ -5,6 +5,9 @@ import com.webshop.model.Proizvod;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
 
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+
 public class ProizvodDto {
 
     //public enum  TipProdaje {FIKSNA_CENA, AUKCIJA}
@@ -14,13 +17,46 @@ public class ProizvodDto {
     private String opis;
     private Kategorija kategorija;
     private double cena;
-    private String SlikaUrl;
+    private String Slika;
 
     @Enumerated(EnumType.STRING)
     private Proizvod.TipProdaje tipProdaje;
-
+    private LocalDate datum_objavljivanja;
+    private boolean prodat;
 
     public ProizvodDto() {}
+
+    public LocalDate getDatum_objavljivanja() {
+        return datum_objavljivanja;
+    }
+
+    public boolean isProdat() {
+        return prodat;
+    }
+
+    public void setProdat(boolean prodat) {
+        this.prodat = prodat;
+    }
+
+    public void setDatum_objavljivanja(LocalDate datum_objavljivanja) {
+        this.datum_objavljivanja = datum_objavljivanja;
+    }
+
+    public void setCena(double cena) {
+        this.cena = cena;
+    }
+
+    public ProizvodDto(String naziv, String opis, Kategorija kategorija, double cena, String slikaUrl, Proizvod.TipProdaje tipProdaje,
+                       LocalDate datum_objavljivanja, boolean prodat) {
+        this.naziv = naziv;
+        this.opis = opis;
+        this.kategorija = kategorija;
+        this.cena = cena;
+        Slika = slikaUrl;
+        this.tipProdaje = tipProdaje;
+        this.datum_objavljivanja = datum_objavljivanja;
+        this.prodat = prodat;
+    }
 
     //konstruktor sa svim poljima
     public ProizvodDto(String naziv,String opis, Kategorija kategorija, double cena, String slikaUrl, Proizvod.TipProdaje tipProdaje) {
@@ -29,12 +65,12 @@ public class ProizvodDto {
         this.opis = opis;
         this.kategorija = kategorija;
         this.cena = cena;
-        SlikaUrl = slikaUrl;
+        Slika = slikaUrl;
         this.tipProdaje = tipProdaje;
     }
 
     public String getSlikaUrl() {
-        return SlikaUrl;
+        return Slika;
     }
 
    /* public Long getId() {
@@ -82,7 +118,7 @@ public class ProizvodDto {
     }
 
     public void setSlikaUrl(String slikaUrl) {
-        SlikaUrl = slikaUrl;
+        Slika = slikaUrl;
     }
 
     public void setTipProdaje(Proizvod.TipProdaje tipProdaje) {
