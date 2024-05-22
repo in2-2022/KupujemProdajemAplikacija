@@ -8,13 +8,12 @@ import com.webshop.model.Prodavac;
 import com.webshop.model.Proizvod;
 import com.webshop.repository.KorisnikRepository;
 import com.webshop.repository.PrijavaProfilaRepository;
+import com.webshop.repository.ProdavacRepository;
 import com.webshop.repository.ProizvodRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import java.util.List;
-import java.util.Optional;
-import java.util.Set;
+import java.util.*;
 
 @Service
 public class PrijavaProfilaService {
@@ -34,6 +33,12 @@ public class PrijavaProfilaService {
 
     @Autowired
     private ProizvodRepository proizvodRepository;
+
+    @Autowired
+    private ProizvodService proizvodService;
+
+    @Autowired
+    private ProdavacRepository prodavacRepository;
 
     public List<PrijavaProfila> findAll(){
         return prijavaProfilaRepository.findAll();
@@ -59,12 +64,7 @@ public class PrijavaProfilaService {
 
 
     public void prihvatiPrijavu(Long id, Korisnik prijavljeniKorisnik) {
-        PrijavaProfila prijavaProfila = new PrijavaProfila();
-
-        prijavaProfila.setRazlog_prijave(prijavaProfilaRepository.findById(id).get().getRazlog_prijave());
-        prijavaProfila.setDatum_podnosenja_prijave(prijavaProfilaRepository.findById(id).get().getDatum_podnosenja_prijave());
-        prijavaProfila.setKorisnik_koji_podnosi_prijavu(prijavaProfilaRepository.findById(id).get().getKorisnik_koji_podnosi_prijavu());
-        prijavaProfila.setPrijavljeni_korisnik(prijavaProfilaRepository.findById(id).get().getPrijavljeni_korisnik());
+        PrijavaProfila prijavaProfila=prijavaProfilaRepository.findById(id).get();
 
         Korisnik prijavljeni_korisnik=prijavaProfila.getPrijavljeni_korisnik();
         Korisnik korisnik_koji_je_podneo=prijavaProfila.getKorisnik_koji_podnosi_prijavu();
@@ -75,17 +75,22 @@ public class PrijavaProfilaService {
         //i za svaki delete byid?
 
         if(prijavljeni_korisnik.getUloga()==Korisnik.Uloga.PRODAVAC){
+
             Prodavac prijavljeni=(Prodavac) prijavljeni_korisnik;
 
             prijavaProfila.setStatus(PrijavaProfila.Status.PRIHVACENA);
-            prijavljeni_korisnik.setBlokiran(true);
+            prijavljeni.setBlokiran(true);
 
             Set<Proizvod> proizvodi_za_brisanje=prijavljeni.getProizvodi();
 
-            for(Proizvod p:proizvodi_za_brisanje){
-               // proizvodRepository.deleteById(p.getId());
-                proizvodi_za_brisanje.remove(p);
-            }
+               // prijavljeni.getProizvodi().clear();
+
+           // prodavacRepository.save(prijavljeni);
+           proizvodRepository.deleteAll(proizvodi_za_brisanje);
+            //proizvodi_za_brisanje.clear();
+           // korisnikRepository.save(prijavljeni);
+
+
         }
         prijavaProfila.setStatus(PrijavaProfila.Status.PRIHVACENA);
         prijavljeni_korisnik.setBlokiran(true);
@@ -104,24 +109,19 @@ public class PrijavaProfilaService {
     }
 
     public void odbijPrijavu(Long id, Korisnik prijavljeniKorisnik){
-        PrijavaProfila prijavaProfila = new PrijavaProfila();
 
-        prijavaProfila.setRazlog_prijave(prijavaProfilaRepository.findById(id).get().getRazlog_prijave());
-        prijavaProfila.setDatum_podnosenja_prijave(prijavaProfilaRepository.findById(id).get().getDatum_podnosenja_prijave());
-        prijavaProfila.setKorisnik_koji_podnosi_prijavu(prijavaProfilaRepository.findById(id).get().getKorisnik_koji_podnosi_prijavu());
-        prijavaProfila.setPrijavljeni_korisnik(prijavaProfilaRepository.findById(id).get().getPrijavljeni_korisnik());
-
+        PrijavaProfila prijavaProfila=prijavaProfilaRepository.findById(id).get();
         Korisnik prijavljeni_korisnik=prijavaProfila.getPrijavljeni_korisnik();
         Korisnik korisnik_koji_je_podneo=prijavaProfila.getKorisnik_koji_podnosi_prijavu();
 
         prijavaProfila.setStatus(PrijavaProfila.Status.ODBIJENA);
 
-        //String email1=prijavljeni_korisnik.getMail();
         String email=korisnik_koji_je_podneo.getMail();
 
         prijavaProfilaRepository.save(prijavaProfila);
+        String razlog="";
 
-        emailRestController.odbijenalPodnosilacPrijave(email);
+        emailRestController.odbijenaPodnosilacPrijave(email, razlog);
 
 
     }

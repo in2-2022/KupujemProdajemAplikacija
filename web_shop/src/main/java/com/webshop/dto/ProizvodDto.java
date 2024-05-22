@@ -16,18 +16,18 @@ public class ProizvodDto {
     private String slika;
     private double cena;
     private Kategorija kategorija;
-    private Long kategorijaId;
+   // private Long kategorijaId;
     private Proizvod.TipProdaje tipProdaje;
     private LocalDate datum_objavljivanja;
     private boolean prodat;
-    private  Long prodavacId;
+   /* private  Long prodavacId;
     private Long kupacId;
     private boolean recenzija_kupac;
-    private boolean recenzija_prodat;
+    private boolean recenzija_prodat;   */
     private Set<Ponuda> ponude=new HashSet<>();
 
 
-    public Long getKategorijaId() {
+ /*   public Long getKategorijaId() {
         return kategorijaId;
     }
 
@@ -45,7 +45,7 @@ public class ProizvodDto {
 
     public boolean isRecenzija_prodat() {
         return recenzija_prodat;
-    }
+    }    */
 
     public ProizvodDto() {}
 
@@ -56,6 +56,9 @@ public class ProizvodDto {
         this.cena = proizvod.getCena();
         this.kategorija = proizvod.getKategorija();
         this.tipProdaje = proizvod.getTipProdaje();
+        this.datum_objavljivanja=proizvod.getDatum_objavljivanja();
+        this.prodat = proizvod.isProdat();
+
     }
 
     public ProizvodDto(String naziv, String opis, String slika, double cena, Kategorija kategorija, Proizvod.TipProdaje tipProdaje) {

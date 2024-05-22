@@ -34,13 +34,11 @@ public class PrijavaProfilaRestController {
             List<PrijavaProfilaDto> prijavaProfilaDtos=new ArrayList<>();
 
             for(PrijavaProfila prijavaProfila:prijave){
-                if(prijavaProfila.getStatus()==PrijavaProfila.Status.PODNETA){
                     PrijavaProfilaDto prijavaProfilaDto=new PrijavaProfilaDto(prijavaProfila.getRazlog_prijave(), prijavaProfila.getDatum_podnosenja_prijave(),
                             prijavaProfila.getKorisnik_koji_podnosi_prijavu().getId(), prijavaProfila.getPrijavljeni_korisnik().getId(), prijavaProfila.getStatus());
 
 
                     prijavaProfilaDtos.add(prijavaProfilaDto);
-                }
             }
 
             return new ResponseEntity<>(prijavaProfilaDtos, HttpStatus.OK);

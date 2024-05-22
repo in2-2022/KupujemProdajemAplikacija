@@ -3,6 +3,7 @@ package com.webshop.model;
 import java.io.Serializable;
 import java.util.Date;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 
 @Entity
@@ -24,24 +25,37 @@ public class Recenzija implements Serializable {
 
     //jedan korisnik je ostavio vise recenzija
     @ManyToOne(cascade = CascadeType.ALL)
+    @JsonIgnore
     @JoinColumn(name = "korisnik_id", referencedColumnName = "id")
     protected Korisnik korisnik;
 
     /*
       Druga strana bidirekcione veze 1:n
    */
-    @ManyToOne(fetch = FetchType.EAGER, cascade = CascadeType.ALL)
+    @ManyToOne(fetch = FetchType.EAGER,cascade = CascadeType.ALL) //, cascade = CascadeType.ALL
+    @JsonIgnore
     private Prodavac prodavac;
 
     /*
    Druga strana bidirekcione veze 1:n
 */
-    @ManyToOne(fetch = FetchType.EAGER, cascade = CascadeType.ALL)
+    @ManyToOne(fetch = FetchType.EAGER,cascade = CascadeType.ALL)  //cascade = CascadeType.ALL
+    @JsonIgnore
     private Kupac kupac;
 
+    public void setKorisnik(Korisnik korisnik) {
+        this.korisnik = korisnik;
+    }
 
+    public void setProdavac(Prodavac prodavac) {
+        this.prodavac = prodavac;
+    }
 
-     public Recenzija(long id, double ocena, String komentar, Date datum_recenzije, Korisnik korisnik) {
+    public void setKupac(Kupac kupac) {
+        this.kupac = kupac;
+    }
+
+    public Recenzija(long id, double ocena, String komentar, Date datum_recenzije, Korisnik korisnik) {
         this.id = id;
         this.ocena = ocena;
         this.komentar = komentar;
@@ -85,7 +99,7 @@ public class Recenzija implements Serializable {
         return datum_recenzije;
     }  */
 
-    public void setDatumRecenzije(Date datum_recenzije) {
+    public void setDatum_recenzije(Date datum_recenzije) {
         this.datum_recenzije = datum_recenzije;
     }
 

@@ -14,10 +14,10 @@ public class EmailRestController {
     private EmailService emailSenderService;
 
 
-    @GetMapping("/api/prihvacena-prijva/mejl-prijavljen-korisnik")
+    @GetMapping("/api/prihvacena-prijava/mejl-prijavljen-korisnik")
     public ResponseEntity mejlPrijavljenKorisnik(@RequestParam("email") String emailMessage) {
         String subject = "Prijava naloga";
-        String message = "Poštovani, prijava protiv Vas je prihvaćena. Vaš nalog je blokiran i vaši proiyvodi na prodaju su iybrisani. " ;
+        String message = "Poštovani, prijava protiv Vas je prihvaćena. Vaš nalog je blokiran i vaši proizvodi na prodaju su izbrisani. " ;
         this.emailSenderService.sendEmail(emailMessage, subject, message);
         return ResponseEntity.ok("Success");
 
@@ -26,15 +26,15 @@ public class EmailRestController {
     @GetMapping("/api/prihvacena-prijava/mejl-podnosilac-prijave")
     public ResponseEntity prihvacenaPodnosilacPrijave(@RequestParam("email") String emailMessage) {
         String subject = "Prijava naloga";
-        String message = "Poštovani, prijava koju ste podneli je prihvaćena. ";
+        String message = "Poštovani, prijava koju ste podneli je prihvaćena. Prijavljeni korisnik je blokiran. ";
         this.emailSenderService.sendEmail(emailMessage, subject, message);
         return ResponseEntity.ok("Success");
     }
 
     @GetMapping("/api/odbijena-prijava/mejl-podnosilac-prijave")
-    public ResponseEntity odbijenalPodnosilacPrijave(@RequestParam("email") String emailMessage) {
+    public ResponseEntity odbijenaPodnosilacPrijave(@RequestParam("email") String emailMessage, @RequestParam("razlog") String razlog) {
         String subject = "Prijava naloga";
-        String message = "Poštovani, prijava koju ste podneli je odbijena. ";
+        String message = "Poštovani, prijava koju ste podneli je odbijena. Razlog: " + razlog;
         this.emailSenderService.sendEmail(emailMessage, subject, message);
         return ResponseEntity.ok("Success");
     }

@@ -239,12 +239,11 @@ public class ProdavacRestController {
         }
         return new ResponseEntity<>(HttpStatus.NOT_FOUND);
 
-    }  //uradjen je json ignore u recenzija dto za korisnika ali mislim da to nije dobro
+    }
 
 
 
 
-    //ne radi deo sa novom kategorijom
     //3.3
     @PostMapping(value = "/api/dodavanje-proizvoda")
     public ResponseEntity<ProizvodDto> dodajProizvod(@RequestBody ProizvodDto proizvodDto, HttpSession httpSession) {
@@ -359,7 +358,10 @@ public class ProdavacRestController {
 
             proizvodService.save(proizvod);
 
-        }else {
+            proizvodDto=new ProizvodDto(proizvod);
+            return new ResponseEntity<>(proizvodDto, HttpStatus.OK);
+           // if(proizvod.getTipProdaje()==Proizvod.TipProdaje.FIKSNA_CENA && proizvod.getPonude().isEmpty())
+        }else  if(proizvod.getTipProdaje()==Proizvod.TipProdaje.FIKSNA_CENA){
             proizvod.setCena(proizvodDto.getCena());
             proizvod.setOpis(proizvodDto.getOpis());
             proizvod.setSlika(proizvodDto.getSlika());
@@ -371,18 +373,13 @@ public class ProdavacRestController {
 
             proizvodService.save(proizvod);
 
+            proizvodDto=new ProizvodDto(proizvod);
+            return new ResponseEntity<>(proizvodDto, HttpStatus.OK);
+
         }
-        //proizvodService.save(proizvod);   //ovo mozda unutar if/else?
+        return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
 
-        Prodavac prodavac = prodavacService.getById(prijavljeniKorisnik.getId());
-        Set<Proizvod> proizvodi = new HashSet<>();
-        proizvodi = prodavac.getProizvodi();
-        proizvodi.add(proizvod);
-        prodavac.setProizvodi(proizvodi);
-        prodavacService.save(prodavac);
 
-        ProizvodDto proizvodDto1 = new ProizvodDto(proizvod);
-        return new ResponseEntity<>(proizvodDto1, HttpStatus.OK);
 
     }
 
@@ -414,7 +411,7 @@ public class ProdavacRestController {
         Recenzija novaRecenzija=new Recenzija();
         novaRecenzija.setOcena(recenzijaDto.getOcena());
         novaRecenzija.setKomentar(recenzijaDto.getKomentar());
-        novaRecenzija.setDatumRecenzije(recenzijaDto.getDatum_recenzije());
+        novaRecenzija.setDatum_recenzije(recenzijaDto.getDatum_recenzije());
         recenzijaService.save(novaRecenzija);
 
         Set<Recenzija> recenzije=new HashSet<>();
@@ -433,7 +430,7 @@ public class ProdavacRestController {
 
 
     //3.7
-    @GetMapping(value = "/api/pregled-recenzija")
+  /*  @GetMapping(value = "/api/pregled-recenzija")
     public ResponseEntity<List<RecenzijaDto>> pregledRecenzija(HttpSession httpSession){
 
         Prodavac prijavljeniKorisnik = (Prodavac) httpSession.getAttribute("korisnik");
@@ -459,7 +456,7 @@ public class ProdavacRestController {
 
 
 
-    }
+    }  */
 
 
 

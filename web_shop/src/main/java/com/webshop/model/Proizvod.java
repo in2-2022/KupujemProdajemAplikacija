@@ -50,11 +50,11 @@ public class Proizvod implements Serializable {
     @OneToMany(mappedBy = "proizvod", fetch = FetchType.EAGER, cascade = CascadeType.ALL, orphanRemoval = true)
     private Set<Ponuda> ponude;  //bez inicijalizacije
 
-    @ManyToOne   //jedan prodavac prodaje vise proizvoda
+    @ManyToOne(fetch = FetchType.EAGER)  //jedan prodavac prodaje vise proizvoda
     @JoinColumn(name = "prodavac_id", referencedColumnName = "id")
     protected Prodavac prodavac;
 
-    @ManyToOne(fetch = FetchType.EAGER, cascade = CascadeType.ALL)
+    @ManyToOne(fetch = FetchType.EAGER, cascade = CascadeType.ALL)   //cascade = CascadeType.ALL
     @JoinColumn(name = "kupac_id", referencedColumnName = "id")
     protected Kupac kupac;
 

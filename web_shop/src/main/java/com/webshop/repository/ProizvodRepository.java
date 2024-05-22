@@ -17,6 +17,8 @@ public interface ProizvodRepository  extends JpaRepository<Proizvod, Long> {
    public  Proizvod findByNaziv(String naziv);
     Proizvod getById(Long id);
 
+    public void delete(Proizvod proizvod);
+
 
 
 

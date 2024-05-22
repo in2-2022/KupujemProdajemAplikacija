@@ -15,8 +15,8 @@ import java.util.Set;
 public class Prodavac extends Korisnik implements Serializable {
 
 
-
-    @OneToMany(mappedBy = "prodavac", fetch = FetchType.EAGER, cascade = CascadeType.ALL, orphanRemoval = true)
+//, fetch = FetchType.EAGER, cascade = CascadeType.ALL, orphanRemoval = true
+    @OneToMany(mappedBy = "prodavac", fetch = FetchType.EAGER)
     private Set<Proizvod> proizvodi_na_prodaju = new HashSet<>(); // = new HashSet<>();
 
     @OneToMany(mappedBy = "prodavac", fetch = FetchType.EAGER, cascade = CascadeType.ALL, orphanRemoval = true)

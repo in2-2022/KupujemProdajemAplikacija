@@ -7,6 +7,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Set;
 
 @Service
 public class ProizvodService {
@@ -27,4 +28,6 @@ public class ProizvodService {
     public Proizvod findByNaziv(String naziv){return proizvodRepository.findByNaziv(naziv);}
 
     public Proizvod getById(Long id){return this.proizvodRepository.getById(id);}
+
+    public void delete(Proizvod proizvod){proizvodRepository.delete(proizvod);}
 }

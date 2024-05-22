@@ -21,4 +21,5 @@ public interface PrijavaProfilaRepository extends JpaRepository<PrijavaProfila, 
 
    // PrijavaProfila findByKorisnik(Korisnik korisnik);
 
+
 }

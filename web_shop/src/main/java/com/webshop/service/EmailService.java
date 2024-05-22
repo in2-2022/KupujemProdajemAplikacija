@@ -10,6 +10,7 @@ import org.springframework.mail.javamail.JavaMailSender;
 @Service
 public class EmailService {
 
+    @Autowired
     private final JavaMailSender mailSender;
 
     public EmailService(JavaMailSender mailSender) {
@@ -19,11 +20,12 @@ public class EmailService {
     public void sendEmail(String to, String subject, String message) {
 
         SimpleMailMessage simpleMailMessage = new SimpleMailMessage();
-        simpleMailMessage.setFrom("irina.radanovic5@gmail.com");
+        simpleMailMessage.setFrom("nikolina.brkljac03@gmail.com");
         simpleMailMessage.setTo(to);
         simpleMailMessage.setSubject(subject);
         simpleMailMessage.setText(message);
 
-        this.mailSender.send(simpleMailMessage);  //ovde mozda sendEmail
+        this.mailSender.send(simpleMailMessage);
+
     }
 }

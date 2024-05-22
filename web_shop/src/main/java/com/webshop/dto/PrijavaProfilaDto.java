@@ -1,7 +1,9 @@
 package com.webshop.dto;
 
 import com.webshop.model.Korisnik;
+import com.webshop.model.Kupac;
 import com.webshop.model.PrijavaProfila;
+import com.webshop.model.Prodavac;
 
 import java.time.LocalDate;
 

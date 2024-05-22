@@ -30,9 +30,9 @@ INSERT INTO proizvod (naziv, opis,slika,kategorija_id, cena, tip_prodaje, datum_
 INSERT INTO proizvod (naziv, opis,slika,kategorija_id, cena, tip_prodaje, datum_objavljivanja,prodavac_id,recenzija_kupac, recenzija_prodavac, prodat, kupac_id) VALUES ('stolica', 'kozna', '', 1, '17000', 'AUKCIJA', '2022-10-5', 3, 1,0,1, 5);
 INSERT INTO proizvod (naziv, opis,slika,kategorija_id, cena, tip_prodaje, datum_objavljivanja,prodavac_id,recenzija_kupac, recenzija_prodavac, prodat, kupac_id) VALUES ('mikser', 'beli', '', 2, '1900', 'FIKSNA_CENA', '2023-10-5', 4, 1,0,1, 2);
 
-INSERT INTO ponuda(cena,kupac_id, proizvod_id) VALUES ('9000',1, 1);
-INSERT INTO ponuda(cena,kupac_id, proizvod_id) VALUES ('2500',2, 2);
-INSERT INTO ponuda(cena,kupac_id, proizvod_id) VALUES ('16000',5, 3);
+INSERT INTO ponuda(cena,kupac_id, proizvod_id) VALUES ('19500',5, 3);
+INSERT INTO ponuda(cena,kupac_id, proizvod_id) VALUES ('1800',2, 3);
+INSERT INTO ponuda(cena,kupac_id, proizvod_id) VALUES ('17500',1, 3);
 
 INSERT INTO prijava_profila(razlog_prijave, datum_podnosenja_prijave, podnosi_id,prijavljeni_id, status) VALUES ('nije preuzeo proizvod na vreme', '2024-03-05', 3, 1, 'PODNETA');
 INSERT INTO prijava_profila(razlog_prijave, datum_podnosenja_prijave, podnosi_id,prijavljeni_id, status) VALUES ('platio je manje nego obecano', '2024-03-08', 4, 2, 'PRIHVACENA');
