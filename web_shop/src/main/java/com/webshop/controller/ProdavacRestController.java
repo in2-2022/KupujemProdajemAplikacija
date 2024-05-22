@@ -5,6 +5,7 @@ import com.webshop.dto.*;
 import com.webshop.model.*;
 import com.webshop.service.*;
 import jakarta.servlet.http.HttpSession;
+import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -38,7 +39,6 @@ public class ProdavacRestController {
     private PrijavaProfilaService prijavaProfilaService;
 
 
-    //treba videti sta se tacno unosi
     //3.1
     @PostMapping(value="/api/azuriranje-profila")  //da li post ili put
     public ResponseEntity<String> azuriranjeProfila( @RequestBody ProdavacDto prodavacDto, HttpSession httpSession) {
@@ -86,6 +86,7 @@ public class ProdavacRestController {
 
     //3.2
     //radi
+    //ovo valjda ne treba
     @GetMapping(value = "/api/pretraga-po-imenu",produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<List<KorisnikDto>> pretragaPoImenu(@RequestParam(value = "ime") String ime, @RequestParam(value = "prezime") String prezime) {
 
@@ -197,7 +198,7 @@ public class ProdavacRestController {
         return new ResponseEntity<>(HttpStatus.NOT_FOUND);
 
     }
-    //ovo nesto kao radi ali mislim da treba json ignore
+    //radi
     @GetMapping(value = "/api/prodavac/{korisnikId}/recenzije-od-korisnika")
     public ResponseEntity<List<RecenzijaDto>> recenzijeProdavac(@PathVariable String korisnikId) {
 
@@ -209,7 +210,7 @@ public class ProdavacRestController {
             List<RecenzijaDto> recenzijaDtos=new ArrayList<>();
 
             for(Recenzija recenzija : recenzije){
-                RecenzijaDto recenzijaDto=new RecenzijaDto(recenzija.getOcena(), recenzija.getKomentar(), recenzija.getDatumRecenzije(),recenzija.getKorisnik());
+                RecenzijaDto recenzijaDto=new RecenzijaDto(recenzija.getOcena(), recenzija.getKomentar(), recenzija.getDatum_recenzije(),recenzija.getKorisnik().getId());
 
                 recenzijaDtos.add(recenzijaDto);
             }
@@ -230,7 +231,7 @@ public class ProdavacRestController {
             List<RecenzijaDto> recenzijaDtos=new ArrayList<>();
 
             for(Recenzija recenzija : recenzije){
-                RecenzijaDto recenzijaDto=new RecenzijaDto(recenzija.getOcena(), recenzija.getKomentar(), recenzija.getDatumRecenzije(),recenzija.getKorisnik());
+                RecenzijaDto recenzijaDto=new RecenzijaDto(recenzija.getOcena(), recenzija.getKomentar(), recenzija.getDatum_recenzije(),recenzija.getKorisnik().getId());
 
                 recenzijaDtos.add(recenzijaDto);
             }
@@ -253,7 +254,35 @@ public class ProdavacRestController {
        /* Proizvod proizvod=new Proizvod(proizvodDto.getNaziv(), proizvodDto.getOpis(), proizvodDto.getSlika(), proizvodDto.getCena(), proizvodDto.getKategorija(),
                 proizvodDto.getTipProdaje());  */
 
-        KategorijaDto kategorijaDto = new KategorijaDto();
+        if(prijavljeniKorisnik!=null && prijavljeniKorisnik.getUloga().equals(Korisnik.Uloga.PRODAVAC)){
+            Proizvod proizvod=new Proizvod(proizvodDto.getNaziv(), proizvodDto.getOpis(), proizvodDto.getSlika(), proizvodDto.getCena(),proizvodDto.getTipProdaje(),
+                    proizvodDto.getDatum_objavljivanja());
+
+            Kategorija novaKategorija=proizvodDto.getKategorija();
+            if(novaKategorija==null){
+                 novaKategorija =new Kategorija();
+                //novaKategorija.setId(proizvod.getKategorija().getId());
+                //novaKategorija.setNaziv(proizvod.getKategorija().getNaziv());
+                novaKategorija.setNaziv(proizvod.getKategorija().getNaziv());
+                kategorijaService.save(novaKategorija);
+            }
+            proizvod.setKategorija(novaKategorija);
+            proizvod.setProdavac(prijavljeniKorisnik);
+            proizvodService.save(proizvod);
+
+
+          /*  Set<Proizvod> proizvodi_prodavca=new HashSet<>();
+            proizvodi_prodavca=prijavljeniKorisnik.getProizvodi();
+            proizvodi_prodavca.add(proizvod);
+            prijavljeniKorisnik.setProizvodi(proizvodi_prodavca);
+            prodavacService.save(prijavljeniKorisnik);  */
+
+            return new ResponseEntity<>(HttpStatus.OK);
+
+        }
+        return new ResponseEntity<>(HttpStatus.FORBIDDEN);
+
+     /*   KategorijaDto kategorijaDto = new KategorijaDto();
 
         Proizvod proizvod=new Proizvod();
         proizvod.setNaziv(proizvodDto.getNaziv());
@@ -283,7 +312,7 @@ public class ProdavacRestController {
         prodavacService.save(prodavac);
 
         ProizvodDto proizvodDto1=new ProizvodDto(proizvod);
-        return new ResponseEntity<>(proizvodDto1, HttpStatus.OK);
+        return new ResponseEntity<>(proizvodDto1, HttpStatus.OK);   */
 
     }
 
@@ -436,7 +465,7 @@ public class ProdavacRestController {
 
 
     //3.8
-    @PostMapping(value = "/api/podnesi-prijavu/{korisnickoIme}")
+    @PostMapping(value = "/api/podnesi-prijavu/kupac/{korisnickoIme}")
     public  ResponseEntity<PrijavaProfilaDto> prijaviKupca(@PathVariable(value = "korisnickoIme") String korisnickoIme, @RequestBody PrijavaProfilaDto prijavaProfilaDto, HttpSession httpSession){
 
         Prodavac prijavljeniKorisnik = (Prodavac) httpSession.getAttribute("korisnik");

@@ -81,9 +81,9 @@ public class Recenzija implements Serializable {
         this.komentar = komentar;
     }
 
-    public Date getDatumRecenzije() {
+   /* public Date getDatumRecenzije() {
         return datum_recenzije;
-    }
+    }  */
 
     public void setDatumRecenzije(Date datum_recenzije) {
         this.datum_recenzije = datum_recenzije;
@@ -91,5 +91,17 @@ public class Recenzija implements Serializable {
 
     public Korisnik getKorisnik() {
         return korisnik;
+    }
+
+    public Date getDatum_recenzije() {
+        return datum_recenzije;
+    }
+
+    public Prodavac getProdavac() {
+        return prodavac;
+    }
+
+    public Kupac getKupac() {
+        return kupac;
     }
 }

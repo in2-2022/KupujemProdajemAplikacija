@@ -24,6 +24,6 @@ public class EmailService {
         simpleMailMessage.setSubject(subject);
         simpleMailMessage.setText(message);
 
-        this.mailSender.send(simpleMailMessage);
+        this.mailSender.send(simpleMailMessage);  //ovde mozda sendEmail
     }
 }
