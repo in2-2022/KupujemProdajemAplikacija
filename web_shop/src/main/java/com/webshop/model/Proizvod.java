@@ -97,9 +97,6 @@ public class Proizvod implements Serializable {
         return prodavac;
     }
 
-    public Set<Ponuda> getPonude() {
-        return ponude;
-    }
 
     public void setKupac(Kupac kupac) {
         this.kupac = kupac;

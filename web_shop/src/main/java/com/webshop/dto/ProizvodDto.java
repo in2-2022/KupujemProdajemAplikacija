@@ -27,13 +27,6 @@ public class ProizvodDto {
 
     public ProizvodDto() {}
 
-    public LocalDate getDatum_objavljivanja() {
-        return datum_objavljivanja;
-    }
-
-    public boolean isProdat() {
-        return prodat;
-    }
 
     public void setProdat(boolean prodat) {
         this.prodat = prodat;
@@ -77,7 +70,7 @@ public class ProizvodDto {
         this.tipProdaje = tipProdaje;
     }
 
-    public String getSlikaUrl() {
+    public String getSlika() {
         return slika;
     }
 
@@ -101,16 +94,13 @@ public class ProizvodDto {
         return cena;
     }
 
-    public Kategorija getKategorija() {
-        return kategorija;
-    }
 
     public Proizvod.TipProdaje getTipProdaje() {
         return tipProdaje;
     }
 
     public void setKategorija(Kategorija kategorija) {
-        this.kategorija = kategorija;
+        this.kategorija = kategorija;}
     public LocalDate getDatum_objavljivanja() {
         return datum_objavljivanja;
     }
@@ -136,7 +126,7 @@ public class ProizvodDto {
     }
 
     public void setTipProdaje(Proizvod.TipProdaje tipProdaje) {
-        this.tipProdaje = tipProdaje;
+        this.tipProdaje = tipProdaje;}
     public boolean isProdat() {
         return prodat;
     }
