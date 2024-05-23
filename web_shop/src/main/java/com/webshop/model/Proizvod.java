@@ -71,6 +71,14 @@ public class Proizvod implements Serializable {
         this.prodavac = prodavac;
     }
 
+    public void setKupac(Kupac kupac) {
+        this.kupac = kupac;
+    }
+
+    public Prodavac getProdavac() {
+        return prodavac;
+    }
+
     public Proizvod(String naziv, String opis, String slika, Kategorija kategorija, double cena, TipProdaje tip_prodaje, LocalDate datum_objavljivanja, Prodavac prodavac, Kupac kupac, boolean recenzija_kupac, boolean recenzija_prodavac, boolean prodat) {
         this.naziv = naziv;
         this.opis = opis;

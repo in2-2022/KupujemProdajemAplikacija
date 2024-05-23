@@ -17,7 +17,7 @@ public class Kupac extends Korisnik implements Serializable {
     @OneToMany(mappedBy = "kupac", fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
     private Set<Proizvod> kupljeni_proizvodi;
 
-    @OneToMany(mappedBy = "kupac", fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(mappedBy = "kupac", fetch = FetchType.LAZY)  // cascade = CascadeType.ALL, orphanRemoval = true
     private Set<Recenzija> recenzije;
 
 

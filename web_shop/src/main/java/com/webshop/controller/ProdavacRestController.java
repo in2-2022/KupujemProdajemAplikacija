@@ -35,8 +35,15 @@ public class ProdavacRestController {
 
     @Autowired
     private KategorijaService kategorijaService;
+
     @Autowired
     private PrijavaProfilaService prijavaProfilaService;
+
+    @Autowired
+    private PonudaService ponudaService;
+
+    @Autowired
+    private EmailService emailService;
 
 
     //3.1
@@ -108,9 +115,6 @@ public class ProdavacRestController {
         }
         return new ResponseEntity<>(korisnikDtos, HttpStatus.OK);
 
-        //da li ima smisla praviti poseban endpoint za prosecnu ocenu
-        //napraviti dva razlicita endpointa za kupca i za prodavca da bi se videla prosecna ocena?
-
     }
 
 
@@ -167,9 +171,11 @@ public class ProdavacRestController {
             for(Proizvod proizvod : proizvodi_na_prodaju){
                 ProizvodDto proizvodDto=new ProizvodDto(proizvod.getNaziv(), proizvod.getOpis(), proizvod.getSlika(), proizvod.getCena(),
                         proizvod.getKategorija(), proizvod.getTipProdaje(), proizvod.getDatum_objavljivanja(), proizvod.isProdat());
-
-                proizvodDtos.add(proizvodDto);
+                if(!proizvod.isProdat()) {
+                    proizvodDtos.add(proizvodDto);
+                }
             }
+
             return new ResponseEntity<>(proizvodDtos, HttpStatus.OK);
         }
         return new ResponseEntity<>(HttpStatus.NOT_FOUND);
@@ -246,12 +252,9 @@ public class ProdavacRestController {
 
     //3.3
     @PostMapping(value = "/api/dodavanje-proizvoda")
-    public ResponseEntity<ProizvodDto> dodajProizvod(@RequestBody ProizvodDto proizvodDto, HttpSession httpSession) {
+    public ResponseEntity<?> dodajProizvod(@RequestBody ProizvodDto proizvodDto, HttpSession httpSession) {
 
         Prodavac prijavljeniKorisnik = (Prodavac) httpSession.getAttribute("korisnik");
-
-       /* Proizvod proizvod=new Proizvod(proizvodDto.getNaziv(), proizvodDto.getOpis(), proizvodDto.getSlika(), proizvodDto.getCena(), proizvodDto.getKategorija(),
-                proizvodDto.getTipProdaje());  */
 
         if(prijavljeniKorisnik!=null && prijavljeniKorisnik.getUloga().equals(Korisnik.Uloga.PRODAVAC)){
             Proizvod proizvod=new Proizvod(proizvodDto.getNaziv(), proizvodDto.getOpis(), proizvodDto.getSlika(), proizvodDto.getCena(),proizvodDto.getTipProdaje(),
@@ -260,8 +263,6 @@ public class ProdavacRestController {
             Kategorija novaKategorija=proizvodDto.getKategorija();
             if(novaKategorija==null){
                  novaKategorija =new Kategorija();
-                //novaKategorija.setId(proizvod.getKategorija().getId());
-                //novaKategorija.setNaziv(proizvod.getKategorija().getNaziv());
                 novaKategorija.setNaziv(proizvod.getKategorija().getNaziv());
                 kategorijaService.save(novaKategorija);
             }
@@ -269,70 +270,64 @@ public class ProdavacRestController {
             proizvod.setProdavac(prijavljeniKorisnik);
             proizvodService.save(proizvod);
 
+            ProizvodDto proizvodDto1=new ProizvodDto(proizvod);
 
-          /*  Set<Proizvod> proizvodi_prodavca=new HashSet<>();
-            proizvodi_prodavca=prijavljeniKorisnik.getProizvodi();
-            proizvodi_prodavca.add(proizvod);
-            prijavljeniKorisnik.setProizvodi(proizvodi_prodavca);
-            prodavacService.save(prijavljeniKorisnik);  */
-
-            return new ResponseEntity<>(HttpStatus.OK);
+            return new ResponseEntity<>(proizvodDto1,HttpStatus.OK);
 
         }
         return new ResponseEntity<>(HttpStatus.FORBIDDEN);
 
-     /*   KategorijaDto kategorijaDto = new KategorijaDto();
-
-        Proizvod proizvod=new Proizvod();
-        proizvod.setNaziv(proizvodDto.getNaziv());
-        proizvod.setOpis(proizvodDto.getOpis());
-        proizvod.setSlika(proizvodDto.getSlika());
-        proizvod.setCena(proizvodDto.getCena());
-        proizvod.setKategorija(proizvodDto.getKategorija());
-        proizvod.setTip_prodaje(proizvodDto.getTipProdaje());   //probati sa zakomentarisanim kategorija delom
-      if(proizvodDto.getKategorija() == null){
-          Kategorija novaKategorija=new Kategorija();
-          novaKategorija.setId(kategorijaDto.getId());
-          novaKategorija.setNaziv(kategorijaDto.getNaziv());
-          proizvod.setKategorija(novaKategorija);
-          KategorijaDto kategorijaDto1=new KategorijaDto(novaKategorija);  //??
-
-            kategorijaService.save(novaKategorija);
-        }
-
-        proizvodService.save(proizvod);
-
-        Prodavac prodavac=prodavacService.getById(prijavljeniKorisnik.getId());
-
-        Set<Proizvod> proizvodi=new HashSet<>();
-        proizvodi=prodavac.getProizvodi();
-        proizvodi.add(proizvod);
-        prodavac.setProizvodi(proizvodi);
-        prodavacService.save(prodavac);
-
-        ProizvodDto proizvodDto1=new ProizvodDto(proizvod);
-        return new ResponseEntity<>(proizvodDto1, HttpStatus.OK);   */
 
     }
 
     //3.4
-    @PutMapping(value = "/api/kraj-aukcije/{proizvodId}")
-    public  ResponseEntity<String> krajAukcije(@PathVariable(value = "proizvodId") String proizvodId, HttpSession httpSession){
+    @PostMapping(value = "/api/kraj-aukcije/{proizvodId}")
+    public  ResponseEntity<String> krajAukcije(@PathVariable(value = "proizvodId") Long proizvodId, HttpSession httpSession){
 
         Prodavac prijavljeniKorisnik = (Prodavac) httpSession.getAttribute("korisnik");
-        Proizvod proizvod=proizvodService.getById(Long.parseLong(proizvodId));
+        Proizvod proizvod=proizvodService.getById(proizvodId);
 
-        if(proizvod.getTipProdaje()==Proizvod.TipProdaje.AUKCIJA && !proizvod.getPonude().isEmpty()){
-            //kako pronaci najvecu ponudu?
+        if (!prijavljeniKorisnik.getUloga().equals(Korisnik.Uloga.PRODAVAC)) {
+            return new ResponseEntity<>("Prijavljeni korisnik nije prodavac",HttpStatus.UNAUTHORIZED);
+        }
+        if (proizvod == null) {
+            return new ResponseEntity<>("Proizvod nije pronadjen",HttpStatus.NOT_FOUND);
+        }
+
+        if(proizvod.getTipProdaje()==Proizvod.TipProdaje.AUKCIJA && !proizvod.getPonude().isEmpty()  && !proizvod.isProdat()){
+            Ponuda najvecaPonuda=ponudaService.pronadjiNajvecuPonudu();
+            proizvod.setKupac(najvecaPonuda.getKupac());
+            Prodavac prodavac=proizvod.getProdavac();
+            Kupac kupac=proizvod.getKupac();
+            prodavac.getProizvodi().remove(proizvod);
+            kupac.getProizvodi().add(proizvod);
+            proizvod.setProdat(true);
+            prodavacService.save(prodavac);
+            kupacService.save(kupac);
+
+            Set<Ponuda> ponude_proizvod=proizvod.getPonude();
+            for(Ponuda ponuda:ponude_proizvod){
+                Kupac kupac1=ponuda.getKupac();
+                String kupac1Email=kupac1.getMail();
+                emailService.aukcijaJeZavrsenaKupci(kupac1Email, proizvodId, kupac.getId());
+
+            }
+
+            emailService.aukcijaJeZavrsenaProdavac(prodavac.getMail(), proizvodId, kupac.getId());
+
+
+
+            return new ResponseEntity<>("Aukcija je zavrsena",HttpStatus.OK);
+
+
+
+
+
         }
         return new ResponseEntity<>(HttpStatus.NOT_FOUND);
 
     }
 
-
-
-
-    //izbacuje tip prodaje null, datum null i prodat false
     //3.5
     @PutMapping(value = "/api/azuriraj-proizvod/{id}")
     public ResponseEntity<ProizvodDto> azurirajProizvod(@PathVariable Long id, @RequestBody ProizvodDto proizvodDto, HttpSession httpSession) {
@@ -397,9 +392,6 @@ public class ProdavacRestController {
         Kupac kupac=kupacService.findByKorisnickoIme(korisnickoIme);
 
 
-        //ideja: id proizvoda od prodavca je isti kao id od kupljenog proizvoda kupca
-        //...
-
         Set<Proizvod> proizvodi_prodavca=new HashSet<>();   //vidi na stackoverflow ono za fetch
          proizvodi_prodavca=prijavljeniKorisnik.getProizvodi();
         for(Proizvod proizvod:proizvodi_prodavca) {
@@ -430,21 +422,20 @@ public class ProdavacRestController {
 
 
     //3.7
-  /*  @GetMapping(value = "/api/pregled-recenzija")
+    @GetMapping(value = "/api/prodavac-pregled-mojih-recenzija")
     public ResponseEntity<List<RecenzijaDto>> pregledRecenzija(HttpSession httpSession){
 
         Prodavac prijavljeniKorisnik = (Prodavac) httpSession.getAttribute("korisnik");
-        List<Recenzija> recenzije=recenzijaService.getAll();  //sve recenzije
+        List<Recenzija> recenzije=recenzijaService.findAll();  //sve recenzije
         List<RecenzijaDto>recenzijaDtos=new ArrayList<>();
 
         for(Recenzija recenzija:recenzije) {
-            if(recenzija.getKorisnik().getId()==prijavljeniKorisnik.getId()){
-                RecenzijaDto recenzijaDto=new RecenzijaDto(recenzija);
+            if(Objects.equals(recenzija.getKorisnik().getId(), prijavljeniKorisnik.getId())){
+                RecenzijaDto recenzijaDto=new RecenzijaDto(recenzija.getDatum_recenzije(), recenzija.getOcena(),recenzija.getKomentar(),
+                        recenzija.getKorisnik().getId(), recenzija.getKupac().getId());
+
                 recenzijaDtos.add(recenzijaDto);
 
-               // return new ResponseEntity<>(recenzijaDtos, HttpStatus.OK);
-            }else{
-                return new ResponseEntity<>(HttpStatus.NOT_FOUND);
             }
         }
 
@@ -453,10 +444,57 @@ public class ProdavacRestController {
         }
 
         return new ResponseEntity<>(recenzijaDtos, HttpStatus.OK);
+    }
+
+    @GetMapping(value = "/api/pregled-recenzija-kupca/{id}")
+    public ResponseEntity<List<RecenzijaDto>> pregledRecenzijaKupca(@PathVariable("id") Long id, HttpSession httpSession){
+
+        Prodavac prijavljeniKorisnik = (Prodavac) httpSession.getAttribute("korisnik");
+        List<Recenzija> recenzije=recenzijaService.findAll();  //sve recenzije
+
+        List<RecenzijaDto>recenzijeProdavca=new ArrayList<>();  //sve recenzije koje je dao prodavac
+        List<RecenzijaDto>recenzijeKupca=new ArrayList<>();  //sve recenzije koje je dao kupac
+
+        Kupac kupac=kupacService.getById(id);
+
+        boolean daoMuJeRecenzije=false;
+
+        for(Recenzija recenzija:recenzije) {
+            if(Objects.equals(recenzija.getKorisnik().getId(), prijavljeniKorisnik.getId())){
+                RecenzijaDto recenzijaDto=new RecenzijaDto(recenzija.getDatum_recenzije(), recenzija.getOcena(),recenzija.getKomentar(),
+                        recenzija.getKorisnik().getId(), recenzija.getKupac().getId());
+                recenzijeProdavca.add(recenzijaDto);
+            }
+        }
+
+        for(RecenzijaDto r:recenzijeProdavca) {
+            if(Objects.equals(r.getKorisnik_kome_je_data_recenzijaId(), kupac.getId())){
+                daoMuJeRecenzije=true;
+                break;
+            }
+        }
+
+        if(!daoMuJeRecenzije){
+            return new ResponseEntity<>(HttpStatus.FORBIDDEN);
+        }
+
+        for(Recenzija recenzija:recenzije) {
+            if(Objects.equals(recenzija.getKorisnik().getId(), kupac.getId())){
+                RecenzijaDto recenzijaDto1=new RecenzijaDto(recenzija.getDatum_recenzije(), recenzija.getOcena(),recenzija.getKomentar(),
+                        recenzija.getKorisnik().getId(), recenzija.getProdavac().getId());
+                recenzijeKupca.add(recenzijaDto1);
+            }
+        }
+
+        if(recenzijeKupca.isEmpty()){
+            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+        }
+
+        return new ResponseEntity<>(recenzijeKupca, HttpStatus.OK);
 
 
 
-    }  */
+    }
 
 
 
@@ -501,8 +539,6 @@ public class ProdavacRestController {
         return new ResponseEntity<>(prijavaProfilaDto1, HttpStatus.OK);
 
     }
-
-
 
 
 }

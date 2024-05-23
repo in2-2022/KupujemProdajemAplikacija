@@ -40,6 +40,9 @@ public class PrijavaProfilaService {
     @Autowired
     private ProdavacRepository prodavacRepository;
 
+    @Autowired
+    private EmailService emailService;
+
     public List<PrijavaProfila> findAll(){
         return prijavaProfilaRepository.findAll();
     }
@@ -69,11 +72,6 @@ public class PrijavaProfilaService {
         Korisnik prijavljeni_korisnik=prijavaProfila.getPrijavljeni_korisnik();
         Korisnik korisnik_koji_je_podneo=prijavaProfila.getKorisnik_koji_podnosi_prijavu();
 
-        //kako obrisati proizvode?
-        //ideja
-        //filtriraj sve njegove proizvode
-        //i za svaki delete byid?
-
         if(prijavljeni_korisnik.getUloga()==Korisnik.Uloga.PRODAVAC){
 
             Prodavac prijavljeni=(Prodavac) prijavljeni_korisnik;
@@ -82,15 +80,13 @@ public class PrijavaProfilaService {
             prijavljeni.setBlokiran(true);
 
             Set<Proizvod> proizvodi_za_brisanje=prijavljeni.getProizvodi();
+            List<Proizvod> svi_proizvodi=proizvodRepository.findAll();
 
-               // prijavljeni.getProizvodi().clear();
+            svi_proizvodi.removeAll(proizvodi_za_brisanje);
+            proizvodRepository.deleteAll(proizvodi_za_brisanje);
+            proizvodRepository.saveAll(svi_proizvodi);
 
-           // prodavacRepository.save(prijavljeni);
-           proizvodRepository.deleteAll(proizvodi_za_brisanje);
-            //proizvodi_za_brisanje.clear();
-           // korisnikRepository.save(prijavljeni);
-
-
+            prodavacRepository.save(prijavljeni);
         }
         prijavaProfila.setStatus(PrijavaProfila.Status.PRIHVACENA);
         prijavljeni_korisnik.setBlokiran(true);
@@ -103,8 +99,11 @@ public class PrijavaProfilaService {
 
         prijavaProfilaRepository.save(prijavaProfila);
 
-        emailRestController.prihvacenaPodnosilacPrijave(email2);
-        emailRestController.mejlPrijavljenKorisnik(email1);
+        emailService.prihvatiPrijavuPodnosilac(email2);
+        emailService.prihvatiPrijavuPrijavljeni(email1);
+
+        //emailRestController.prihvacenaPodnosilacPrijave(email2);
+       // emailRestController.mejlPrijavljenKorisnik(email1);
 
     }
 
@@ -121,7 +120,8 @@ public class PrijavaProfilaService {
         prijavaProfilaRepository.save(prijavaProfila);
         String razlog="";
 
-        emailRestController.odbijenaPodnosilacPrijave(email, razlog);
+       // emailRestController.odbijenaPodnosilacPrijave(email, razlog);
+        emailService.odbijPrijavuPodnosilac(email);
 
 
     }

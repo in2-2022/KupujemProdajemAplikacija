@@ -55,4 +55,8 @@ public class Ponuda implements Serializable {
     public void setCena(double cena) {
         this.cena = cena;
     }
+
+    public Kupac getKupac() {
+        return kupac;
+    }
 }

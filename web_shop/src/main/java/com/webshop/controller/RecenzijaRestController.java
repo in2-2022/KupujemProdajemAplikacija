@@ -17,12 +17,14 @@ import org.springframework.web.bind.annotation.*;
 import java.util.ArrayList;
 import java.util.List;
 
+
 @RestController
 @RequestMapping(value = "/api/recenzije")
 public class RecenzijaRestController {
 
     @Autowired
     private RecenzijaService recenzijaService;
+
     @Autowired
     private KorisnikService korisnikService;
 
@@ -88,30 +90,26 @@ public class RecenzijaRestController {
     }
 
     @DeleteMapping(value="/obrisi-recenziju/{id}")
-    public ResponseEntity<String> obrisiRecenziju(@PathVariable Long id, HttpSession httpSession){
+    public ResponseEntity<String> obrisiRecenziju(@PathVariable Long id, HttpSession httpSession) {
 
         Korisnik prijavljeniKorisnik = (Korisnik) httpSession.getAttribute("korisnik");
+        List<Recenzija> sve_recenzije=recenzijaService.findAll();
 
-        if (prijavljeniKorisnik != null && prijavljeniKorisnik.getUloga().equals(Korisnik.Uloga.ADMINISTRATOR)){
-            boolean obrisana=recenzijaService.obrisi(id);
-            if(obrisana){
-                return new ResponseEntity<>("Recenzija je uspesno obrisana",HttpStatus.OK);
-            }
-            return new ResponseEntity<>("Recenzija nije obrisana",HttpStatus.NOT_MODIFIED);
+        if (prijavljeniKorisnik == null || !prijavljeniKorisnik.getUloga().equals(Korisnik.Uloga.ADMINISTRATOR)) {
+            return new ResponseEntity<>("Korisnik nije administrator", HttpStatus.UNAUTHORIZED);
         }
-        return new ResponseEntity<>("Prijavljeni korisnik nije administrator",HttpStatus.UNAUTHORIZED);
+
+        Recenzija recenzija=recenzijaService.findById(id);
+
+        if (recenzija == null) {
+            return new ResponseEntity<>("Recenzija ne postoji", HttpStatus.NOT_FOUND);
+        }
+
+        recenzijaService.deleteById(id);
+
+        return new ResponseEntity<>("Recenzija je obrisana", HttpStatus.OK);
     }
 
-
-     /*   if (prijavljeniKorisnik != null && prijavljeniKorisnik.getUloga().equals(Korisnik.Uloga.ADMINISTRATOR)) {
-            boolean obrisana = knjigaService.obrisiKnjigu(id);
-            if (obrisana) {
-                return ResponseEntity.ok("Uspesno obrisana knjiga!");
-            }
-            return ResponseEntity.ok("Knjiga nije obrisana!");
-        }
-        return ResponseEntity.ok("Prijavljeni korisnik nije administrator!");
-    }   */
 
 
 

@@ -22,7 +22,6 @@ public class PrijavaProfilaRestController {
     @Autowired
     private PrijavaProfilaService prijavaProfilaService;
 
-//omoguciti da se vidi id?
     @GetMapping(value = "/sve-prijave",produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<List<PrijavaProfilaDto>> getPrijavaProfila(HttpSession httpSession) {
 
