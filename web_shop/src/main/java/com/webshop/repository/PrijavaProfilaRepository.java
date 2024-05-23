@@ -17,9 +17,9 @@ public interface PrijavaProfilaRepository extends JpaRepository<PrijavaProfila, 
 
     public Optional<PrijavaProfila> findById(Long id);
 
-    //  PrijavaProfila findByPrijavljeniKorisnik(Korisnik korisnik);
+  //  PrijavaProfila findByPrijavljeniKorisnik(Korisnik korisnik);
 
-    // PrijavaProfila findByKorisnik(Korisnik korisnik);
+   // PrijavaProfila findByKorisnik(Korisnik korisnik);
 
 
 }

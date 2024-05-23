@@ -10,6 +10,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 
 @Service
 public class ProizvodService {
@@ -20,16 +21,18 @@ public class ProizvodService {
 
     public Proizvod save(Proizvod proizvod){return this.proizvodRepository.save(proizvod);}
 
+    List<Proizvod> findAll(){return proizvodRepository.findAll();}
+
+    //Proizvod findById(long id);
+
     Proizvod getByNaziv(String naziv){return proizvodRepository.getByNaziv(naziv);}
 
-    Proizvod findByNaziv(String naziv){return proizvodRepository.findByNaziv(naziv);}
+    public Proizvod findByNaziv(String naziv){return proizvodRepository.findByNaziv(naziv);}
 
     public Proizvod getById(Long id){return this.proizvodRepository.getById(id);}
 
+    public void delete(Proizvod proizvod){proizvodRepository.delete(proizvod);}
 
-    public List<Proizvod> findAll(){
-        return proizvodRepository.findAll();
-    }
 
     public Proizvod findOne(Long id){
         Optional<Proizvod> foundProizvod = proizvodRepository.findById(id);

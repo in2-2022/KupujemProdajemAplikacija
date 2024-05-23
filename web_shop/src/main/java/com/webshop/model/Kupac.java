@@ -13,10 +13,10 @@ import java.util.Set;
 public class Kupac extends Korisnik implements Serializable {
 
 
-    @OneToMany(mappedBy = "kupac", fetch = FetchType.EAGER,  orphanRemoval = true)
+    @OneToMany(mappedBy = "kupac", fetch = FetchType.EAGER, cascade = CascadeType.ALL, orphanRemoval = true)
     private Set<Proizvod> kupljeni_proizvodi;
 
-    @OneToMany(mappedBy = "kupac", fetch = FetchType.EAGER, orphanRemoval = true)
+    @OneToMany(mappedBy = "kupac", fetch = FetchType.EAGER)  // cascade = CascadeType.ALL, orphanRemoval = true
     private Set<Recenzija> recenzije;
 
 

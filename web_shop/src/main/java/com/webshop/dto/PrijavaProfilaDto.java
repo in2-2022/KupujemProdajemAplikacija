@@ -1,7 +1,9 @@
 package com.webshop.dto;
 
 import com.webshop.model.Korisnik;
+import com.webshop.model.Kupac;
 import com.webshop.model.PrijavaProfila;
+import com.webshop.model.Prodavac;
 
 import java.time.LocalDate;
 
@@ -9,8 +11,8 @@ public class PrijavaProfilaDto {
 
     private String razlog_prijave;
     private LocalDate datum_podnosenja_prijave;
-    // private Korisnik korisnik_koji_je_podneo;
-    // private Korisnik prijavljeniKorisnik;
+   // private Korisnik korisnik_koji_je_podneo;
+   // private Korisnik prijavljeniKorisnik;
     private Long korisnik_koji_je_podneoId;
     private Long prijavljeniKorisnikId;
     private PrijavaProfila.Status status_prijave;
@@ -45,8 +47,7 @@ public class PrijavaProfilaDto {
         return prijavljeniKorisnik;
     }   */
 
-    public PrijavaProfilaDto(String razlog_prijave, LocalDate datum_podnosenja_prijave, Long korisnik_koji_je_podneoId, Long prijavljeniKorisnikId,
-                             PrijavaProfila.Status status_prijave) {
+    public PrijavaProfilaDto(String razlog_prijave, LocalDate datum_podnosenja_prijave, Long korisnik_koji_je_podneoId, Long prijavljeniKorisnikId, PrijavaProfila.Status status_prijave) {
         this.razlog_prijave = razlog_prijave;
         this.datum_podnosenja_prijave = datum_podnosenja_prijave;
         this.korisnik_koji_je_podneoId = korisnik_koji_je_podneoId;

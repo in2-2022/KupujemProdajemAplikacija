@@ -31,9 +31,9 @@ public class Proizvod implements Serializable {
     private String slika;
 
     //jedna kategorija ima vise proizvoda
-    @ManyToOne(fetch = FetchType.EAGER, cascade = CascadeType.ALL)
+    @ManyToOne(cascade = CascadeType.ALL)
     @JoinColumn(name = "kategorija_id", referencedColumnName = "id")
-    private Kategorija kategorija;  //bez inicijalizacije
+    private Kategorija kategorija=new Kategorija();  //bez inicijalizacije
 
     @Column
     private double cena;
@@ -50,7 +50,7 @@ public class Proizvod implements Serializable {
     @OneToMany(mappedBy = "proizvod", fetch = FetchType.EAGER, cascade = CascadeType.ALL, orphanRemoval = true)
     private Set<Ponuda> ponude;  //bez inicijalizacije
 
-    @ManyToOne(fetch = FetchType.EAGER, cascade = CascadeType.ALL)   //jedan prodavac prodaje vise proizvoda
+    @ManyToOne(fetch = FetchType.EAGER)  //jedan prodavac prodaje vise proizvoda
     @JoinColumn(name = "prodavac_id", referencedColumnName = "id")
     protected Prodavac prodavac;
 
@@ -69,6 +69,34 @@ public class Proizvod implements Serializable {
 
    public Proizvod(long id, String naziv, String opis, String slika, double cena, TipProdaje tip_prodaje, LocalDate datum_objavljivanja,
                    Prodavac prodavac, boolean prodat) {
+    public void setProdavac(Prodavac prodavac) {
+        this.prodavac = prodavac;
+    }
+
+    public void setKupac(Kupac kupac) {
+        this.kupac = kupac;
+    }
+
+    public Prodavac getProdavac() {
+        return prodavac;
+    }
+
+    public Proizvod(String naziv, String opis, String slika, Kategorija kategorija, double cena, TipProdaje tip_prodaje, LocalDate datum_objavljivanja, Prodavac prodavac, Kupac kupac, boolean recenzija_kupac, boolean recenzija_prodavac, boolean prodat) {
+        this.naziv = naziv;
+        this.opis = opis;
+        this.slika = slika;
+        this.kategorija = kategorija;
+        this.cena = cena;
+        this.tip_prodaje = tip_prodaje;
+        this.datum_objavljivanja = datum_objavljivanja;
+        this.prodavac = prodavac;
+        this.kupac = kupac;
+        this.recenzija_kupac = recenzija_kupac;
+        this.recenzija_prodavac = recenzija_prodavac;
+        this.prodat = prodat;
+    }
+
+    public Proizvod(long id, String naziv, String opis, String slika, double cena, TipProdaje tip_prodaje, LocalDate datum_objavljivanja, Prodavac prodavac, boolean prodat) {
         this.id = id;
         this.naziv = naziv;
         this.opis = opis;
@@ -104,6 +132,15 @@ public class Proizvod implements Serializable {
 
     public void setProdavac(Prodavac prodavac) {
         this.prodavac = prodavac;
+    }
+
+    public Proizvod(String naziv, String opis, String slika, double cena, TipProdaje tip_prodaje, LocalDate datum_objavljivanja) {
+        this.naziv = naziv;
+        this.opis = opis;
+        this.slika = slika;
+        this.cena = cena;
+        this.tip_prodaje = tip_prodaje;
+        this.datum_objavljivanja=datum_objavljivanja;
     }
 
     public Proizvod() {}
@@ -198,5 +235,9 @@ public class Proizvod implements Serializable {
 
     public Set<Ponuda> getPonude() {
         return ponude;
+    }
+
+    public Kupac getKupac() {
+        return kupac;
     }
 }

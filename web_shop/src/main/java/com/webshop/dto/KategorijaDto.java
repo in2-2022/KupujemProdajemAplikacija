@@ -4,6 +4,7 @@ import com.webshop.model.Proizvod;
 import jakarta.persistence.Column;
 
 import java.util.List;
+import com.webshop.model.Kategorija;
 
 public class KategorijaDto {
 
@@ -11,9 +12,13 @@ public class KategorijaDto {
     private String naziv;
     private List<Proizvod> proizvodi;
 
+    public KategorijaDto() {}
 
-    public KategorijaDto() {
+    public KategorijaDto(Kategorija kategorija) {
+        this.naziv = kategorija.getNaziv();
     }
+
+
 
     public KategorijaDto(long id, String naziv) {
         this.id = id;

@@ -27,5 +27,4 @@ public class PonudaService {
     public Optional<Ponuda> findById(Long id){
         return ponudaRepository.findById(id);
     }
-
 }

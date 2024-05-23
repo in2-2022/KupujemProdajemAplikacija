@@ -4,6 +4,7 @@ import java.io.Serializable;
 import java.time.LocalDate;
 import java.util.Date;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import org.springframework.cglib.core.Local;
 
@@ -26,19 +27,22 @@ public class Recenzija implements Serializable {
 
     //jedan korisnik je ostavio vise recenzija
     @ManyToOne(cascade = CascadeType.ALL)
+    @JsonIgnore
     @JoinColumn(name = "korisnik_id", referencedColumnName = "id")
     protected Korisnik korisnik;
 
     /*
       Druga strana bidirekcione veze 1:n
    */
-    @ManyToOne(fetch = FetchType.EAGER)
+    @ManyToOne(fetch = FetchType.EAGER,cascade = CascadeType.ALL) //, cascade = CascadeType.ALL
+    @JsonIgnore
     private Prodavac prodavac;
 
     /*
    Druga strana bidirekcione veze 1:n
 */
-    @ManyToOne(fetch = FetchType.EAGER)
+    @ManyToOne(fetch = FetchType.EAGER,cascade = CascadeType.ALL)  //cascade = CascadeType.ALL
+    @JsonIgnore
     private Kupac kupac;
 
     public Korisnik getKorisnik() {
@@ -51,6 +55,13 @@ public class Recenzija implements Serializable {
 
     public Kupac getKupac() {
         return kupac;
+    }
+    public void setProdavac(Prodavac prodavac) {
+        this.prodavac = prodavac;
+    }
+
+    public void setKupac(Kupac kupac) {
+        this.kupac = kupac;
     }
 
     public Prodavac getProdavac() {
@@ -65,12 +76,10 @@ public class Recenzija implements Serializable {
         this.korisnik = korisnik;
     }
 
-    public void setProdavac(Prodavac prodavac) {
-        this.prodavac = prodavac;
-    }
-
-    public void setKupac(Kupac kupac) {
-        this.kupac = kupac;
+    public Recenzija(double ocena, String komentar, LocalDate datum_recenzije) {
+        this.ocena = ocena;
+        this.komentar = komentar;
+        this.datum_recenzije = datum_recenzije;
     }
 
     public Recenzija() {}

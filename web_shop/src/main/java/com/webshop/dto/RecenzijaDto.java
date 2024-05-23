@@ -1,6 +1,5 @@
 package com.webshop.dto;
 
-import ch.qos.logback.core.util.Loader;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.webshop.model.Korisnik;
 import com.webshop.model.Kupac;
@@ -25,31 +24,16 @@ public class RecenzijaDto {
     public double getOcena() {
         return ocena;
     }
+
     public String getKomentar() {
         return komentar;
     }
     public LocalDate getDatum_recenzije() {
         return datum_recenzije;
     }
+
     public Korisnik getKorisnik() {
         return korisnik;
-    }
-
-
-
-    public RecenzijaDto(double ocena, String komentar, LocalDate datum_recenzije, Long korisnik_koji_je_dao_recenzijuId) {
-        this.ocena = ocena;
-        this.komentar = komentar;
-        this.datum_recenzije = datum_recenzije;
-        this.korisnik_koji_je_dao_recenzijuId = korisnik_koji_je_dao_recenzijuId;
-    }
-
-    public RecenzijaDto(LocalDate datum_recenzije, double ocena, String komentar, Long korisnik_koji_je_dao_recenzijuId, Long korisnik_kome_je_data_recenzijaId) {
-        this.datum_recenzije = datum_recenzije;
-        this.ocena = ocena;
-        this.komentar = komentar;
-        this.korisnik_koji_je_dao_recenzijuId = korisnik_koji_je_dao_recenzijuId;
-        this.korisnik_kome_je_data_recenzijaId = korisnik_kome_je_data_recenzijaId;
     }
 
     public RecenzijaDto(){}
@@ -57,13 +41,14 @@ public class RecenzijaDto {
     public  RecenzijaDto(Recenzija recenzija){
         this.ocena = recenzija.getOcena();
         this.komentar = recenzija.getKomentar();
-        this.datum_recenzije=recenzija.getDatumRecenzije();
+        this.datum_recenzije=recenzija.getDatum_recenzije();
     }
     public RecenzijaDto(double ocena, String komentar, LocalDate datum_recenzije) {
         this.ocena = ocena;
         this.komentar = komentar;
         this.datum_recenzije = datum_recenzije;
     }
+
     public RecenzijaDto(double ocena, String komentar, LocalDate datum_recenzije, Korisnik korisnik) {
         this.ocena = ocena;
         this.komentar = komentar;

@@ -50,7 +50,8 @@ public class Korisnik implements Serializable {
     protected LocalDate datum_rodjenja;
 
     @Column(nullable = true)
-    protected String profilna_slika;
+   // protected URL profilna_slika;
+    protected  String profilna_slika;
 
     @Column
     protected  String opis;
