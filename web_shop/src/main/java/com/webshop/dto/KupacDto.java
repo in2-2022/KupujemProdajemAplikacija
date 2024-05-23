@@ -89,22 +89,22 @@ public class KupacDto {
 
     public KupacDto(){}
 
-    public  KupacDto(Kupac kupac){
-       // this.id = kupac.getId();
+    public  KupacDto(Kupac kupac) {
+        // this.id = kupac.getId();
         this.ime = kupac.getIme();
         this.prezime = kupac.getPrezime();
         this.korisnicko_ime = kupac.getKorisnickoIme();
         this.mail = kupac.getMail();
-        this.br_telefona=kupac.getBroj_telefona();
-        this.datum_rodjenja=kupac.getDatum_rodjenja();
-        this.profilna_slika=kupac.getProfilna_slika();
-        this.opis=kupac.getOpis();
-        this.blokiran=kupac.isBlokiran();
-        this.uloga=kupac.getUloga();
-        this.kupljeni_proizvodi=kupac.getProizvodi();
-        this.recenzije_od_korisnika=kupac.getRecenzije();
-        this.prosecna_ocena=kupac.getProsecna_ocena();
-        }
+        this.br_telefona = kupac.getBroj_telefona();
+        this.datum_rodjenja = kupac.getDatum_rodjenja();
+        this.profilna_slika = kupac.getProfilna_slika();
+        this.opis = kupac.getOpis();
+        this.blokiran = kupac.isBlokiran();
+        this.uloga = kupac.getUloga();
+        this.kupljeni_proizvodi = kupac.getProizvodi();
+        this.recenzije_od_korisnika = kupac.getRecenzije();
+        this.prosecna_ocena = kupac.getProsecna_ocena();
+    }
 
 
     public KupacDto(String ime, String prezime, String korisnicko_ime, String mail, String br_telefona, String profilna_slika, LocalDate datum_rodjenja, String opis, Korisnik.Uloga uloga, boolean blokiran, Set<Proizvod> kupljeni_proizvodi, Set<Recenzija> recenzije_od_korisnika, double prosecna_ocena) {

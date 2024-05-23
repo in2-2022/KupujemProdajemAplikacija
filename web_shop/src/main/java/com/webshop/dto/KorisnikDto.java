@@ -1,16 +1,9 @@
 package com.webshop.dto;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.webshop.model.Korisnik;
 
-import java.time.LocalDate;
-
-import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.webshop.model.Korisnik;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
-
-import java.time.LocalDate;
 
 public class KorisnikDto {
 

@@ -21,7 +21,7 @@ public class ProizvodService {
 
     public Proizvod save(Proizvod proizvod){return this.proizvodRepository.save(proizvod);}
 
-    List<Proizvod> findAll(){return proizvodRepository.findAll();}
+    public List<Proizvod> findAll(){return proizvodRepository.findAll();}
 
     //Proizvod findById(long id);
 

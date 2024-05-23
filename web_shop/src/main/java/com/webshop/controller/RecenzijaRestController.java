@@ -42,12 +42,12 @@ public class RecenzijaRestController {
                         prijavaProfila.getKorisnik_koji_podnosi_prijavu().getId(), prijavaProfila.getPrijavljeni_korisnik().getId(), prijavaProfila.getStatus()); */
 
                 if(recenzija.getKorisnik().getUloga()==Korisnik.Uloga.PRODAVAC){
-                    RecenzijaDto recenzijaDto=new RecenzijaDto(recenzija.getDatum_recenzije(), recenzija.getOcena(),recenzija.getKomentar(),
+                    RecenzijaDto recenzijaDto=new RecenzijaDto(recenzija.getOcena(),recenzija.getKomentar(),recenzija.getDatumRecenzije(),
                             recenzija.getKorisnik().getId(), recenzija.getKupac().getId());
                     recenzijaDtos.add(recenzijaDto);
                 }else {
 
-                    RecenzijaDto recenzijaDto = new RecenzijaDto(recenzija.getDatum_recenzije(), recenzija.getOcena(),recenzija.getKomentar(),
+                    RecenzijaDto recenzijaDto = new RecenzijaDto(recenzija.getOcena(),recenzija.getKomentar(),recenzija.getDatumRecenzije(),
                             recenzija.getKorisnik().getId(), recenzija.getProdavac().getId());
                     recenzijaDtos.add(recenzijaDto);
 
@@ -69,7 +69,7 @@ public class RecenzijaRestController {
             Recenzija recenzija=recenzijaService.getById(id);
             recenzija.setOcena(recenzijaDto.getOcena());
             recenzija.setKomentar(recenzijaDto.getKomentar());
-            recenzija.setDatum_recenzije(recenzijaDto.getDatum_recenzije());
+            recenzija.setDatumRecenzije(recenzijaDto.getDatum_recenzije());
             Korisnik dao_recenziju=korisnikService.getById(recenzijaDto.getKorisnik_koji_je_dao_recenzijuId());
             recenzija.setKorisnik(dao_recenziju);
             Korisnik prima_recenziju=korisnikService.getById(recenzijaDto.getKorisnik_kome_je_data_recenzijaId());

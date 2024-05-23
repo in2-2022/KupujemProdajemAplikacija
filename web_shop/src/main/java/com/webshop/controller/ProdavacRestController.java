@@ -200,7 +200,7 @@ public class ProdavacRestController {
         Recenzija novaRecenzija=new Recenzija();
         novaRecenzija.setOcena(recenzijaDto.getOcena());
         novaRecenzija.setKomentar(recenzijaDto.getKomentar());
-        novaRecenzija.setDatum_recenzije(recenzijaDto.getDatum_recenzije());
+        novaRecenzija.setDatumRecenzije(recenzijaDto.getDatum_recenzije());
         recenzijaService.save(novaRecenzija);
 
         Set<Recenzija> recenzije=new HashSet<>();
@@ -228,7 +228,7 @@ public class ProdavacRestController {
 
         for(Recenzija recenzija:recenzije) {
             if(Objects.equals(recenzija.getKorisnik().getId(), prijavljeniKorisnik.getId())){
-                RecenzijaDto recenzijaDto=new RecenzijaDto(recenzija.getDatum_recenzije(), recenzija.getOcena(),recenzija.getKomentar(),
+                RecenzijaDto recenzijaDto=new RecenzijaDto(recenzija.getOcena(),recenzija.getKomentar(),recenzija.getDatumRecenzije(),
                         recenzija.getKorisnik().getId(), recenzija.getKupac().getId());
 
                 recenzijaDtos.add(recenzijaDto);
@@ -258,7 +258,7 @@ public class ProdavacRestController {
 
         for(Recenzija recenzija:recenzije) {
             if(Objects.equals(recenzija.getKorisnik().getId(), prijavljeniKorisnik.getId())){
-                RecenzijaDto recenzijaDto=new RecenzijaDto(recenzija.getDatum_recenzije(), recenzija.getOcena(),recenzija.getKomentar(),
+                RecenzijaDto recenzijaDto=new RecenzijaDto(recenzija.getOcena(),recenzija.getKomentar(),recenzija.getDatumRecenzije(),
                         recenzija.getKorisnik().getId(), recenzija.getKupac().getId());
                 recenzijeProdavca.add(recenzijaDto);
             }
@@ -277,7 +277,7 @@ public class ProdavacRestController {
 
         for(Recenzija recenzija:recenzije) {
             if(Objects.equals(recenzija.getKorisnik().getId(), kupac.getId())){
-                RecenzijaDto recenzijaDto1=new RecenzijaDto(recenzija.getDatum_recenzije(), recenzija.getOcena(),recenzija.getKomentar(),
+                RecenzijaDto recenzijaDto1=new RecenzijaDto(recenzija.getOcena(),recenzija.getKomentar(),recenzija.getDatumRecenzije(),
                         recenzija.getKorisnik().getId(), recenzija.getProdavac().getId());
                 recenzijeKupca.add(recenzijaDto1);
             }

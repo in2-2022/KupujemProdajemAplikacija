@@ -2,17 +2,14 @@ package com.webshop.controller;
 
 import com.webshop.dto.*;
 import com.webshop.model.*;
-import com.webshop.repository.PonudaRepository;
 import com.webshop.service.*;
 import jakarta.servlet.http.HttpSession;
-import org.apache.coyote.BadRequestException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.time.LocalDate;
 import java.util.*;
 
 
@@ -236,7 +233,7 @@ public class KorisnikRestController {
 
             for(Proizvod proizvod : proizvodi_na_prodaju){
 
-                ProizvodDto proizvodDto=new ProizvodDto(proizvod.getNaziv(), proizvod.getOpis(),proizvod.getKategorija(), proizvod.getCena(), proizvod.getSlika(),
+                ProizvodDto proizvodDto=new ProizvodDto(proizvod.getNaziv(), proizvod.getOpis(), proizvod.getSlika(),  proizvod.getCena(), proizvod.getKategorija(),
                          proizvod.getTipProdaje(), proizvod.getDatum_objavljivanja(), proizvod.isProdat());
 
                 if (!proizvod.isProdat()) {
@@ -258,7 +255,7 @@ public class KorisnikRestController {
             List<ProizvodDto> proizvodDtos=new ArrayList<>();
 
             for(Proizvod proizvod : kupljeni_proizvodi){
-                ProizvodDto proizvodDto=new ProizvodDto(proizvod.getNaziv(), proizvod.getOpis(),proizvod.getKategorija(), proizvod.getCena(), proizvod.getSlika(),
+                ProizvodDto proizvodDto=new ProizvodDto(proizvod.getNaziv(), proizvod.getOpis(), proizvod.getSlika(), proizvod.getCena(), proizvod.getKategorija(),
                         proizvod.getTipProdaje(), proizvod.getDatum_objavljivanja(), proizvod.isProdat());
 
 
@@ -581,7 +578,7 @@ public class KorisnikRestController {
 
         for(Recenzija recenzija:recenzije) {
             if(Objects.equals(recenzija.getKorisnik().getId(), prijavljeniKorisnik.getId())){
-                RecenzijaDto recenzijaDto=new RecenzijaDto(recenzija.getDatumRecenzije(), recenzija.getOcena(),recenzija.getKomentar(),
+                RecenzijaDto recenzijaDto=new RecenzijaDto(recenzija.getOcena(),recenzija.getKomentar(),recenzija.getDatumRecenzije(),
                         recenzija.getKorisnik().getId(), recenzija.getKupac().getId());
 
                 recenzijaDtos.add(recenzijaDto);
@@ -606,7 +603,7 @@ public class KorisnikRestController {
 
         for(Recenzija recenzija:recenzije) {
             if(Objects.equals(recenzija.getKorisnik().getId(), prijavljeniKorisnik.getId())){
-                RecenzijaDto recenzijaDto=new RecenzijaDto(recenzija.getDatumRecenzije(), recenzija.getOcena(),recenzija.getKomentar(),
+                RecenzijaDto recenzijaDto=new RecenzijaDto(recenzija.getOcena(),recenzija.getKomentar(),recenzija.getDatumRecenzije(),
                         recenzija.getKorisnik().getId(), recenzija.getProdavac().getId());
 
                 recenzijaDtos.add(recenzijaDto);

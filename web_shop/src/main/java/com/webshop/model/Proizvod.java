@@ -67,8 +67,7 @@ public class Proizvod implements Serializable {
     @Column
     private boolean prodat;
 
-   public Proizvod(long id, String naziv, String opis, String slika, double cena, TipProdaje tip_prodaje, LocalDate datum_objavljivanja,
-                   Prodavac prodavac, boolean prodat) {
+
     public void setProdavac(Prodavac prodavac) {
         this.prodavac = prodavac;
     }
@@ -87,7 +86,7 @@ public class Proizvod implements Serializable {
         this.slika = slika;
         this.kategorija = kategorija;
         this.cena = cena;
-        this.tip_prodaje = tip_prodaje;
+        this.tipProdaje = tip_prodaje;
         this.datum_objavljivanja = datum_objavljivanja;
         this.prodavac = prodavac;
         this.kupac = kupac;
@@ -117,29 +116,13 @@ public class Proizvod implements Serializable {
         this.tipProdaje = tip_prodaje;
     }
 
-    public Kupac getKupac() {
-        return kupac;
-    }
-
-    public Prodavac getProdavac() {
-        return prodavac;
-    }
-
-
-    public void setKupac(Kupac kupac) {
-        this.kupac = kupac;
-    }
-
-    public void setProdavac(Prodavac prodavac) {
-        this.prodavac = prodavac;
-    }
 
     public Proizvod(String naziv, String opis, String slika, double cena, TipProdaje tip_prodaje, LocalDate datum_objavljivanja) {
         this.naziv = naziv;
         this.opis = opis;
         this.slika = slika;
         this.cena = cena;
-        this.tip_prodaje = tip_prodaje;
+        this.tipProdaje = tip_prodaje;
         this.datum_objavljivanja=datum_objavljivanja;
     }
 
