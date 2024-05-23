@@ -49,6 +49,14 @@ public class Recenzija implements Serializable {
         this.korisnik = korisnik;
     }
 
+    public Kupac getKupac() {
+        return kupac;
+    }
+
+    public Prodavac getProdavac() {
+        return prodavac;
+    }
+
     public Recenzija(long id, double ocena, String komentar, LocalDate datum_recenzije, Korisnik korisnik) {
         this.id = id;
         this.ocena = ocena;

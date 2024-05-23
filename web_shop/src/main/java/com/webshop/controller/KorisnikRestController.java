@@ -505,51 +505,6 @@ public class KorisnikRestController {
     }
 
 
-    //@PostMapping(value = "/api/kraj-aukcije/{proizvodId}")
-    //    public  ResponseEntity<String> krajAukcije(@PathVariable(value = "proizvodId") Long proizvodId, HttpSession httpSession){
-    //
-    //        Prodavac prijavljeniKorisnik = (Prodavac) httpSession.getAttribute("korisnik");
-    //        Proizvod proizvod=proizvodService.getById(proizvodId);
-    //
-    //        if (!prijavljeniKorisnik.getUloga().equals(Korisnik.Uloga.PRODAVAC)) {
-    //            return new ResponseEntity<>("Prijavljeni korisnik nije prodavac",HttpStatus.UNAUTHORIZED);
-    //        }
-    //        if (proizvod == null) {
-    //            return new ResponseEntity<>("Proizvod nije pronadjen",HttpStatus.NOT_FOUND);
-    //        }
-    //
-    //        if(proizvod.getTipProdaje()==Proizvod.TipProdaje.AUKCIJA && !proizvod.getPonude().isEmpty()){
-
-    //            Ponuda najvecaPonuda=ponudaService.pronadjiNajvecuPonudu();
-    //
-
-
-    //            proizvod.setKupac(najvecaPonuda.getKupac());
-    //
-    //            Prodavac prodavac=proizvod.getProdavac();
-    //
-    //            Kupac kupac=proizvod.getKupac();
-    //
-    //            prodavac.getProizvodi().remove(proizvod);
-    //
-    //            kupac.getProizvodi().add(proizvod);
-    //
-    //            proizvod.setProdat(true);
-    //
-    //            prodavacService.save(prodavac);
-    //
-    //            kupacService.save(kupac);
-    //
-    //
-    //            return new ResponseEntity<>("Aukcija je zavrsena",HttpStatus.OK);
-    //        }
-
-
-    //        return new ResponseEntity<>(HttpStatus.NOT_FOUND);
-    //
-    //
-    //    }
-
     //2.3
     @PostMapping(value = "/kupovina-proizvoda-fiksna/{proizvodId}")
     public  ResponseEntity<String> kupovinaProizvodaFiksna(@PathVariable(value = "proizvodId") Long proizvodId, HttpSession httpSession){
@@ -614,6 +569,56 @@ public class KorisnikRestController {
             return new ResponseEntity<>("Morate ponuditi vecu cenu od najvece na aukciji.", HttpStatus.BAD_REQUEST);
         }
         return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+    }
+
+    //3.7
+    @GetMapping(value = "/prodavac-pregled-mojih-recenzija")
+    public ResponseEntity<List<RecenzijaDto>> pregledRecenzijaProdavca(HttpSession httpSession){
+
+        Prodavac prijavljeniKorisnik = (Prodavac) httpSession.getAttribute("korisnik");
+        List<Recenzija> recenzije=recenzijaService.findAll();  //sve recenzije
+        List<RecenzijaDto>recenzijaDtos=new ArrayList<>();
+
+        for(Recenzija recenzija:recenzije) {
+            if(Objects.equals(recenzija.getKorisnik().getId(), prijavljeniKorisnik.getId())){
+                RecenzijaDto recenzijaDto=new RecenzijaDto(recenzija.getDatumRecenzije(), recenzija.getOcena(),recenzija.getKomentar(),
+                        recenzija.getKorisnik().getId(), recenzija.getKupac().getId());
+
+                recenzijaDtos.add(recenzijaDto);
+
+            }
+        }
+
+        if(recenzijaDtos.isEmpty()){
+            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+        }
+
+        return new ResponseEntity<>(recenzijaDtos, HttpStatus.OK);
+    }
+
+    //2.5
+    @GetMapping(value = "/kupac-pregled-mojih-recenzija")
+    public ResponseEntity<List<RecenzijaDto>> pregledRecenzijaKupca(HttpSession httpSession){
+
+        Kupac prijavljeniKorisnik = (Kupac) httpSession.getAttribute("korisnik");
+        List<Recenzija> recenzije=recenzijaService.findAll();  //sve recenzije
+        List<RecenzijaDto>recenzijaDtos=new ArrayList<>();
+
+        for(Recenzija recenzija:recenzije) {
+            if(Objects.equals(recenzija.getKorisnik().getId(), prijavljeniKorisnik.getId())){
+                RecenzijaDto recenzijaDto=new RecenzijaDto(recenzija.getDatumRecenzije(), recenzija.getOcena(),recenzija.getKomentar(),
+                        recenzija.getKorisnik().getId(), recenzija.getProdavac().getId());
+
+                recenzijaDtos.add(recenzijaDto);
+
+            }
+        }
+
+        if(recenzijaDtos.isEmpty()){
+            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+        }
+
+        return new ResponseEntity<>(recenzijaDtos, HttpStatus.OK);
     }
 
 
