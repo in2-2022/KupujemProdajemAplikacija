@@ -15,11 +15,11 @@ public class Prodavac extends Korisnik implements Serializable {
 
 
 
-    @OneToMany(mappedBy = "prodavac", fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
-    private Set<Proizvod> proizvodi_na_prodaju = new HashSet<>(); // = new HashSet<>();
+    @OneToMany(mappedBy = "prodavac", fetch = FetchType.EAGER, orphanRemoval = true)
+    private Set<Proizvod> proizvodi_na_prodaju  = new HashSet<>();
 
-    @OneToMany(mappedBy = "prodavac", fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
-    private Set<Recenzija> recenzije = new HashSet<>();    // = new HashSet<>();
+    @OneToMany(mappedBy = "prodavac", fetch = FetchType.EAGER, orphanRemoval = true)
+    private Set<Recenzija> recenzije = new HashSet<>();
 
 
     @Column(nullable = true)
@@ -34,7 +34,7 @@ public class Prodavac extends Korisnik implements Serializable {
         this.prosecna_ocena = prosecna_ocena;
     }
 
-    public Prodavac(Long id, String ime, String prezime, String korisnickoIme, String mail, String broj_telefona, String lozinka, LocalDate datum_rodjenja, URL profilna_slika, String opis, Uloga uloga, boolean blokiran, Long id1, Set<Proizvod> proizvodi_na_prodaju, Set<Recenzija> recenzije, double prosecna_ocena) {
+    public Prodavac(Long id, String ime, String prezime, String korisnickoIme, String mail, String broj_telefona, String lozinka, LocalDate datum_rodjenja, String profilna_slika, String opis, Uloga uloga, boolean blokiran, Long id1, Set<Proizvod> proizvodi_na_prodaju, Set<Recenzija> recenzije, double prosecna_ocena) {
         super(id, ime, prezime, korisnickoIme, mail, broj_telefona, lozinka, datum_rodjenja, profilna_slika, opis, uloga, blokiran);
         this.proizvodi_na_prodaju = proizvodi_na_prodaju;
         this.recenzije = recenzije;

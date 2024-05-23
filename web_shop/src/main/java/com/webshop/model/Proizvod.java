@@ -28,7 +28,7 @@ public class Proizvod implements Serializable {
     private String opis;
 
     @Column
-    private URL slika;
+    private String slika;
 
     //jedna kategorija ima vise proizvoda
     @ManyToOne(fetch = FetchType.EAGER, cascade = CascadeType.ALL)
@@ -40,7 +40,7 @@ public class Proizvod implements Serializable {
 
     @Enumerated(EnumType.STRING)
     @Column
-    private Proizvod.TipProdaje tip_prodaje;
+    private TipProdaje tipProdaje;
 
     @Column
     private LocalDate datum_objavljivanja;
@@ -54,7 +54,7 @@ public class Proizvod implements Serializable {
     @JoinColumn(name = "prodavac_id", referencedColumnName = "id")
     protected Prodavac prodavac;
 
-    @ManyToOne(fetch = FetchType.EAGER, cascade = CascadeType.ALL)
+    @ManyToOne(cascade = CascadeType.ALL)
     @JoinColumn(name = "kupac_id", referencedColumnName = "id")
     protected Kupac kupac;
 
@@ -67,25 +67,46 @@ public class Proizvod implements Serializable {
     @Column
     private boolean prodat;
 
-   public Proizvod(long id, String naziv, String opis, URL slika, double cena, TipProdaje tip_prodaje, LocalDate datum_objavljivanja, Prodavac prodavac, boolean prodat) {
+   public Proizvod(long id, String naziv, String opis, String slika, double cena, TipProdaje tip_prodaje, LocalDate datum_objavljivanja,
+                   Prodavac prodavac, boolean prodat) {
         this.id = id;
         this.naziv = naziv;
         this.opis = opis;
         this.slika = slika;
         this.cena = cena;
-        this.tip_prodaje = tip_prodaje;
+        this.tipProdaje = tip_prodaje;
         this.datum_objavljivanja = datum_objavljivanja;
         this.prodavac = prodavac;
         this.prodat = prodat;
     }
 
-    public Proizvod(String naziv, String opis, URL slika, double cena, Kategorija kategorija, TipProdaje tip_prodaje) {
+    public Proizvod(String naziv, String opis, String slika, double cena, Kategorija kategorija, TipProdaje tip_prodaje) {
         this.naziv = naziv;
         this.opis = opis;
         this.slika = slika;
         this.cena = cena;
         this.kategorija = kategorija;
-        this.tip_prodaje = tip_prodaje;
+        this.tipProdaje = tip_prodaje;
+    }
+
+    public Kupac getKupac() {
+        return kupac;
+    }
+
+    public Prodavac getProdavac() {
+        return prodavac;
+    }
+
+    public Set<Ponuda> getPonude() {
+        return ponude;
+    }
+
+    public void setKupac(Kupac kupac) {
+        this.kupac = kupac;
+    }
+
+    public void setProdavac(Prodavac prodavac) {
+        this.prodavac = prodavac;
     }
 
     public Proizvod() {}
@@ -114,11 +135,11 @@ public class Proizvod implements Serializable {
         this.opis = opis;
     }
 
-    public URL getSlika() {
+    public String getSlika() {
         return slika;
     }
 
-    public void setSlika(URL slika) {
+    public void setSlika(String slika) {
         this.slika = slika;
     }
 
@@ -139,11 +160,11 @@ public class Proizvod implements Serializable {
     }
 
     public TipProdaje getTipProdaje() {
-        return tip_prodaje;
+        return tipProdaje;
     }
 
     public void setTip_prodaje(TipProdaje tip_prodaje) {
-        this.tip_prodaje = tip_prodaje;
+        this.tipProdaje = tip_prodaje;
     }
 
     public LocalDate getDatum_objavljivanja() {

@@ -1,5 +1,6 @@
 package com.webshop.service;
 
+import com.webshop.model.Korisnik;
 import com.webshop.model.Recenzija;
 import com.webshop.repository.RecenzijaRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -20,4 +21,7 @@ public class RecenzijaService {
         return this.recenzijaRepository.save(recenzija);
     }
 
+    public List<Recenzija> findAll(){
+        return recenzijaRepository.findAll();
+    }
 }
