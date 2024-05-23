@@ -2,6 +2,7 @@ package com.webshop.controller;
 
 import com.webshop.dto.*;
 import com.webshop.model.*;
+import com.webshop.repository.PonudaRepository;
 import com.webshop.service.*;
 import jakarta.servlet.http.HttpSession;
 import org.apache.coyote.BadRequestException;
@@ -38,6 +39,8 @@ public class KorisnikRestController {
     @Autowired
     private PrijavaProfilaService prijavaProfilaService;
 
+    @Autowired
+    private PonudaService ponudaService;
 
     @GetMapping("/pocetna-stranica")
     public String welcome(){
@@ -177,31 +180,6 @@ public class KorisnikRestController {
     }
 
 
-
-
-
-
-
-
-    //ovo radi kako treba -> ispisuje format KorisnikDto
-   /* @GetMapping(value= "/prikaz-profila/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
-    public ResponseEntity<KorisnikDto> getKorisnik(@PathVariable Long id)
-    {
-
-        Optional<Korisnik> optKorisnik = this.korisnikService.findById(id);
-        Korisnik korisnik = optKorisnik.get();
-
-        //konstruktor po specifikaciji (KorisnikDto)
-        KorisnikDto korisnikDto = new KorisnikDto(korisnik.getIme(), korisnik.getPrezime(), korisnik.getKorisnickoIme(),
-                korisnik.getMail(), korisnik.getBroj_telefona(), korisnik.getUloga());
-
-        if(korisnikDto==null)  {
-            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
-        }
-
-        return new ResponseEntity<>(korisnikDto, HttpStatus.OK);
-    }*/
-
     //tačke 2.2 i 3.2 (identične)
     @GetMapping(value= "/prikaz-profila-prodavca/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<ProdavacDto> getProdavac(@PathVariable Long id)
@@ -261,8 +239,8 @@ public class KorisnikRestController {
                 ProizvodDto proizvodDto=new ProizvodDto(proizvod.getNaziv(), proizvod.getOpis(),proizvod.getKategorija(), proizvod.getCena(), proizvod.getSlika(),
                          proizvod.getTipProdaje(), proizvod.getDatum_objavljivanja(), proizvod.isProdat());
 
-
-                proizvodDtos.add(proizvodDto);
+                if (!proizvod.isProdat()) {
+                    proizvodDtos.add(proizvodDto);}
             }
             return new ResponseEntity<>(proizvodDtos, HttpStatus.OK);
         }
@@ -524,6 +502,118 @@ public class KorisnikRestController {
 
         return new ResponseEntity<>(prijavaProfilaDto1, HttpStatus.OK);
 
+    }
+
+
+    //@PostMapping(value = "/api/kraj-aukcije/{proizvodId}")
+    //    public  ResponseEntity<String> krajAukcije(@PathVariable(value = "proizvodId") Long proizvodId, HttpSession httpSession){
+    //
+    //        Prodavac prijavljeniKorisnik = (Prodavac) httpSession.getAttribute("korisnik");
+    //        Proizvod proizvod=proizvodService.getById(proizvodId);
+    //
+    //        if (!prijavljeniKorisnik.getUloga().equals(Korisnik.Uloga.PRODAVAC)) {
+    //            return new ResponseEntity<>("Prijavljeni korisnik nije prodavac",HttpStatus.UNAUTHORIZED);
+    //        }
+    //        if (proizvod == null) {
+    //            return new ResponseEntity<>("Proizvod nije pronadjen",HttpStatus.NOT_FOUND);
+    //        }
+    //
+    //        if(proizvod.getTipProdaje()==Proizvod.TipProdaje.AUKCIJA && !proizvod.getPonude().isEmpty()){
+
+    //            Ponuda najvecaPonuda=ponudaService.pronadjiNajvecuPonudu();
+    //
+
+
+    //            proizvod.setKupac(najvecaPonuda.getKupac());
+    //
+    //            Prodavac prodavac=proizvod.getProdavac();
+    //
+    //            Kupac kupac=proizvod.getKupac();
+    //
+    //            prodavac.getProizvodi().remove(proizvod);
+    //
+    //            kupac.getProizvodi().add(proizvod);
+    //
+    //            proizvod.setProdat(true);
+    //
+    //            prodavacService.save(prodavac);
+    //
+    //            kupacService.save(kupac);
+    //
+    //
+    //            return new ResponseEntity<>("Aukcija je zavrsena",HttpStatus.OK);
+    //        }
+
+
+    //        return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+    //
+    //
+    //    }
+
+    //2.3
+    @PostMapping(value = "/kupovina-proizvoda-fiksna/{proizvodId}")
+    public  ResponseEntity<String> kupovinaProizvodaFiksna(@PathVariable(value = "proizvodId") Long proizvodId, HttpSession httpSession){
+
+        Kupac prijavljeniKorisnik = (Kupac) httpSession.getAttribute("korisnik");
+        Proizvod proizvod = proizvodService.getById(proizvodId);
+
+        if (!prijavljeniKorisnik.getUloga().equals(Korisnik.Uloga.KUPAC)) {
+            return new ResponseEntity<>("Prijavljeni korisnik nije kupac",HttpStatus.UNAUTHORIZED);
+        }
+
+        if (proizvod == null) {
+            return new ResponseEntity<>("Proizvod nije pronadjen",HttpStatus.NOT_FOUND);
+        }
+
+        if(proizvod.getTipProdaje()==Proizvod.TipProdaje.FIKSNA_CENA){
+
+            Prodavac prodavac = proizvod.getProdavac();
+            prodavac.getProizvodi().remove(proizvod);
+
+            Kupac kupac = kupacService.findByKorisnickoIme(prijavljeniKorisnik.getKorisnickoIme());
+            proizvod.setKupac(kupac);
+            kupac.getProizvodi().add(proizvod);
+
+            proizvod.setProdat(true);
+            prodavacService.save(prodavac);
+            kupacService.save(kupac);
+
+            return new ResponseEntity<>("Uspesno ste kupili proizvod",HttpStatus.OK);
+
+
+        }
+
+        return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+
+    }
+
+    @PostMapping(value = "/kupovina-proizvoda-aukcija/{proizvodId}/{ponuda}")
+    public  ResponseEntity<String> kupovinaProizvodaAukcija(@PathVariable(value = "proizvodId") Long proizvodId, @PathVariable(value = "ponuda") Long ponuda,
+                                                            HttpSession httpSession){
+        Kupac prijavljeniKorisnik = (Kupac) httpSession.getAttribute("korisnik");
+        Proizvod proizvod = proizvodService.getById(proizvodId);
+
+        if (!prijavljeniKorisnik.getUloga().equals(Korisnik.Uloga.KUPAC)) {
+            return new ResponseEntity<>("Prijavljeni korisnik nije kupac",HttpStatus.UNAUTHORIZED);
+        }
+
+        if (proizvod == null) {
+            return new ResponseEntity<>("Proizvod nije pronadjen",HttpStatus.NOT_FOUND);
+        }
+
+        if(proizvod.getTipProdaje()==Proizvod.TipProdaje.AUKCIJA && !proizvod.isProdat() && !proizvod.getPonude().isEmpty()) {
+
+            Ponuda najvecaPonuda = ponudaService.pronadjiNajvecuPonudu();
+
+            if (ponuda > najvecaPonuda.getCena()) {
+
+                return new ResponseEntity<>("Uspesno ste dali ponudu.", HttpStatus.OK);
+
+            }
+
+            return new ResponseEntity<>("Morate ponuditi vecu cenu od najvece na aukciji.", HttpStatus.BAD_REQUEST);
+        }
+        return new ResponseEntity<>(HttpStatus.NOT_FOUND);
     }
 
 

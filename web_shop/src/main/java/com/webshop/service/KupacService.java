@@ -8,6 +8,7 @@ import com.webshop.repository.KupacRepository;
 import com.webshop.repository.ProdavacRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Optional;
 
@@ -26,6 +27,7 @@ public class KupacService {
         return this.kupacRepository.findByKorisnickoIme(korisnickoIme);
     }
 
+    @Transactional
     public Kupac save(Kupac kupac)
     {
         return this.kupacRepository.save(kupac);
