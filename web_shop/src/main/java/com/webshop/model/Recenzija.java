@@ -34,7 +34,7 @@ public class Recenzija implements Serializable {
     /*
       Druga strana bidirekcione veze 1:n
    */
-    @ManyToOne(fetch = FetchType.EAGER,cascade = CascadeType.ALL) //, cascade = CascadeType.ALL
+    @ManyToOne(fetch = FetchType.EAGER) //, cascade = CascadeType.ALL
     @JsonIgnore
     private Prodavac prodavac;
 

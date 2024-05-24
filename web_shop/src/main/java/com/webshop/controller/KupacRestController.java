@@ -238,7 +238,7 @@ public class KupacRestController {
 
     //2.6
     @PostMapping(value = "/api/podnesi-prijavu-prodavac/{korisnickoIme}")
-    public  ResponseEntity<PrijavaProfilaDto> prijaviKupca(@PathVariable(value = "korisnickoIme") String korisnickoIme, @RequestBody PrijavaProfilaDto prijavaProfilaDto, HttpSession httpSession){
+    public  ResponseEntity<PrijavaProfilaDto> prijaviProdavca(@PathVariable(value = "korisnickoIme") String korisnickoIme, @RequestBody PrijavaProfilaDto prijavaProfilaDto, HttpSession httpSession){
 
         Kupac prijavljeniKorisnik = (Kupac) httpSession.getAttribute("korisnik");
         Prodavac prodavac=prodavacService.findByKorisnickoIme(korisnickoIme);
