@@ -64,4 +64,22 @@ public class EmailService {
                 " i time kupio proizvod je kupac sa Id-em: " +KupacId ; ;
         sendEmail(email, subject, message);
     }
+
+    public void kupljenFiksna(String email, Long proizvodId){
+        String subject = "Kupovina proizvoda";
+        String message = "Poštovani, uspešno ste kupili proizvod sa Id-em:"+proizvodId ;
+        sendEmail(email, subject, message);
+    }
+
+    public void prodatFiksna(String email, Long proizvodId, Long KupacId){
+        String subject = "Prodaja proizvoda";
+        String message = "Poštovani, uspešno ste prodali proizvod sa Id-em:"+proizvodId + ",kupac sa Id-em: "+KupacId ;
+        sendEmail(email, subject, message);
+    }
+
+    public void prodavacNovaCena(String email,Long proizvodId, double cena){
+        String subject = "Prodaja proizvoda";
+        String message = "Poštovani, nova ponuda za Vaš proizvod sa Id-em:"+proizvodId+" je "+cena ;
+        sendEmail(email, subject, message);
+    }
 }

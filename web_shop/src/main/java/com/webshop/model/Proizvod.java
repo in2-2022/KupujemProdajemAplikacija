@@ -4,6 +4,7 @@ import java.io.Serializable;
 import java.net.URL;
 import java.time.LocalDate;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 
 import java.util.HashSet;
@@ -48,13 +49,16 @@ public class Proizvod implements Serializable {
     //jedan proizvod moze da ima vise ponuda
     //drugi deo bidirekcione veze
     @OneToMany(mappedBy = "proizvod", fetch = FetchType.EAGER, cascade = CascadeType.ALL, orphanRemoval = true)
+    @JsonIgnore
     private Set<Ponuda> ponude;  //bez inicijalizacije
 
     @ManyToOne(fetch = FetchType.EAGER)  //jedan prodavac prodaje vise proizvoda
+    @JsonIgnore
     @JoinColumn(name = "prodavac_id", referencedColumnName = "id")
     protected Prodavac prodavac;
 
     @ManyToOne(cascade = CascadeType.ALL)
+    @JsonIgnore
     @JoinColumn(name = "kupac_id", referencedColumnName = "id")
     protected Kupac kupac;
 

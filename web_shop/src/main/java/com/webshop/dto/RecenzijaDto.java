@@ -18,7 +18,9 @@ public class RecenzijaDto {
     @JsonIgnore
     private Korisnik korisnik;
 
+   // @JsonIgnore
     private Long korisnik_koji_je_dao_recenzijuId;
+   // @JsonIgnore
     private Long korisnik_kome_je_data_recenzijaId;
 
     public Long getKorisnik_koji_je_dao_recenzijuId() {

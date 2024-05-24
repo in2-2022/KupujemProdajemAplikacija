@@ -56,9 +56,9 @@ public class PrijavaProfilaRestController {
         if(prijavljeniKorisnik!=null && prijavljeniKorisnik.getUloga()==Korisnik.Uloga.ADMINISTRATOR){
             try {
                 prijavaProfilaService.prihvatiPrijavu(id, prijavljeniKorisnik);
-                return ResponseEntity.ok().build();
+                return ResponseEntity.ok().body("Prijava prihvacena");
             } catch (Exception e) {
-                return ResponseEntity.ok("Prijava prihvacena");
+                return new ResponseEntity<>("Prijava nije prihvacena", HttpStatus.BAD_REQUEST);
             }
         }
         return new ResponseEntity<>("Prijavljeni korisnik nije admin", HttpStatus.UNAUTHORIZED);
@@ -72,9 +72,9 @@ public class PrijavaProfilaRestController {
         if(prijavljeniKorisnik!=null && prijavljeniKorisnik.getUloga()==Korisnik.Uloga.ADMINISTRATOR){
             try {
                 prijavaProfilaService.odbijPrijavu(id, prijavljeniKorisnik);
-                return ResponseEntity.ok().build();
+                return ResponseEntity.ok().body("Prijava odbijena");
             } catch (Exception e) {
-                return ResponseEntity.ok("Prijava odbijena");
+                return new ResponseEntity<>("Prijava nije odbijena", HttpStatus.BAD_REQUEST);
             }
         }
         return new ResponseEntity<>("Prijavljeni korisnik nije admin", HttpStatus.UNAUTHORIZED);

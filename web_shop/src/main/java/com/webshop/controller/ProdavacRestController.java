@@ -303,7 +303,6 @@ public class ProdavacRestController {
         Prodavac prijavljeniKorisnik = (Prodavac) httpSession.getAttribute("korisnik");
         Kupac kupac=kupacService.findByKorisnickoIme(korisnickoIme);
 
-        //treba proveriti da li mu je prodao proizvod
 
         Set<Proizvod> proizvodi_prodavca = new HashSet<>();
         proizvodi_prodavca = prijavljeniKorisnik.getProizvodi();

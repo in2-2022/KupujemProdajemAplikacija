@@ -39,6 +39,9 @@ public class KorisnikRestController {
     @Autowired
     private PonudaService ponudaService;
 
+    @Autowired
+    private EmailService emailService;
+
     @GetMapping("/pocetna-stranica")
     public String welcome(){
         return "Dobrodosli na stranicu!";
@@ -316,7 +319,7 @@ public class KorisnikRestController {
     //3.6
     @PostMapping("/ocenjivanje-kupca/{korisnickoIme}")
 
-    public  ResponseEntity<RecenzijaDto> dodajOcenuKupcu(@PathVariable(value = "korisnickoIme") String korisnickoIme, @RequestBody RecenzijaDto
+    public  ResponseEntity<?> dodajOcenuKupcu(@PathVariable(value = "korisnickoIme") String korisnickoIme, @RequestBody RecenzijaDto
             recenzijaDto, HttpSession httpSession){
 
         Prodavac prijavljeniKorisnik = (Prodavac) httpSession.getAttribute("korisnik");
@@ -340,12 +343,15 @@ public class KorisnikRestController {
 
         Recenzija novaRecenzija = new Recenzija();
 
-        //if provere da li je ocena od 1 do 5
+        if(recenzijaDto.getOcena()<1 || recenzijaDto.getOcena()>5){
+            return  new ResponseEntity<>("Ocena mora biti od 1 do 5!",HttpStatus.BAD_REQUEST);
+        }
         novaRecenzija.setOcena(recenzijaDto.getOcena());
         novaRecenzija.setKomentar(recenzijaDto.getKomentar());
         novaRecenzija.setDatumRecenzije(recenzijaDto.getDatum_recenzije());
 
-        novaRecenzija.setProdavac(prijavljeniKorisnik);
+        //novaRecenzija.setProdavac(prijavljeniKorisnik);
+       // novaRecenzija.setKorisnik(prijavljeniKorisnik);
         novaRecenzija.setKupac(kupac);
         recenzijaService.save(novaRecenzija);
 
@@ -365,7 +371,7 @@ public class KorisnikRestController {
     //2.4
     @PostMapping("/ocenjivanje-prodavca/{korisnickoIme}")
 
-    public  ResponseEntity<RecenzijaDto> dodajOcenuProdavcu(@PathVariable(value = "korisnickoIme") String korisnickoIme, @RequestBody RecenzijaDto
+    public  ResponseEntity<?> dodajOcenuProdavcu(@PathVariable(value = "korisnickoIme") String korisnickoIme, @RequestBody RecenzijaDto
             recenzijaDto, HttpSession httpSession){
 
         Kupac prijavljeniKorisnik = (Kupac) httpSession.getAttribute("korisnik");
@@ -398,13 +404,16 @@ public class KorisnikRestController {
             return new ResponseEntity<>(HttpStatus.NOT_FOUND);
         }
 
-
+        if(recenzijaDto.getOcena()<1 || recenzijaDto.getOcena()>5){
+            return  new ResponseEntity<>("Ocena mora biti od 1 do 5!",HttpStatus.BAD_REQUEST);
+        }
         Recenzija novaRecenzija = new Recenzija();
         novaRecenzija.setOcena(recenzijaDto.getOcena());
         novaRecenzija.setKomentar(recenzijaDto.getKomentar());
         novaRecenzija.setDatumRecenzije(recenzijaDto.getDatum_recenzije());
 
-        novaRecenzija.setKupac(prijavljeniKorisnik);
+       // novaRecenzija.setKupac(prijavljeniKorisnik);
+        //novaRecenzija.setKorisnik(prijavljeniKorisnik);
         novaRecenzija.setProdavac(prodavac);
         recenzijaService.save(novaRecenzija);
 
@@ -420,86 +429,6 @@ public class KorisnikRestController {
 
     }
 
-
-    //3.8
-    @PostMapping(value = "/podnesi-prijavu-kupac/{korisnickoIme}")
-    public  ResponseEntity<PrijavaProfilaDto> prijaviProdavca(@PathVariable(value = "korisnickoIme") String korisnickoIme, @RequestBody PrijavaProfilaDto prijavaProfilaDto, HttpSession httpSession){
-
-        Prodavac prijavljeniKorisnik = (Prodavac) httpSession.getAttribute("korisnik");
-        Kupac kupac=kupacService.findByKorisnickoIme(korisnickoIme);
-
-        //treba proveriti da li mu je prodao proizvod
-
-        Set<Proizvod> proizvodi_prodavca = new HashSet<>();
-        proizvodi_prodavca = prijavljeniKorisnik.getProizvodi();
-        boolean prodatKupcu = false;
-
-        for(Proizvod proizvod : proizvodi_prodavca) {
-            if(proizvod.getKupac().getId() == kupac.getId()){
-                prodatKupcu = true;
-                break;
-
-            }
-        }
-
-        if (!prodatKupcu) {
-            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
-        }
-
-        PrijavaProfila prijavaProfila=new PrijavaProfila(prijavaProfilaDto.getRazlog_prijave(), prijavaProfilaDto.getDatum_podnosenja_prijave(),
-                (Korisnik) prijavljeniKorisnik,  (Korisnik) kupac, PrijavaProfila.Status.PODNETA);
-
-        PrijavaProfilaDto prijavaProfilaDto1=new PrijavaProfilaDto(prijavaProfila);
-        prijavaProfilaService.save(prijavaProfila);
-
-
-        List<PrijavaProfila> sve_prijave=prijavaProfilaService.findAll();
-        sve_prijave.add(prijavaProfila);
-
-
-        return new ResponseEntity<>(prijavaProfilaDto1, HttpStatus.OK);
-
-    }
-
-    //2.6
-    @PostMapping(value = "/podnesi-prijavu-prodavac/{korisnickoIme}")
-    public  ResponseEntity<PrijavaProfilaDto> prijaviKupca(@PathVariable(value = "korisnickoIme") String korisnickoIme, @RequestBody PrijavaProfilaDto prijavaProfilaDto, HttpSession httpSession){
-
-        Kupac prijavljeniKorisnik = (Kupac) httpSession.getAttribute("korisnik");
-        Prodavac prodavac=prodavacService.findByKorisnickoIme(korisnickoIme);
-
-        //treba proveriti da li mu je prodao proizvod
-
-        Set<Proizvod> kupljeni_proizvodi = new HashSet<>();
-        kupljeni_proizvodi = prijavljeniKorisnik.getProizvodi();
-        boolean kupljenOdProdavca = false;
-
-        for(Proizvod proizvod : kupljeni_proizvodi) {
-            if(proizvod.getProdavac().getId() == prodavac.getId()){
-                kupljenOdProdavca = true;
-                break;
-
-            }
-        }
-
-        if (!kupljenOdProdavca) {
-            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
-        }
-
-        PrijavaProfila prijavaProfila=new PrijavaProfila(prijavaProfilaDto.getRazlog_prijave(), prijavaProfilaDto.getDatum_podnosenja_prijave(),
-                (Korisnik) prijavljeniKorisnik,  (Korisnik) prodavac, PrijavaProfila.Status.PODNETA);
-
-        PrijavaProfilaDto prijavaProfilaDto1=new PrijavaProfilaDto(prijavaProfila);
-        prijavaProfilaService.save(prijavaProfila);
-
-
-        List<PrijavaProfila> sve_prijave=prijavaProfilaService.findAll();
-        sve_prijave.add(prijavaProfila);
-
-
-        return new ResponseEntity<>(prijavaProfilaDto1, HttpStatus.OK);
-
-    }
 
 
     //2.3
@@ -530,6 +459,12 @@ public class KorisnikRestController {
             prodavacService.save(prodavac);
             kupacService.save(kupac);
 
+            String emailKupac=kupac.getMail();
+            String emailProdavac=prodavac.getMail();
+
+            emailService.kupljenFiksna(emailKupac,proizvodId);
+            emailService.prodatFiksna(emailProdavac, proizvodId, kupac.getId());
+
             return new ResponseEntity<>("Uspesno ste kupili proizvod",HttpStatus.OK);
 
 
@@ -540,7 +475,7 @@ public class KorisnikRestController {
     }
 
     @PostMapping(value = "/kupovina-proizvoda-aukcija/{proizvodId}/{ponuda}")
-    public  ResponseEntity<String> kupovinaProizvodaAukcija(@PathVariable(value = "proizvodId") Long proizvodId, @PathVariable(value = "ponuda") Long ponuda,
+    public  ResponseEntity<String> kupovinaProizvodaAukcija(@PathVariable(value = "proizvodId") Long proizvodId, @PathVariable(value = "ponuda") double ponuda,
                                                             HttpSession httpSession){
         Kupac prijavljeniKorisnik = (Kupac) httpSession.getAttribute("korisnik");
         Proizvod proizvod = proizvodService.getById(proizvodId);
@@ -559,6 +494,9 @@ public class KorisnikRestController {
 
             if (ponuda > najvecaPonuda.getCena()) {
 
+                String emailProdavac=proizvod.getProdavac().getMail();
+                emailService.prodavacNovaCena(emailProdavac, proizvodId, ponuda);
+
                 return new ResponseEntity<>("Uspesno ste dali ponudu.", HttpStatus.OK);
 
             }
@@ -567,58 +505,6 @@ public class KorisnikRestController {
         }
         return new ResponseEntity<>(HttpStatus.NOT_FOUND);
     }
-
-    //3.7
-    @GetMapping(value = "/prodavac-pregled-mojih-recenzija")
-    public ResponseEntity<List<RecenzijaDto>> pregledRecenzijaProdavca(HttpSession httpSession){
-
-        Prodavac prijavljeniKorisnik = (Prodavac) httpSession.getAttribute("korisnik");
-        List<Recenzija> recenzije=recenzijaService.findAll();  //sve recenzije
-        List<RecenzijaDto>recenzijaDtos=new ArrayList<>();
-
-        for(Recenzija recenzija:recenzije) {
-            if(Objects.equals(recenzija.getKorisnik().getId(), prijavljeniKorisnik.getId())){
-                RecenzijaDto recenzijaDto=new RecenzijaDto(recenzija.getOcena(),recenzija.getKomentar(),recenzija.getDatumRecenzije(),
-                        recenzija.getKorisnik().getId(), recenzija.getKupac().getId());
-
-                recenzijaDtos.add(recenzijaDto);
-
-            }
-        }
-
-        if(recenzijaDtos.isEmpty()){
-            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
-        }
-
-        return new ResponseEntity<>(recenzijaDtos, HttpStatus.OK);
-    }
-
-    //2.5
-    @GetMapping(value = "/kupac-pregled-mojih-recenzija")
-    public ResponseEntity<List<RecenzijaDto>> pregledRecenzijaKupca(HttpSession httpSession){
-
-        Kupac prijavljeniKorisnik = (Kupac) httpSession.getAttribute("korisnik");
-        List<Recenzija> recenzije=recenzijaService.findAll();  //sve recenzije
-        List<RecenzijaDto>recenzijaDtos=new ArrayList<>();
-
-        for(Recenzija recenzija:recenzije) {
-            if(Objects.equals(recenzija.getKorisnik().getId(), prijavljeniKorisnik.getId())){
-                RecenzijaDto recenzijaDto=new RecenzijaDto(recenzija.getOcena(),recenzija.getKomentar(),recenzija.getDatumRecenzije(),
-                        recenzija.getKorisnik().getId(), recenzija.getProdavac().getId());
-
-                recenzijaDtos.add(recenzijaDto);
-
-            }
-        }
-
-        if(recenzijaDtos.isEmpty()){
-            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
-        }
-
-        return new ResponseEntity<>(recenzijaDtos, HttpStatus.OK);
-    }
-
-
 
 
 
