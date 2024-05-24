@@ -283,7 +283,8 @@ public class KorisnikRestController {
             List<RecenzijaDto> recenzijaDtos=new ArrayList<>();
 
             for(Recenzija recenzija : recenzije){
-                RecenzijaDto recenzijaDto=new RecenzijaDto(recenzija.getOcena(), recenzija.getKomentar(), recenzija.getDatumRecenzije(),recenzija.getKorisnik().getId());
+                RecenzijaDto recenzijaDto=new RecenzijaDto(recenzija.getOcena(), recenzija.getKomentar(), recenzija.getDatumRecenzije(),recenzija.getKorisnik().getId(),
+                        prodavac.getId());
 
                 recenzijaDtos.add(recenzijaDto);
             }
@@ -304,7 +305,8 @@ public class KorisnikRestController {
             List<RecenzijaDto> recenzijaDtos=new ArrayList<>();
 
             for(Recenzija recenzija : recenzije){
-                RecenzijaDto recenzijaDto=new RecenzijaDto(recenzija.getOcena(), recenzija.getKomentar(), recenzija.getDatumRecenzije(),recenzija.getKorisnik().getId());
+                RecenzijaDto recenzijaDto=new RecenzijaDto(recenzija.getOcena(), recenzija.getKomentar(), recenzija.getDatumRecenzije(),recenzija.getKorisnik().getId(),
+                        kupac.getId());
 
                 recenzijaDtos.add(recenzijaDto);
             }
@@ -351,7 +353,7 @@ public class KorisnikRestController {
         novaRecenzija.setDatumRecenzije(recenzijaDto.getDatum_recenzije());
 
         //novaRecenzija.setProdavac(prijavljeniKorisnik);
-       // novaRecenzija.setKorisnik(prijavljeniKorisnik);
+        novaRecenzija.setKorisnik(prijavljeniKorisnik);
         novaRecenzija.setKupac(kupac);
         recenzijaService.save(novaRecenzija);
 
@@ -413,7 +415,7 @@ public class KorisnikRestController {
         novaRecenzija.setDatumRecenzije(recenzijaDto.getDatum_recenzije());
 
        // novaRecenzija.setKupac(prijavljeniKorisnik);
-        //novaRecenzija.setKorisnik(prijavljeniKorisnik);
+        novaRecenzija.setKorisnik(prijavljeniKorisnik);
         novaRecenzija.setProdavac(prodavac);
         recenzijaService.save(novaRecenzija);
 

@@ -26,7 +26,7 @@ public class Recenzija implements Serializable {
     private LocalDate datum_recenzije;
 
     //jedan korisnik je ostavio vise recenzija
-    @ManyToOne(cascade = CascadeType.ALL)
+    @ManyToOne //(cascade = CascadeType.ALL)
     @JsonIgnore
     @JoinColumn(name = "korisnik_id", referencedColumnName = "id")
     protected Korisnik korisnik;

@@ -56,6 +56,59 @@ public class KupacRestController {
     }
 
 
+
+    @GetMapping(value = "/api/pregled-recenzija-prodavca/{id}")
+    public ResponseEntity<List<RecenzijaDto>> pregledRecenzijaProdavca(@PathVariable("id") Long id, HttpSession httpSession){
+
+        Kupac prijavljeniKorisnik = (Kupac) httpSession.getAttribute("korisnik");
+        List<Recenzija> recenzije=recenzijaService.findAll();  //sve recenzije
+
+        List<RecenzijaDto>recenzijeKupca=new ArrayList<>();  //sve recenzije koje je dao kupac
+        List<RecenzijaDto>recenzijeProdavca=new ArrayList<>();  //sve recenzije koje je dao prodavac
+
+        Prodavac prodavac=prodavacService.getById(id);
+
+        boolean daoMuJeRecenzije=false;
+
+        for(Recenzija recenzija:recenzije) {
+            if(Objects.equals(recenzija.getKorisnik().getId(), prijavljeniKorisnik.getId())){
+                RecenzijaDto recenzijaDto=new RecenzijaDto(recenzija.getOcena(),recenzija.getKomentar(),recenzija.getDatumRecenzije(),
+                        recenzija.getKorisnik().getId(), recenzija.getProdavac().getId());
+                recenzijeKupca.add(recenzijaDto);
+            }
+        }
+
+        for(RecenzijaDto r:recenzijeKupca) {
+            if(Objects.equals(r.getKorisnik_kome_je_data_recenzijaId(), prodavac.getId())){
+                daoMuJeRecenzije=true;
+                break;
+            }
+        }
+
+        if(!daoMuJeRecenzije){
+            return new ResponseEntity<>(HttpStatus.FORBIDDEN);
+        }
+
+        for(Recenzija recenzija:recenzije) {
+            if(Objects.equals(recenzija.getKorisnik().getId(), prodavac.getId())){
+                RecenzijaDto recenzijaDto1=new RecenzijaDto(recenzija.getOcena(),recenzija.getKomentar(),recenzija.getDatumRecenzije(),
+                        recenzija.getKorisnik().getId(), recenzija.getKupac().getId());
+                recenzijeProdavca.add(recenzijaDto1);
+            }
+        }
+
+        if(recenzijeProdavca.isEmpty()){
+            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+        }
+
+        return new ResponseEntity<>(recenzijeProdavca, HttpStatus.OK);
+
+
+
+    }
+
+
+
     //2.6
     @PostMapping(value = "/api/podnesi-prijavu-prodavac/{korisnickoIme}")
     public  ResponseEntity<PrijavaProfilaDto> prijaviKupca(@PathVariable(value = "korisnickoIme") String korisnickoIme, @RequestBody PrijavaProfilaDto prijavaProfilaDto, HttpSession httpSession){
