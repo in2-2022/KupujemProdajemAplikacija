@@ -30,6 +30,71 @@ public class KupacRestController {
     @Autowired
     private ProdavacService prodavacService;
 
+    @Autowired
+    private ProizvodService proizvodService;
+
+
+    //2.4
+    @PostMapping("/api/proizvod/{proizvodId}/oceni-prodavca")
+
+    public  ResponseEntity<?> dodajOcenuProdavcu(@PathVariable(value = "proizvodId") Long proizvodId, @RequestBody RecenzijaDto
+            recenzijaDto, HttpSession httpSession){
+
+        Kupac prijavljeniKorisnik = (Kupac) httpSession.getAttribute("korisnik");
+        Proizvod proizvod=proizvodService.getById(proizvodId);
+        Prodavac prodavac = proizvod.getProdavac();
+
+        if(prijavljeniKorisnik==null || prijavljeniKorisnik.getUloga()!=Korisnik.Uloga.KUPAC){
+            return new ResponseEntity<>("Niste prijavljeni",HttpStatus.BAD_REQUEST);
+        }
+
+        boolean kupljen_od_prodavca = false;
+
+        if(proizvod.getKupac()==null){
+            return new ResponseEntity<>("Proizvod nije kupljen",HttpStatus.BAD_REQUEST);
+        }
+
+        if(proizvod.getKupac().getId()==prijavljeniKorisnik.getId()  && proizvod.isProdat()){
+            kupljen_od_prodavca=true;
+        }
+
+        if (!kupljen_od_prodavca) {
+            return new ResponseEntity<>("Niste kupili ovaj proizvod od ovog prodavca",HttpStatus.NOT_FOUND);
+        }
+
+        Recenzija novaRecenzija = new Recenzija();
+
+        if(recenzijaDto.getOcena()<1 || recenzijaDto.getOcena()>5){
+            return  new ResponseEntity<>("Ocena mora biti od 1 do 5!",HttpStatus.BAD_REQUEST);
+        }
+        novaRecenzija.setOcena(recenzijaDto.getOcena());
+        novaRecenzija.setKomentar(recenzijaDto.getKomentar());
+        novaRecenzija.setDatumRecenzije(recenzijaDto.getDatum_recenzije());
+        proizvod.setRecenzija_kupac(true);
+
+        //novaRecenzija.setProdavac(prijavljeniKorisnik);
+        novaRecenzija.setKorisnik(prijavljeniKorisnik);
+        novaRecenzija.setProdavac(prodavac);
+        proizvod.setRecenzija_kupac(true);
+        recenzijaService.save(novaRecenzija);
+        proizvodService.save(proizvod);
+
+        Set<Recenzija> recenzije = new HashSet<>();
+        recenzije = prodavac.getRecenzije();
+        recenzije.add(novaRecenzija);
+        prodavac.setRecenzije(recenzije);
+        prodavacService.save(prodavac);
+
+        RecenzijaDto recenzijaDto1 = new RecenzijaDto(novaRecenzija);
+        return new ResponseEntity<>(recenzijaDto1, HttpStatus.OK);
+
+
+    }
+
+
+
+
+
     //2.5
     @GetMapping(value = "/api/kupac-pregled-mojih-recenzija")
     public ResponseEntity<List<RecenzijaDto>> pregledRecenzijaKupca(HttpSession httpSession){
@@ -57,7 +122,69 @@ public class KupacRestController {
 
 
 
-    @GetMapping(value = "/api/pregled-recenzija-prodavca/{id}")
+    @GetMapping(value = "/api/proizvod/{proizvodId}/pregled-recenzije-prodavca/{prodavacId}")
+    public ResponseEntity<?> pregledRecenzijaProdavca(@PathVariable("proizvodId") Long proizvodId,
+                                                   @PathVariable("prodavacId") Long prodavacId, HttpSession httpSession){
+
+        Kupac prijavljeniKorisnik = (Kupac) httpSession.getAttribute("korisnik");
+        List<Recenzija> recenzije=recenzijaService.findAll();  //sve recenzije
+
+       // List<RecenzijaDto>recenzijeProdavca=new ArrayList<>();  //sve recenzije koje je dao prodavac
+        Set<Recenzija> recenzije_kupca=prijavljeniKorisnik.getRecenzije() ; //sve recenzije koje je  kupac dobio
+
+        Prodavac prodavac=prodavacService.getById(prodavacId);
+        Proizvod proizvod=proizvodService.getById(proizvodId);
+
+        boolean kupljenOdProdavca = false;
+
+        if(proizvod.getKupac().getId()!=prijavljeniKorisnik.getId()  || !proizvod.isProdat()){
+            return new ResponseEntity<>("Niste kupili ovaj proizvod",HttpStatus.NOT_FOUND);
+        }
+
+        if(proizvod.getProdavac().getId() == prodavac.getId()){
+            kupljenOdProdavca = true;
+        }
+
+        if (!kupljenOdProdavca) {
+            return new ResponseEntity<>("Niste kupili ovaj proizvod od ovog prodavca",HttpStatus.NOT_FOUND);
+        }
+
+        if(!proizvod.isRecenzija_kupac()){
+            return new ResponseEntity<>("Morate prvo oceniti prodavca da bi videli njegovu recenziju",HttpStatus.FORBIDDEN);
+        }
+
+        if(!proizvod.isRecenzija_prodavac()){
+            return new ResponseEntity<>("Prodavac nije dao recenziju",HttpStatus.NOT_FOUND);
+        }
+
+
+        RecenzijaDto recenzija_od_prodavca=new RecenzijaDto();
+        List<Recenzija> recenzije_koje_je_prodavac_dao_kupcu=new ArrayList<>();
+        for(Recenzija r:recenzije_kupca){
+            if(Objects.equals(r.getKorisnik().getId(), prodavac.getId())){
+                recenzije_koje_je_prodavac_dao_kupcu.add(r);
+            }
+        }
+
+        for(Recenzija r:recenzije_koje_je_prodavac_dao_kupcu){
+            if(kupljenOdProdavca){
+                recenzija_od_prodavca.setDatum_recenzije(r.getDatumRecenzije());
+                recenzija_od_prodavca.setOcena(r.getOcena());
+                recenzija_od_prodavca.setKomentar(r.getKomentar());
+                recenzija_od_prodavca.setKorisnik_koji_je_dao_recenzijuId(r.getKorisnik().getId());
+                recenzija_od_prodavca.setKorisnik_kome_je_data_recenzijaId(r.getKupac().getId());
+            }
+        }
+
+        return new ResponseEntity<>(recenzija_od_prodavca,HttpStatus.OK);
+
+
+
+    }
+
+
+
+ /*   @GetMapping(value = "/api/pregled-recenzija-prodavca/{id}")
     public ResponseEntity<List<RecenzijaDto>> pregledRecenzijaProdavca(@PathVariable("id") Long id, HttpSession httpSession){
 
         Kupac prijavljeniKorisnik = (Kupac) httpSession.getAttribute("korisnik");
@@ -105,7 +232,7 @@ public class KupacRestController {
 
 
 
-    }
+    }     */
 
 
 

@@ -81,4 +81,28 @@ public class RecenzijaDto {
         this.datum_recenzije = datum_recenzije;
         this.korisnik_koji_je_dao_recenzijuId = korisnik_koji_je_dao_recenzijuId;
     }
+
+    public void setOcena(double ocena) {
+        this.ocena = ocena;
+    }
+
+    public void setKomentar(String komentar) {
+        this.komentar = komentar;
+    }
+
+    public void setDatum_recenzije(LocalDate datum_recenzije) {
+        this.datum_recenzije = datum_recenzije;
+    }
+
+    public void setKorisnik(Korisnik korisnik) {
+        this.korisnik = korisnik;
+    }
+
+    public void setKorisnik_koji_je_dao_recenzijuId(Long korisnik_koji_je_dao_recenzijuId) {
+        this.korisnik_koji_je_dao_recenzijuId = korisnik_koji_je_dao_recenzijuId;
+    }
+
+    public void setKorisnik_kome_je_data_recenzijaId(Long korisnik_kome_je_data_recenzijaId) {
+        this.korisnik_kome_je_data_recenzijaId = korisnik_kome_je_data_recenzijaId;
+    }
 }
