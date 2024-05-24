@@ -6,6 +6,9 @@ import com.webshop.model.Korisnik;
 import com.webshop.model.Proizvod;
 import com.webshop.repository.ProizvodRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -65,5 +68,11 @@ public class ProizvodService {
     public List<Proizvod> findByKupacKorisnickoIme (String korisnickoIme) {
         return proizvodRepository.findByKupacKorisnickoIme(korisnickoIme);
     }
+
+    public List<Proizvod> pageable (int broj) {
+        Pageable p = PageRequest.of(broj-1, 2);
+        return (List<Proizvod>) proizvodRepository.findAll(p).getContent();
+    }
+
 
 }
