@@ -69,9 +69,13 @@ public class ProizvodService {
         return proizvodRepository.findByKupacKorisnickoIme(korisnickoIme);
     }
 
-    public List<Proizvod> pageable (int broj) {
+    /*public List<Proizvod> pageable (int broj) {
         Pageable p = PageRequest.of(broj-1, 2);
         return (List<Proizvod>) proizvodRepository.findAll(p).getContent();
+    }*/
+
+    public Page<Proizvod> pageable(Pageable pageable) {
+        return proizvodRepository.findAll(pageable);
     }
 
 

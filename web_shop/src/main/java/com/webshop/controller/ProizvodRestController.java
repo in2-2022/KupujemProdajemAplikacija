@@ -8,6 +8,8 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -22,14 +24,36 @@ public class ProizvodRestController {
     @Autowired
     private ProizvodService proizvodService;
 
-    
     //1.1 sa paginacijom
+    @GetMapping("/api/proizvod/{pagenum}")
+    public ResponseEntity<List<Proizvod>> getProizvod(
+            @PathVariable(name = "pagenum") int pagenum,
+            @RequestParam(name = "pagesize", defaultValue = "10") int pageSize,
+            HttpSession session) {
+        Pageable pageable = PageRequest.of(pagenum, pageSize);
+        Page<Proizvod> page = proizvodService.pageable(pageable);
+        List<Proizvod> products = page.getContent();
+        return ResponseEntity.ok(products);
+    }
+
+    
+    /*//1.1 sa paginacijom
     @GetMapping(value = "/api/proizvod/{pagenum}")
     public ResponseEntity<List<Proizvod>> getProizvod(@PathVariable(name = "pagenum") int pagenum, HttpSession session) {
         List<Proizvod> page = proizvodService.pageable(pagenum);
         return ResponseEntity.ok(page);
 
+    }*/
+
+    //1.2 - id
+    @GetMapping(value = "/api/proizvodId/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<Proizvod> getProizvod(@PathVariable Long id){
+        Proizvod proizvod = proizvodService.getById(id);
+        if(proizvod == null)
+            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+        return new ResponseEntity<>(proizvod, HttpStatus.OK);
     }
+
 
     //1.2 - naziv i opis
     @GetMapping(value = "/api/proizvodiNO/{naziv}/{opis}", produces = MediaType.APPLICATION_JSON_VALUE)

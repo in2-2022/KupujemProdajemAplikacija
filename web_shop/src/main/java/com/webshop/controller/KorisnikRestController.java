@@ -92,6 +92,15 @@ public class KorisnikRestController {
     //1.5
     @PostMapping("/login")
     public ResponseEntity<String> login(@RequestBody LoginDto loginDto, HttpSession session){
+
+        // proverimo da li je korisnik već ulogovan
+
+        Korisnik currentUser = (Korisnik) session.getAttribute("korisnik");
+        if (currentUser != null && currentUser.getKorisnickoIme().equals(loginDto.getKorisnickoIme()) &&
+                currentUser.getLozinka().equals(loginDto.getLozinka()) ) {
+            return new ResponseEntity<>("Vec ste ulogovani!", HttpStatus.FORBIDDEN);
+        }
+
         // proverimo da li su podaci validni
         if(loginDto.getKorisnickoIme().isEmpty() || loginDto.getLozinka().isEmpty())
             return new ResponseEntity("Neispravni podaci za logovanje!", HttpStatus.BAD_REQUEST);
@@ -100,10 +109,17 @@ public class KorisnikRestController {
         if (ulogovaniKorisnik == null)
             return new ResponseEntity<>("Korisnik ne postoji!", HttpStatus.NOT_FOUND);
 
+        if (ulogovaniKorisnik.isBlokiran() == true) {
+            return new ResponseEntity<>("Korisnik je blokiran!", HttpStatus.NOT_FOUND);
+        }
+
 
         session.setAttribute("korisnik", ulogovaniKorisnik);
 
         return ResponseEntity.ok("Uspesno ste se ulogovali!");
+
+
+
     }
 
 
