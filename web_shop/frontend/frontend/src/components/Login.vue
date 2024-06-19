@@ -30,7 +30,6 @@
           lozinka: this.password
         };
 
-        axios.post('http://localhost:8081/api/korisnici/login', loginDto, { withCredentials: true })
   
         fetch('http://localhost:8081/api/korisnici/login', {
           method: 'POST',
