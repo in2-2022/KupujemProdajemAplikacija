@@ -1,55 +1,35 @@
 <template>
   <h1>Login</h1>
-  <label for="username">Username:</label>
-  <input v-model="employee.username" /><br />
-  <label for="password">Password:</label>
-  <input v-model="employee.password" /><br />
+  <label for="korisnickoIme">korisnickoIme:</label>
+  <input v-model="korisnik.korisnickoIme" /><br />
+  <label for="lozinka">Lozinka:</label>
+  <input v-model="korisnik.lozinka" /><br />
   <button v-on:click="login()">Login</button>
 </template>
 
 <script>
 import axios from "axios";
 export default {
-  name: "LoginView",
+  name: "Login",
   data: function () {
     return {
-      employee: {},
+      korisnik: {},
     };
   },
   methods: {
     login: function () {
-      axios
-        .post("http://localhost:8081/api/login", this.employee, {
+      axios.post("http://localhost:8081/api/korisnici/login", this.korisnik, {
           withCredentials: true,
         })
         .then((res) => {
-          console.log(res);
-          this.$router.push("/home");
+          console.log("Successful", res);
+          //this.$router.push("/home");
         })
         .catch((err) => {
           console.log(err);
           alert("Something went wrong!");
         });
-
-      // fetch("http://localhost:8081/api/login", {
-      //   method: "POST",
-      //   credentials: "include",
-      //   headers: {
-      //     Accept: "application/json",
-      //     "Content-type": "application/json",
-      //   },
-      //   body: JSON.stringify(this.employee),
-      // })
-      //   .then((response) => response.json)
-      //   .then((data) => {
-      //     console.log("Success : " + data);
-      //     this.$router.push("/employees");
-      //   })
-      //   .catch((err) => {
-      //     console.log("Error : " + err);
-      //     alert(err);
-      //   });
-    },
+      },
   },
 };
 </script>
