@@ -15,14 +15,14 @@ public class DataBaseConfiguration {
     @Bean
     public boolean instantiate(){
 
-        Korisnik dragica = new Korisnik("Milica", "Dragic", "dragica", "milicamj@gmail.com", "0637621199",
-                "milicasamja", "milicasamja", Korisnik.Uloga.PRODAVAC);
+        Korisnik marko = new Korisnik("Marko", "Filipovic", "markili", "markooo@gmail.com", "0621121199",
+                "sifra", "sifra", Korisnik.Uloga.KUPAC);
 
-        Korisnik lukisa = new Korisnik("Luka", "Rakic", "lukisa", "lukaa@gmail.com", "0627131899",
-                "boban12", "boban12", Korisnik.Uloga.PRODAVAC);
+        Korisnik ljiljana = new Korisnik("Ljiljana", "Bravic", "ljilja", "ljiljanaaa@gmail.com", "0627137779",
+                "dddd", "dddd", Korisnik.Uloga.PRODAVAC);
 
-        korisnikRepository.save(dragica);
-        korisnikRepository.save(lukisa);
+        korisnikRepository.save(marko);
+        korisnikRepository.save(ljiljana);
         return true;
 
 
