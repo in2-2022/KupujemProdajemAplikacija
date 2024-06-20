@@ -102,7 +102,7 @@ public class KorisnikRestController {
         }
 
         // proverimo da li su podaci validni
-        if(loginDto.getKorisnickoIme().isEmpty() || loginDto.getLozinka().isEmpty())
+        if(loginDto.getKorisnickoIme() == null || loginDto.getLozinka() == null)
             return new ResponseEntity("Neispravni podaci za logovanje!", HttpStatus.BAD_REQUEST);
 
         Korisnik ulogovaniKorisnik = korisnikService.login(loginDto.getKorisnickoIme(), loginDto.getLozinka());
