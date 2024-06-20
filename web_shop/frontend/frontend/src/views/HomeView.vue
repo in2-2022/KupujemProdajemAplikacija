@@ -1,7 +1,7 @@
 <template>
   <h1>Welcome</h1>
 
-  <a type="button" href="/employees" class="btn">Show employee</a>
+  <a type="button" href="/pocetna-stranica" class="btn">Show employee</a>
 </template>
 
 <script>

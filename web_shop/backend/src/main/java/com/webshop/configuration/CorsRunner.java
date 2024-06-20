@@ -1,4 +1,8 @@
+<<<<<<<< HEAD:web_shop/backend/src/main/java/com/webshop/configurer/CorsRunner.java
 package com.webshop.configurer;
+========
+package com.webshop.configuration;
+>>>>>>>> origin/prodavac_admin_front:web_shop/backend/src/main/java/com/webshop/configuration/CorsRunner.java
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;

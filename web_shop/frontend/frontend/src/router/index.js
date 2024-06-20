@@ -4,15 +4,17 @@ import Login from '../components/Login.vue';
 
 const routes = [
   {
-    path: '/',
-    name: 'login',
-    component: Login
-  },
-  {
     path: '/home',
     name: 'home',
     component: HomeView
+  },
+  {
+    path: '/',
+    name: 'login',
+    component: LoginView
   }
+
+
 ]
 
 const router = createRouter({
