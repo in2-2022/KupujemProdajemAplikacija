@@ -1,4 +1,6 @@
-package com.webshop.configurer;
+
+package com.webshop.configuration;
+
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -11,7 +13,7 @@ public class CorsRunner implements WebMvcConfigurer{
     @Override
     public void addCorsMappings(CorsRegistry registry){
         registry.addMapping("/**")
-                .allowedOrigins("http://localhost:8080")
+                .allowedOrigins("http://localhost:8081", "http://localhost:8080")
                 .allowedMethods("GET", "PUT", "POST", "DELETE")
                 .allowedHeaders("*")
                 .allowCredentials(true);

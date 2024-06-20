@@ -1,44 +1,25 @@
 <template>
-    <div>
-      <h2>Login</h2>
-      <div>
-        <input type="text" v-model="username" placeholder="Username" />
-        <input type="password" v-model="password" placeholder="Password" />
-        <button @click="login">Login</button>
-      </div>
-      <div v-if="loginError">
-        <p>{{ loginError }}</p>
-      </div>
-    </div>
-  </template>
-  
-  <script>
-  import axios from "axios";
-  export default {
-  
-    data() {
-      return {
-        username: '',
-        password: '',
-        loginError: ''
-      };
-    },
-    methods: {
-      login() {
-        const loginDto = {
-          korisnickoIme: this.username,
-          lozinka: this.password
-        };
+  <h1>Login</h1>
+  <label for="korisnickoIme">korisnickoIme:</label>
+  <input v-model="korisnik.korisnickoIme" /><br />
+  <label for="lozinka">Lozinka:</label>
+  <input v-model="korisnik.lozinka" /><br />
+  <button v-on:click="login()">Login</button>
+</template>
 
-        axios.post('http://localhost:8081/api/korisnici/login', loginDto, { withCredentials: true })
-  
-        fetch('http://localhost:8081/api/korisnici/login', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json'
-          },
-          body: JSON.stringify(loginDto),
-          credentials: 'include'
+<script>
+import axios from "axios";
+export default {
+  name: "Login",
+  data: function () {
+    return {
+      korisnik: {},
+    };
+  },
+  methods: {
+    login: function () {
+      axios.post("http://localhost:8081/api/korisnici/login", this.korisnik, {
+          withCredentials: true,
         })
         .then((res) => {
           console.log("Successful", res);
