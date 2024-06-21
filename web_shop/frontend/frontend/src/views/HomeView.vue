@@ -3,16 +3,35 @@
   <h1>Welcome</h1>
 
   <a type="button" href="/korisnici" class="btn">Korisnicke funkcije</a>
+  <br> </br>
+  <br> </br>
   <button v-on:click="dodajProizvod">Postavi prodaju</button>
+  <br> </br>
+  <br> </br>
+  <button v-on:click="logout">Log out</button>
 </template>
 
 <script>
+import axios from "axios";
 export default {
   name: "HomeView",
 
   methods:{
   dodajProizvod: function () {
       this.$router.push("/dodavanje-proizvoda");
+    },
+
+    logout:function(){
+      axios
+        .post("http://localhost:8080/api/korisnici/logout", {}, { withCredentials: true })
+        .then((res) => {
+          console.log(res);
+          this.$router.push("/");
+        })
+        .catch((err) => {
+          console.log(err);
+          alert("Something went wrong!");
+        });
     }
 },
 };
