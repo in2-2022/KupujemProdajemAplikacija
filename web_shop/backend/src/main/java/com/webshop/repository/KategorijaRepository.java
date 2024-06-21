@@ -13,5 +13,6 @@ public interface KategorijaRepository extends JpaRepository<Kategorija, Long> {
 
     public List<Kategorija> findAll();
     public Kategorija save(Kategorija kategorija);
+    public Kategorija findByNaziv(String naziv);
 
 }

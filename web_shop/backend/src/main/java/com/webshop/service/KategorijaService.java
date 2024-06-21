@@ -1,6 +1,7 @@
 package com.webshop.service;
 
 import com.webshop.model.Kategorija;
+import com.webshop.model.Korisnik;
 import com.webshop.repository.KategorijaRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -18,5 +19,10 @@ public class KategorijaService {
     }
     public Kategorija save(Kategorija kategorija){
         return kategorijaRepository.save(kategorija);
+    }
+
+    public Kategorija findByNaziv(String naziv)
+    {
+        return this.kategorijaRepository.findByNaziv(naziv);
     }
 }
