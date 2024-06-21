@@ -1,4 +1,4 @@
-package com.webshop.configuration;
+/*package com.webshop.configuration;
 
 import com.webshop.model.Korisnik;
 import com.webshop.repository.KorisnikRepository;
@@ -27,4 +27,4 @@ public class DataBaseConfiguration {
 
 
     }
-}
+}*/
