@@ -3,13 +3,22 @@
   <h1>Welcome</h1>
 
   <a type="button" href="/korisnici" class="btn">Korisnicke funkcije</a>
+  <button v-on:click="dodajProizvod">Postavi prodaju</button>
 </template>
 
 <script>
 export default {
   name: "HomeView",
+
+  methods:{
+  dodajProizvod: function () {
+      this.$router.push("/dodavanje-proizvoda");
+    }
+},
 };
 </script>
+
+
 
 
 

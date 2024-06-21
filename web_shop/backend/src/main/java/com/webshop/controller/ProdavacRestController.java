@@ -57,7 +57,20 @@ public class ProdavacRestController {
             Proizvod proizvod=new Proizvod(proizvodDto.getNaziv(), proizvodDto.getOpis(), proizvodDto.getSlika(), proizvodDto.getCena(),proizvodDto.getTipProdaje(),
                     proizvodDto.getDatum_objavljivanja());
 
-            Kategorija novaKategorija=proizvodDto.getKategorija();
+            Kategorija kategorija = proizvodDto.getKategorija();
+            Kategorija existingKategorija = kategorijaService.findByNaziv(kategorija.getNaziv());
+
+            if (existingKategorija != null) {
+                proizvod.setKategorija(existingKategorija);
+            } else {
+                kategorijaService.save(kategorija);
+                proizvod.setKategorija(kategorija);
+            }
+
+            proizvod.setProdavac(prijavljeniKorisnik);
+            proizvodService.save(proizvod);
+
+           /* Kategorija novaKategorija=proizvodDto.getKategorija();
             if(novaKategorija==null){
                  novaKategorija =new Kategorija();
                 novaKategorija.setNaziv(proizvod.getKategorija().getNaziv());
@@ -65,7 +78,7 @@ public class ProdavacRestController {
             }
             proizvod.setKategorija(novaKategorija);
             proizvod.setProdavac(prijavljeniKorisnik);
-            proizvodService.save(proizvod);
+            proizvodService.save(proizvod);   */
 
             ProizvodDto proizvodDto1=new ProizvodDto(proizvod);
 
