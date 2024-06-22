@@ -42,6 +42,25 @@ public class KorisnikRestController {
     @Autowired
     private EmailService emailService;
 
+    @GetMapping
+    public ResponseEntity<List<KorisnikDto>> getKorisnici(HttpSession session){
+        List<Korisnik> korisnikList = korisnikService.findAll();
+
+        Korisnik prijavljeniKorisnik = (Korisnik) session.getAttribute("employee");
+        if(prijavljeniKorisnik == null) {
+            System.out.println("Nema sesije");
+        } else {
+            System.out.println(prijavljeniKorisnik);
+        }
+
+        List<KorisnikDto> dtos = new ArrayList<>();
+        for(Korisnik korisnik : korisnikList){
+            KorisnikDto dto = new KorisnikDto(korisnik);
+            dtos.add(dto);
+        }
+        return ResponseEntity.ok(dtos);
+    }
+
     @GetMapping("/pocetna-stranica")
     public String welcome(){
         return "Dobrodosli na stranicu!";

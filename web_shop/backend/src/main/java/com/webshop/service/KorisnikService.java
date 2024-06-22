@@ -42,4 +42,7 @@ public class KorisnikService {
         return  korisnik;
     }
 
+    public List<Korisnik> findAll() {
+        return this.korisnikRepository.findAll();
+    }
 }
