@@ -1,6 +1,6 @@
 
 <template>
-  <h1>Welcome</h1>
+  <h1>Home page</h1>
 
   <a type="button" href="/korisnici" class="btn">Korisnicke funkcije</a>
   <br> </br>

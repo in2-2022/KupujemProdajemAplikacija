@@ -59,11 +59,24 @@ public class KorisnikDto {
         this.uloga=k.getUloga();
     }
 
+    public KorisnikDto(Long id, String ime, String prezime, String korisnickoIme, String mail, String broj_telefona,
+                       String lozinka, String potvrda_lozinke, Korisnik.Uloga uloga) {
+        this.id = id;
+        this.ime = ime;
+        this.prezime = prezime;
+        this.korisnickoIme = korisnickoIme;
+        this.mail = mail;
+        this.broj_telefona = broj_telefona;
+        this.lozinka = lozinka;
+        this.potvrda_lozinke = potvrda_lozinke;
+        this.uloga = uloga;
+    }
+
     public Long getId() {
         return id;
     }
 
-    public void setId(Long id) {
+   public void setId(Long id) {
         this.id = id;
     }
 

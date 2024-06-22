@@ -11,20 +11,37 @@ import ProdavacProizvodiNaProdajuView from '../views/ProdavacProizvodiNaProdajuV
 import KupacRecenzijeOdKorisnikaView from '../views/KupacRecenzijeOdKorisnikaView.vue'
 import ProdavacRecenzijeOdKorisnikaView from '../views/ProdavacRecenzijeOdKorisnikaView.vue'
 
+//import PregledProizvodaView from '../views/PregledProizvodaView.vue'
+import RegistracijaView from '../views/RegistracijaView.vue'
+import PocetnaStranicaView from '../views/PocetnaStranicaView.vue'
+import PregledSvihProizvodaView from '../views/PregledSvihProizvodaView.vue'
 
-import LoginView from '../views/LoginView.vue';
-import PregledProizvodaView from '../views/PregledProizvodaView.vue'
 
 const routes = [
   {
-    path: '/home',            //ovo su paths koje ćemo koristiti u komponentama da pozovemo ove metode
+    path: '/',           
+    name: 'pocetna-stranica',
+    component: PocetnaStranicaView
+  },
+  {
+    path: '/home',           
     name: 'home',
     component: HomeView
   },
   {
-    path: '/',
+    path: '/login',
     name: 'login',
     component: LoginView
+  },
+  {
+    path: '/registracija',
+    name: 'registracija',
+    component: RegistracijaView
+  },
+  {
+    path: '/pregled-svih-proizvoda',
+    name: 'pregled-svih-proizvoda',
+    component: PregledSvihProizvodaView
   },
   {
     path: '/korisnici',
@@ -77,13 +94,13 @@ const routes = [
     path: '/dodavanje-proizvoda',
     name: 'dodajProizvod',
     component: DodavanjeProdajeView
-  },
-  {
+  }
+  /*{
     path: '/pregled-proizvoda',
     name: 'PregledProizvoda',
     component: PregledProizvodaView
 
-  }
+  }*/
 
 
 ]

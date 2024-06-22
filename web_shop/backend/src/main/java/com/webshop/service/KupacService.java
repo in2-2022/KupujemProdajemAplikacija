@@ -24,7 +24,7 @@ public class KupacService {
     }  */
 
     public Optional<Kupac> findById(Long id) {
-        return this.kupacRepository.findById(id);
+        return kupacRepository.findById(id);
     }
 
     public Kupac save(Kupac kupac){

@@ -65,7 +65,7 @@ export default {
   },
   mounted: function () {
     axios
-            .get("http://localhost:8080/api/korisnici/prikaz-profila-kupca/" + this.$route.query.id, { withCredentilas: true })
+            .get("http://localhost:8080/api/korisnici/prikaz-profila-kupca/" + this.$route.query.id, { withCredentials: true })
             .then((res) => {
                 this.kupac = res.data
             })

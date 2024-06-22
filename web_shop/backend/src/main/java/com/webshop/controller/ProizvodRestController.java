@@ -18,6 +18,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 @RestController
 @CrossOrigin
@@ -46,6 +47,21 @@ public class ProizvodRestController {
         return ResponseEntity.ok(page);
 
     }*/
+
+    //vraća sve proizvode
+    //radi
+    @GetMapping(value= "/api/proizvodi", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<List<ProizvodDto>> getAllProizvodi() {
+        List<Proizvod> proizvodi = proizvodService.findAll();
+        List<ProizvodDto> proizvodDtos = proizvodi.stream()
+                .map(proizvod -> new ProizvodDto(proizvod.getNaziv(), proizvod.getOpis(), proizvod.getSlika(), proizvod.getCena(),
+                        proizvod.getKategorija(), proizvod.getTipProdaje()))
+                .collect(Collectors.toList());
+
+        return new ResponseEntity<>(proizvodDtos, HttpStatus.OK);
+    }
+
+
 
     //1.1
     @GetMapping(value= "/api/proizvodID/{id}", produces = MediaType.APPLICATION_JSON_VALUE)

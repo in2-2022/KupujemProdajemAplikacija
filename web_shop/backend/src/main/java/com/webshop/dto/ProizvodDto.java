@@ -11,6 +11,7 @@ import java.util.Set;
 
 public class ProizvodDto {
 
+    private Long id;
     private String naziv;
     private String opis;
     private String slika;

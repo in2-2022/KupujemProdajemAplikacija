@@ -70,36 +70,44 @@ public class KorisnikRestController {
     @PostMapping(value = "/registracija",consumes = MediaType.APPLICATION_JSON_VALUE,
             produces = MediaType.APPLICATION_JSON_VALUE)
 
-    public ResponseEntity<KorisnikDto> napraviKorisnika(@RequestBody KorisnikDto korisnikDto, HttpSession session) throws Exception {
+    public ResponseEntity<KorisnikDto> napraviKorisnika(@RequestBody KorisnikRegistracijaDto korisnikRegistracijaDto, HttpSession session)
+            throws Exception {
 
-        if (korisnikService.findByMail(korisnikDto.getMail()) != null) {
+        if (korisnikService.findByMail(korisnikRegistracijaDto.getMail()) != null) {
             throw new Exception("Adresa mora biti jedinstvena - korisnik vec postoji!");
         }
 
-        if (korisnikService.findByKorisnickoIme(korisnikDto.getKorisnickoIme()) != null) {
+        if (korisnikService.findByKorisnickoIme(korisnikRegistracijaDto.getKorisnickoIme()) != null) {
             throw new Exception("Korisnicko ime vec postoji!!!");
         }
 
-        if (!korisnikDto.getLozinka().equals(korisnikDto.getPotvrda_lozinke())) {
+        if (!korisnikRegistracijaDto.getLozinka().equals(korisnikRegistracijaDto.getPotvrda_lozinke())) {
             throw new Exception("Neispravna lozinka!!!");
         }
 
         //pravi korisnika koji ima sva polja iz Korisnik klase
         //bez id-a zato što ga automatski generiše
-        Korisnik korisnik = new Korisnik (korisnikDto.getIme(), korisnikDto.getPrezime(), korisnikDto.getKorisnickoIme(), korisnikDto.getMail(),
-                korisnikDto.getBroj_telefona(), korisnikDto.getLozinka(), korisnikDto.getPotvrda_lozinke(), korisnikDto.getUloga());
+        //This Korisnik object will be used to save the new user in the database.
+        Korisnik korisnik = new Korisnik (korisnikRegistracijaDto.getIme(), korisnikRegistracijaDto.getPrezime(), korisnikRegistracijaDto.getKorisnickoIme(),
+                korisnikRegistracijaDto.getMail(),
+                korisnikRegistracijaDto.getBroj_telefona(), korisnikRegistracijaDto.getLozinka(), korisnikRegistracijaDto.getPotvrda_lozinke(),
+                korisnikRegistracijaDto.getUloga());
 
         if (korisnik.getUloga() == Korisnik.Uloga.ADMINISTRATOR) {
             return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
         }
 
-        korisnikService.save(korisnik);
+        //korisnikService.save(korisnik);
 
-        Korisnik noviKorisnik= this.korisnikService.save(korisnik);
+        //The new Korisnik object is saved to the database using the korisnikService.save method.
+        // This method returns the saved Korisnik object, which includes the automatically generated id.
+        Korisnik noviKorisnik= korisnikService.save(korisnik);
+
+        System.out.println("Saved User ID: " + noviKorisnik.getId());
 
 
         //konstruktor nad Korisnik objektom
-        KorisnikDto noviKorisnikDto = new KorisnikDto(noviKorisnik.getIme(), noviKorisnik.getPrezime(),
+        KorisnikDto noviKorisnikDto = new KorisnikDto(noviKorisnik.getId(), noviKorisnik.getIme(), noviKorisnik.getPrezime(),
                 noviKorisnik.getKorisnickoIme(), noviKorisnik.getMail(), noviKorisnik.getBroj_telefona(), noviKorisnik.getLozinka(),
                 noviKorisnik.getPotvrda_lozinke(), noviKorisnik.getUloga());
 
@@ -237,10 +245,20 @@ public class KorisnikRestController {
     }
 
     @GetMapping(value= "/prikaz-profila-kupca/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
+
     public ResponseEntity<KupacDto> getKupac(@PathVariable Long id)
     {
 
-        Optional<Kupac> optKupac = this.kupacService.findById(id);
+        System.out.println("Looking up user with ID: " + id);
+
+        Optional<Kupac> optKupac = kupacService.findById(id);                   //problem je ovde!
+
+        System.out.println("User found: " + optKupac.isPresent());
+
+        if (optKupac.isEmpty()) {
+            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+        }
+
         Kupac kupac = optKupac.get();
 
         /* public KupacDto(Long id, String ime, String prezime, String korisnicko_ime, String mail, String broj_telefona, LocalDate datum_rodjenja,
