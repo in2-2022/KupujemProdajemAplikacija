@@ -8,7 +8,7 @@ import jakarta.persistence.Enumerated;
 public class KorisnikDto {
 
     //public enum Uloga {KUPAC, PRODAVAC}
-
+    private Long id;
     private String ime;
     private String prezime;
     private String korisnickoIme;
@@ -49,6 +49,23 @@ public class KorisnikDto {
         this.uloga = uloga;
     }
 
+    public KorisnikDto(Korisnik k) {
+        this.id=k.getId();
+        this.ime = k.getIme();
+        this.prezime = k.getPrezime();
+        this.korisnickoIme = k.getKorisnickoIme();
+        this.mail = k.getMail();
+        this.broj_telefona=k.getBroj_telefona();
+        this.uloga=k.getUloga();
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
 
     public String getIme() {
         return ime;
