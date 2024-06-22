@@ -46,7 +46,7 @@ public class KorisnikRestController {
     public ResponseEntity<List<KorisnikDto>> getKorisnici(HttpSession session){
         List<Korisnik> korisnikList = korisnikService.findAll();
 
-        Korisnik prijavljeniKorisnik = (Korisnik) session.getAttribute("employee");
+        Korisnik prijavljeniKorisnik = (Korisnik) session.getAttribute("korisnik");
         if(prijavljeniKorisnik == null) {
             System.out.println("Nema sesije");
         } else {

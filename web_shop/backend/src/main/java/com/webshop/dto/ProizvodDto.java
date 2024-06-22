@@ -21,6 +21,18 @@ public class ProizvodDto {
     private boolean prodat;
     private Set<Ponuda> ponude=new HashSet<>();
 
+    private String kategorijaNaziv;
+    private String kupacKorisnickoIme;
+
+    private Long id;
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
 
     public ProizvodDto() {}
 
@@ -36,6 +48,7 @@ public class ProizvodDto {
     public void setCena(double cena) {
         this.cena = cena;}
     public ProizvodDto(Proizvod proizvod) {
+        this.id = proizvod.getId();
         this.naziv = proizvod.getNaziv();
         this.opis = proizvod.getOpis();
         this.slika = proizvod.getSlika();
@@ -65,6 +78,18 @@ public class ProizvodDto {
         this.tipProdaje = tipProdaje;
         this.datum_objavljivanja = datum_objavljivanja;
         this.prodat = prodat;
+    }
+
+    public ProizvodDto(String naziv, String opis, String slika, double cena, String kategorijaNaziv, Proizvod.TipProdaje tipProdaje, LocalDate datum_objavljivanja, boolean prodat, String kupacKorisnickoIme) {
+        this.naziv = naziv;
+        this.opis = opis;
+        this.slika = slika;
+        this.cena = cena;
+        this.kategorijaNaziv = kategorijaNaziv;
+        this.tipProdaje = tipProdaje;
+        this.datum_objavljivanja = datum_objavljivanja;
+        this.prodat = prodat;
+        this.kupacKorisnickoIme=kupacKorisnickoIme;
     }
 
 
@@ -123,5 +148,17 @@ public class ProizvodDto {
         this.tipProdaje = tipProdaje;}
     public boolean isProdat() {
         return prodat;
+    }
+
+    public void setSlika(String slika) {
+        this.slika = slika;
+    }
+
+    public void setKategorijaNaziv(String kategorijaNaziv) {
+        this.kategorijaNaziv = kategorijaNaziv;
+    }
+
+    public void setKupacKorisnickoIme(String kupacKorisnickoIme) {
+        this.kupacKorisnickoIme = kupacKorisnickoIme;
     }
 }

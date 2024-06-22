@@ -8,6 +8,9 @@
   <button v-on:click="dodajProizvod">Postavi prodaju</button>
   <br> </br>
   <br> </br>
+  <button v-on:click="mojiProizvodiNaProdaju">Moji Proizvodi Na Prodaju</button>
+  <br> </br>
+  <br> </br>
   <button v-on:click="logout">Log out</button>
 </template>
 
@@ -19,6 +22,10 @@ export default {
   methods:{
   dodajProizvod: function () {
       this.$router.push("/dodavanje-proizvoda");
+    },
+
+    mojiProizvodiNaProdaju:function(){
+      this.$router.push("/moji-proizvodi-na-prodaju");
     },
 
     logout:function(){

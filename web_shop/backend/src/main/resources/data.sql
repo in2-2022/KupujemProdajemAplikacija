@@ -31,6 +31,7 @@ INSERT INTO proizvod (naziv, opis,slika,kategorija_id, cena, tip_prodaje, datum_
 INSERT INTO proizvod (naziv, opis,slika,kategorija_id, cena, tip_prodaje, datum_objavljivanja,prodavac_id,recenzija_kupac, recenzija_prodavac, prodat, kupac_id) VALUES ('stolica', 'kozna', '', 1, '17000', 'AUKCIJA', '2022-10-5', 3, 0,0,0, null);
 INSERT INTO proizvod (naziv, opis,slika,kategorija_id, cena, tip_prodaje, datum_objavljivanja,prodavac_id,recenzija_kupac, recenzija_prodavac, prodat, kupac_id) VALUES ('mikser', 'beli', '', 2, '1900', 'FIKSNA_CENA', '2023-10-5', 4, 1,1,1, 2);
 INSERT INTO proizvod (naziv, opis,slika,kategorija_id, cena, tip_prodaje, datum_objavljivanja,prodavac_id,recenzija_kupac, recenzija_prodavac, prodat, kupac_id) VALUES ('CD', 'RadioHead', '', 3, '2200', 'FIKSNA_CENA', '2024-03-03', 3, 0,0,1, 1);
+INSERT INTO proizvod (naziv, opis,slika,kategorija_id, cena, tip_prodaje, datum_objavljivanja,prodavac_id,recenzija_kupac, recenzija_prodavac, prodat, kupac_id) VALUES ('fotelja', 'crna', '', 1, '11000', 'AUKCIJA', '2024-10-5', 3, 0,0,0, null);
 
 INSERT INTO ponuda(cena,kupac_id, proizvod_id) VALUES ('19500',5, 3);
 INSERT INTO ponuda(cena,kupac_id, proizvod_id) VALUES ('1800',2, 3);

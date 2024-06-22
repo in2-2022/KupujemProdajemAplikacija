@@ -10,6 +10,8 @@ import KupljeniProizvodiView from '../views/KupljeniProizvodiView.vue'
 import ProdavacProizvodiNaProdajuView from '../views/ProdavacProizvodiNaProdajuView.vue'
 import KupacRecenzijeOdKorisnikaView from '../views/KupacRecenzijeOdKorisnikaView.vue'
 import ProdavacRecenzijeOdKorisnikaView from '../views/ProdavacRecenzijeOdKorisnikaView.vue'
+import MojiProizvodiNaProdajuView from '../views/MojiProizvodiNaProdajuView.vue'
+import AzurirajProizvodView from '../views/AzurirajProizvodView.vue'
 
 
 
@@ -75,7 +77,19 @@ const routes = [
     path: '/dodavanje-proizvoda',
     name: 'dodajProizvod',
     component: DodavanjeProdajeView
-  }  
+  } ,
+  
+  {
+    path: '/moji-proizvodi-na-prodaju',
+    name: 'moji-proizvodi-na-prodaju',
+    component: MojiProizvodiNaProdajuView
+  },
+
+  {
+    path: '/azuriraj-proizvod',
+    name: 'azuriraj-proizvod',
+    component: AzurirajProizvodView
+  }
 
 
 ]
