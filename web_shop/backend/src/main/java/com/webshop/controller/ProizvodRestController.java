@@ -1,6 +1,7 @@
 package com.webshop.controller;
 
 
+import com.webshop.dto.ProizvodDto;
 import com.webshop.model.Kategorija;
 import com.webshop.model.Proizvod;
 import com.webshop.service.ProizvodService;
@@ -16,6 +17,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Optional;
 
 @RestController
 @CrossOrigin
@@ -45,13 +47,22 @@ public class ProizvodRestController {
 
     }*/
 
-    //1.2 - id
-    @GetMapping(value = "/api/proizvodId/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
-    public ResponseEntity<Proizvod> getProizvod(@PathVariable Long id){
-        Proizvod proizvod = proizvodService.getById(id);
-        if(proizvod == null)
+    //1.1
+    @GetMapping(value= "/api/proizvodID/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<ProizvodDto> getProizvod(@PathVariable Long id)
+    {
+
+        Optional<Proizvod> optProizvod = this.proizvodService.findById(id);
+        Proizvod proizvod = optProizvod.get();
+
+        ProizvodDto proizvodDto = new ProizvodDto(proizvod.getNaziv(), proizvod.getOpis(), proizvod.getSlika(), proizvod.getCena(),
+                proizvod.getKategorija(), proizvod.getTipProdaje());
+
+        if(proizvodDto==null)  {
             return new ResponseEntity<>(HttpStatus.NOT_FOUND);
-        return new ResponseEntity<>(proizvod, HttpStatus.OK);
+        }
+
+        return new ResponseEntity<>(proizvodDto, HttpStatus.OK);
     }
 
 

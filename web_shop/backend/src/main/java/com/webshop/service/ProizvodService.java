@@ -26,6 +26,8 @@ public class ProizvodService {
 
     public List<Proizvod> findAll(){return proizvodRepository.findAll();}
 
+    public Optional<Proizvod> findById(Long id){return proizvodRepository.findById(id);}
+
     //Proizvod findById(long id);
 
     Proizvod getByNaziv(String naziv){return proizvodRepository.getByNaziv(naziv);}

@@ -29,7 +29,7 @@ export default {
         })
         .then((res) => {
           console.log(res);
-          this.$router.push("/home");
+          this.$router.push("/home");             //ovde treba da navigira na prikaz funkcionalnosti prijavljenog korisnika
         })
         .catch((err) => {
           console.log(err);
