@@ -15,7 +15,10 @@
     <label for="potvrda_lozinke">Potvrda lozinke:</label>
     <input type="password" v-model="korisnik.potvrda_lozinke" /><br /> 
     <label for="uloga">Uloga:</label>
-    <input v-model="korisnik.uloga" /><br />
+    <select v-model="korisnik.uloga">
+        <option value="KUPAC">KUPAC</option>
+        <option value="PRODAVAC">PRODAVAC</option>
+     </select>
   
     <button v-on:click="registracija()">Registruj se</button>
  </template>
@@ -41,13 +44,13 @@ export default {
         })
         .then((res) => {
           console.log(res);
-          this.$router.push("/home");             //ovde treba da navigira na prikaz funkcionalnosti prijavljenog korisnika
+          this.$router.push("/login");             
         })
         .catch((err) => {
           console.log(err);
           alert("Something went wrong!");
         });
-        }
+      }
         else {
             alert("Please fill out all fields.");
         }

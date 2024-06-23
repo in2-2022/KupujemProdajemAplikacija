@@ -16,7 +16,7 @@ import jakarta.persistence.*;
 @Table(name = "korisnik")
 
 @Inheritance(strategy = InheritanceType.JOINED)
-
+//@DiscriminatorColumn(name = "uloga")
 public class Korisnik implements Serializable {
 
     public enum Uloga {KUPAC, PRODAVAC, ADMINISTRATOR}
@@ -58,7 +58,7 @@ public class Korisnik implements Serializable {
     protected  String opis;
 
     @Enumerated(EnumType.STRING)
-    @Column
+    @Column(insertable=true, updatable=true)
     protected Uloga uloga;
 
     @Column(nullable = true)

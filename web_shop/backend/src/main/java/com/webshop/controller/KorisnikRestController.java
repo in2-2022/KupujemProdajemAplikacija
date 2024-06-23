@@ -85,34 +85,49 @@ public class KorisnikRestController {
             throw new Exception("Neispravna lozinka!!!");
         }
 
-        //pravi korisnika koji ima sva polja iz Korisnik klase
-        //bez id-a zato što ga automatski generiše
-        //This Korisnik object will be used to save the new user in the database.
-        Korisnik korisnik = new Korisnik (korisnikRegistracijaDto.getIme(), korisnikRegistracijaDto.getPrezime(), korisnikRegistracijaDto.getKorisnickoIme(),
-                korisnikRegistracijaDto.getMail(),
-                korisnikRegistracijaDto.getBroj_telefona(), korisnikRegistracijaDto.getLozinka(), korisnikRegistracijaDto.getPotvrda_lozinke(),
-                korisnikRegistracijaDto.getUloga());
+        Korisnik korisnik;
 
-        if (korisnik.getUloga() == Korisnik.Uloga.ADMINISTRATOR) {
+        if (korisnikRegistracijaDto.getUloga() == Korisnik.Uloga.KUPAC) {
+            korisnik = new Kupac(
+                    korisnikRegistracijaDto.getIme(),
+                    korisnikRegistracijaDto.getPrezime(),
+                    korisnikRegistracijaDto.getKorisnickoIme(),
+                    korisnikRegistracijaDto.getMail(),
+                    korisnikRegistracijaDto.getBroj_telefona(),
+                    korisnikRegistracijaDto.getLozinka(),
+                    korisnikRegistracijaDto.getPotvrda_lozinke(),
+                    korisnikRegistracijaDto.getUloga()
+            );
+        } else if (korisnikRegistracijaDto.getUloga() == Korisnik.Uloga.PRODAVAC) {
+            korisnik = new Prodavac(
+                    korisnikRegistracijaDto.getIme(),
+                    korisnikRegistracijaDto.getPrezime(),
+                    korisnikRegistracijaDto.getKorisnickoIme(),
+                    korisnikRegistracijaDto.getMail(),
+                    korisnikRegistracijaDto.getBroj_telefona(),
+                    korisnikRegistracijaDto.getLozinka(),
+                    korisnikRegistracijaDto.getPotvrda_lozinke(),
+                    korisnikRegistracijaDto.getUloga()
+            );
+        } else if (korisnikRegistracijaDto.getUloga() == Korisnik.Uloga.ADMINISTRATOR) {
             return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
+        } else {
+            throw new Exception("Invalid user role!");
         }
 
-        //korisnikService.save(korisnik);
+        Korisnik noviKorisnik = korisnikService.save(korisnik);
 
-        //The new Korisnik object is saved to the database using the korisnikService.save method.
-        // This method returns the saved Korisnik object, which includes the automatically generated id.
-        Korisnik noviKorisnik= korisnikService.save(korisnik);
-
-        System.out.println("Saved User ID: " + noviKorisnik.getId());
-
-        
-
-
-        //konstruktor nad Korisnik objektom
-        KorisnikDto noviKorisnikDto = new KorisnikDto(noviKorisnik.getId(), noviKorisnik.getIme(), noviKorisnik.getPrezime(),
-                noviKorisnik.getKorisnickoIme(), noviKorisnik.getMail(), noviKorisnik.getBroj_telefona(), noviKorisnik.getLozinka(),
-                noviKorisnik.getPotvrda_lozinke(), noviKorisnik.getUloga());
-
+        KorisnikDto noviKorisnikDto = new KorisnikDto(
+                noviKorisnik.getId(),
+                noviKorisnik.getIme(),
+                noviKorisnik.getPrezime(),
+                noviKorisnik.getKorisnickoIme(),
+                noviKorisnik.getMail(),
+                noviKorisnik.getBroj_telefona(),
+                noviKorisnik.getLozinka(),
+                noviKorisnik.getPotvrda_lozinke(),
+                noviKorisnik.getUloga()
+        );
 
         return new ResponseEntity<>(noviKorisnikDto, HttpStatus.CREATED);
 
@@ -250,6 +265,11 @@ public class KorisnikRestController {
     {
 
         Optional<Prodavac> optProdavac = this.prodavacService.findById(id);
+
+        if (optProdavac.isEmpty()) {
+            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+        }
+
         Prodavac prodavac = optProdavac.get();
 
         //konstruktor po specifikaciji (ProdavacDto)
@@ -270,20 +290,13 @@ public class KorisnikRestController {
     public ResponseEntity<KupacDto> getKupac(@PathVariable Long id)
     {
 
-        System.out.println("Looking up user with ID: " + id);
-
-        Optional<Kupac> optKupac = kupacService.findById(id);                   //problem je ovde!
-
-        System.out.println("User found: " + optKupac.isPresent());
+        Optional<Kupac> optKupac = kupacService.findById(id);
 
         if (optKupac.isEmpty()) {
             return new ResponseEntity<>(HttpStatus.NOT_FOUND);
         }
 
         Kupac kupac = optKupac.get();
-
-        /* public KupacDto(Long id, String ime, String prezime, String korisnicko_ime, String mail, String broj_telefona, LocalDate datum_rodjenja,
-                    String profilna_slika, String opis, Korisnik.Uloga uloga, boolean blokiran, double prosecna_ocena)*/
 
         //konstruktor po specifikaciji (KorisnikDto)
 
