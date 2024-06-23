@@ -251,13 +251,28 @@ public class ProdavacRestController {
     public  ResponseEntity<?> dodajOcenuKupcu(@PathVariable(value = "proizvodId") Long proizvodId, @RequestBody RecenzijaDto
             recenzijaDto, HttpSession httpSession){
 
+        //Prodavac prijavljeniKorisnik = (Prodavac) httpSession.getAttribute("korisnik");
         Prodavac prijavljeniKorisnik = (Prodavac) httpSession.getAttribute("korisnik");
+        //Korisnik prijavljeniKorisnik = (Korisnik) httpSession.getAttribute("korisnik");
+
+        System.out.println("Prijavljeni: " + prijavljeniKorisnik);
+
+       /* if(prijavljeniKorisnik==null || prijavljeniKorisnik.getUloga()!=Korisnik.Uloga.PRODAVAC){
+            return new ResponseEntity<>("Niste prijavljeni",HttpStatus.BAD_REQUEST);
+        }   */
+
+        if(prijavljeniKorisnik==null){
+            return new ResponseEntity<>(HttpStatus.FORBIDDEN);
+        }
+
+        if (!prijavljeniKorisnik.getUloga().equals(Korisnik.Uloga.PRODAVAC)) {
+            return new ResponseEntity<>("Prijavljeni korisnik nije prodavac",HttpStatus.UNAUTHORIZED);
+        }
+
         Proizvod proizvod=proizvodService.getById(proizvodId);
         Kupac kupac = proizvod.getKupac();
 
-        if(prijavljeniKorisnik==null || prijavljeniKorisnik.getUloga()!=Korisnik.Uloga.PRODAVAC){
-            return new ResponseEntity<>("Niste prijavljeni",HttpStatus.BAD_REQUEST);
-        }
+
 
         Set<Proizvod> proizvodi_prodavca = new HashSet<>();
         proizvodi_prodavca = prijavljeniKorisnik.getProizvodi();
@@ -294,7 +309,9 @@ public class ProdavacRestController {
         kupac.setRecenzije(recenzije);
         kupacService.save(kupac);
 
-        RecenzijaDto recenzijaDto1 = new RecenzijaDto(novaRecenzija);
+       // RecenzijaDto recenzijaDto1 = new RecenzijaDto(novaRecenzija);
+        RecenzijaDto recenzijaDto1= new RecenzijaDto(novaRecenzija.getOcena(), novaRecenzija.getKomentar(),novaRecenzija.getDatumRecenzije(), novaRecenzija.getKorisnik().getId(),
+                novaRecenzija.getKupac().getId());
         return new ResponseEntity<>(recenzijaDto1, HttpStatus.OK);
 
 

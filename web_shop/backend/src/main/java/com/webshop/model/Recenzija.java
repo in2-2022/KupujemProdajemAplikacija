@@ -45,6 +45,9 @@ public class Recenzija implements Serializable {
     @JsonIgnore
     private Kupac kupac;
 
+
+
+
     public Korisnik getKorisnik() {
         return korisnik;
     }

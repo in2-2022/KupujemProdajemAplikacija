@@ -17,6 +17,7 @@
           <th>Prodat</th>
           <th>Kraj aukcije</th>
           <th>Azuriraj</th>
+          <th>Oceni kupca</th>
 
         </tr>
         <tr v-for="proizvod in proizvodi" :key="proizvod.id">
@@ -35,6 +36,10 @@
           <td>
             <button v-on:click="azurirajProizvod(proizvod)">Azuriraj </button>
           </td>
+          <td v-if="proizvod.prodat === true">
+            <button v-on:click="dodajOcenuKupcu(proizvod)">Oceni kupca </button>
+          </td>
+          <td v-else></td>
         </tr>
 
       </table>
@@ -72,6 +77,7 @@
         <button v-on:click="update()">azuriraj proizvod</button> 
             
             </form> 
+
     </div>
 
     <br />
@@ -188,6 +194,9 @@ export default {
           console.log(err);
         }
         });
+    },
+    dodajOcenuKupcu(proizvod){
+      this.$router.push("/oceni-kupca/proizvod/?id=" +proizvod.id);
     }
 
   }, 

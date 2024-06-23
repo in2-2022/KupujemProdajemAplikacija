@@ -11,6 +11,7 @@ import ProdavacProizvodiNaProdajuView from '../views/ProdavacProizvodiNaProdajuV
 import KupacRecenzijeOdKorisnikaView from '../views/KupacRecenzijeOdKorisnikaView.vue'
 import ProdavacRecenzijeOdKorisnikaView from '../views/ProdavacRecenzijeOdKorisnikaView.vue'
 import MojiProizvodiNaProdajuView from '../views/MojiProizvodiNaProdajuView.vue'
+import OceniKupcaView from '../views/OceniKupcaView.vue'
 
 import RegistracijaView from '../views/RegistracijaView.vue'
 import PocetnaStranicaView from '../views/PocetnaStranicaView.vue'
@@ -147,6 +148,12 @@ const routes = [
     path: '/moji-proizvodi-na-prodaju',
     name: 'moji-proizvodi-na-prodaju',
     component: MojiProizvodiNaProdajuView
+  },
+
+  {
+    path: '/oceni-kupca/proizvod',
+    name: 'oceni-kupca',
+    component: OceniKupcaView
   }
 
 

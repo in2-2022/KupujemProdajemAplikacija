@@ -38,6 +38,11 @@ export default {
         },
     };
   },
+
+   mounted() {
+    this.updateDatumObjavljivanja();
+  },
+
  methods: {
    dodajProizvod(){
       axios
@@ -50,7 +55,11 @@ export default {
           console.log(err);
           alert("Something went wrong!");
         });  
-      }   
+      }  ,
+
+      updateDatumObjavljivanja() {
+      this.proizvod.datum_objavljivanja = new Date().toISOString().split('T')[0];
+    } 
 
 
   /*    dodajProizvod:function(){
