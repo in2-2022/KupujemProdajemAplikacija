@@ -1,6 +1,7 @@
 package com.webshop.dto;
 
 import com.webshop.model.Kategorija;
+import com.webshop.model.Kupac;
 import com.webshop.model.Ponuda;
 import com.webshop.model.Proizvod;
 
@@ -24,6 +25,20 @@ public class ProizvodDto {
     private String kategorijaNaziv;
     private String kupacKorisnickoIme;
 
+    private Kupac kupac;
+
+    public Kupac getKupac() {
+        return kupac;
+    }
+
+    public void setKupac(Kupac kupac) {
+        this.kupac = kupac;
+    }
+
+    // private Long  kupacId;
+
+
+
     private Long id;
 
     public Long getId() {
@@ -33,6 +48,14 @@ public class ProizvodDto {
     public void setId(Long id) {
         this.id = id;
     }
+
+  /*  public Long getKupacId() {
+        return kupacId;
+    }
+
+    public void setKupacId(Long kupacId) {
+        this.kupacId = kupacId;
+    }   */
 
     public ProizvodDto() {}
 
@@ -103,6 +126,18 @@ public class ProizvodDto {
         this.datum_objavljivanja = datum_objavljivanja;
         this.prodat = prodat;
         this.kupacKorisnickoIme=kupacKorisnickoIme;
+    }
+
+    public ProizvodDto(String naziv, String opis, String slika, double cena, String kategorijaNaziv, Proizvod.TipProdaje tipProdaje, LocalDate datum_objavljivanja, boolean prodat, Kupac kupac) {
+        this.naziv = naziv;
+        this.opis = opis;
+        this.slika = slika;
+        this.cena = cena;
+        this.kategorijaNaziv = kategorijaNaziv;
+        this.tipProdaje = tipProdaje;
+        this.datum_objavljivanja = datum_objavljivanja;
+        this.prodat = prodat;
+        this.kupac=kupac;
     }
 
 

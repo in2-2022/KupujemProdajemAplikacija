@@ -85,7 +85,8 @@ public class KupacRestController {
         prodavac.setRecenzije(recenzije);
         prodavacService.save(prodavac);
 
-        RecenzijaDto recenzijaDto1 = new RecenzijaDto(novaRecenzija);
+        RecenzijaDto recenzijaDto1= new RecenzijaDto(novaRecenzija.getOcena(), novaRecenzija.getKomentar(),novaRecenzija.getDatumRecenzije(), novaRecenzija.getKorisnik().getId(),
+                novaRecenzija.getProdavac().getId());
         return new ResponseEntity<>(recenzijaDto1, HttpStatus.OK);
 
 

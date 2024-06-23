@@ -37,7 +37,7 @@ export default {
         .then((res) => {
           console.log(res);
          // this.recenzija = res.data;
-          this.$router.push("/home");
+          this.$router.push("/moji-proizvodi-na-prodaju");
         })
         .catch((err) => {
           console.log(err);

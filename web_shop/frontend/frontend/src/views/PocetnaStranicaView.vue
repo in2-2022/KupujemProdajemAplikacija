@@ -18,6 +18,9 @@
     <br> </br>
     <br> </br>
     <button v-on:click="pretragaIFiltriranje"> Pretraga i filtriranje proizvoda </button>
+    <br> </br>
+    <br> </br>
+    <a v-if="korisnik && korisnik.uloga" type="button" href="/home" class="btn">Home page</a>
     <!--<button v-on:click="logout">Log out</button>-->
   </template>
   
@@ -25,8 +28,29 @@
   import axios from "axios";
   export default {
     name: "PocetnaStranicaView",
+
+    data: function () {
+    return {
+      korisnik: {},
+    };
+  },
+
+  mounted() {
+      this.prijavljeniKorisnik();
+    },
   
     methods:{
+
+      prijavljeniKorisnik:function(){
+       axios
+        .get("http://localhost:8080/api/korisnici/prijavljeni-korisnik", { withCredentials: true })
+        .then((res) => {
+          this.korisnik = res.data;
+        })
+        .catch((err) => {
+          console.log(err);
+        });
+    },
     
     login: function () {
         this.$router.push("/login");

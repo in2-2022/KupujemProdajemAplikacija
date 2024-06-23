@@ -41,6 +41,7 @@ export default {
 
    mounted() {
     this.updateDatumObjavljivanja();
+    
   },
 
  methods: {
@@ -49,13 +50,21 @@ export default {
         .post("http://localhost:8080/api/dodavanje-proizvoda", this.proizvod, { withCredentials: true })
         .then((res) => {
           console.log(res);
+          alert("Uspesno ste dodali novi proizvod za prodaju");
           this.$router.push("/home");
         })
         .catch((err) => {
-          console.log(err);
-          alert("Something went wrong!");
-        });  
-      }  ,
+           if (err.response && err.response.status === 403) {
+            alert("Samo prodavci mogu dodati nove proizvode");
+          this.errorMessage = "Ne može";
+          } if (err.response && err.response.status === 400) {
+            alert("Tip prodaje mora biti FIKSNA_CENA ili AUKCIJA");
+          this.errorMessage = "Ne može";
+          }else{
+            alert("Something went wrong");
+            console.log(err);
+          }});  
+      }  ,  
 
       updateDatumObjavljivanja() {
       this.proizvod.datum_objavljivanja = new Date().toISOString().split('T')[0];

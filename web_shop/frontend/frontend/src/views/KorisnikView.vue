@@ -1,9 +1,14 @@
 <template>
+  <br> </br>
+  <a type="button" href="/home" class="btn">Home page</a>
+  <br> </br>
+  <br> </br>
+  <a type="button" href="/" class="btn"> Welcome page</a>
     
 
      <div id="sviKorisnici">
     <h1>Korisnici</h1>
-    <button v-on:click="azuriranjeProfila()">Azuriraj profil</button>
+    <!--button v-on:click="azuriranjeProfila()">Azuriraj profil</button>  -->
     <br> </br>
     <br> </br>
     <br /><br />
@@ -30,6 +35,8 @@
     <br />
 
   </div>
+
+
 
 </template>
 
@@ -58,9 +65,9 @@ export default {
       });
   },
   methods: {
-    azuriranjeProfila(){
+    /*azuriranjeProfila(){
         this.$router.push("/korisnici/azuriranje-profila");
-    },
+    },  */
 
     profilKorisnika: function (korisnik) {
       console.log("Selected user:", korisnik);
@@ -97,7 +104,7 @@ h3 {
 
 .container-korisnici {
   display: flex;
-  justify-content: left;
+  justify-content: center;
 }  
 
 #korisnici th {

@@ -67,6 +67,7 @@ export default {
          .then((response) => response.json)
          .then((data) => {
            console.log("Success : " + data);
+           alert("Uspesno ste azurirali svoj profil");
            this.$router.push("/home");
          })
          .catch((err) => {

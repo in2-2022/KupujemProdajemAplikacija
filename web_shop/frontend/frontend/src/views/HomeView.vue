@@ -1,27 +1,80 @@
 
 <template>
+  <div id="home">
   <h1>Home page</h1>
+  <br> </br>
+  <a type="button" href="/" class="btn"> Welcome page</a>
+  <br> </br>
+  <br> </br>
+  <a type="button" href="/korisnici" class="btn">Korisnici</a>
+  <br> </br>
+  <br> </br>
+  <button v-on:click="azuriranjeProfila()">Azuriraj svoj profil</button>
+  <br> </br>
+  <br> </br>
+  <button v-on:click="logout">Log out</button>
+  </div>
 
-  <a type="button" href="/korisnici" class="btn">Korisnicke funkcije</a>
-  <br> </br>
-  <br> </br>
+  <div v-if="korisnik && korisnik.uloga === 'PRODAVAC'" id="prodavciFunkcije">
+  <h1>Za Prodavce</h1>
   <button v-on:click="dodajProizvod">Postavi prodaju</button>
   <br> </br>
   <br> </br>
   <button v-on:click="mojiProizvodiNaProdaju">Moji Proizvodi Na Prodaju</button>
   <br> </br>
   <br> </br>
-  <button v-on:click="logout">Log out</button>
+  <button v-on:click="pregledRecenzija">Moje Recenzije Date Kupcima</button>
+  </div>
+
+
+  <div v-if="korisnik && korisnik.uloga === 'KUPAC'" id="kupciFunkcije">
+  <h1>Za Kupce</h1>
+  </div>
+
+  <div v-if="korisnik && korisnik.uloga === 'ADMINISTRATOR'" id="adminFunkcije">
+  <h1>Za Administratore</h1>
+  </div>
+
 </template>
 
 <script>
 import axios from "axios";
 export default {
   name: "HomeView",
+  data: function () {
+    return {
+      korisnik: {},
+    };
+  },
+
+  mounted() {
+      this.prijavljeniKorisnik();
+    },
+
 
   methods:{
+
+    prijavljeniKorisnik:function(){
+       axios
+        .get("http://localhost:8080/api/korisnici/prijavljeni-korisnik", { withCredentials: true })
+        .then((res) => {
+          this.korisnik = res.data;
+        })
+        .catch((err) => {
+          console.log(err);
+        });
+    },
+
+    azuriranjeProfila(){
+        this.$router.push("/korisnici/azuriranje-profila");
+    },
+
   dodajProizvod: function () {
-      this.$router.push("/dodavanje-proizvoda");
+      if (this.korisnik.uloga === 'KUPAC') {
+        alert("Ova je funkcija samo za prodavce");
+    } else {
+        this.$router.push("/dodavanje-proizvoda");
+    }
     },
 
     mojiProizvodiNaProdaju:function(){
@@ -39,33 +92,36 @@ export default {
           console.log(err);
           alert("Something went wrong!");
         });
+    },
+
+    pregledRecenzija:function(){
+      this.$router.push("/prodavac-pregled-mojih-recenzija");
     }
 },
 };
 </script>
 
+<style>
+#home h1 {
+  color: #5c1054;
+}
+#prodavciFunkcije h1 {
+  color: #851179;
+}
+
+#kupciFunkcije h1 {
+  color: #851179;
+}
+
+#adminFunkcije h1 {
+  color: #851179;
+}
+
+</style>
 
 
 
 
 
 
-<!--template>
-  <h1>Welcome</h1>
 
-  <a type="button" href="http://localhost:8080/api/korisnici/azuriranje-profila" class="btn">Azuriraj profil</a> 
-  <a type="button" href="/azuriranjeProfila" class="btn">Azuriraj Profil</a>  
-  <button v-on:click="azuriraj">Azuriraj Profil</button>   
-</template>
-
-<script>
-export default {
-  name: "HomeView",  
-
-methods:{
-  azuriraj: function () {
-      this.$router.push("/azuriraj");
-    }
-},    
-};
-</script>   -->
