@@ -1,6 +1,7 @@
 package com.webshop.controller;
 
 import com.webshop.dto.PrijavaProfilaDto;
+import com.webshop.dto.ProizvodDto;
 import com.webshop.dto.RecenzijaDto;
 import com.webshop.model.*;
 import com.webshop.service.*;
@@ -32,6 +33,52 @@ public class KupacRestController {
 
     @Autowired
     private ProizvodService proizvodService;
+
+    @GetMapping(value = "/api/moji-kupljeni-proizvodi")
+    public ResponseEntity<List<ProizvodDto>> mojiKupljeniProizvodi(HttpSession session){
+
+        Korisnik prijavljeni = (Korisnik) session.getAttribute("korisnik");
+
+        if(prijavljeni == null || prijavljeni.getUloga()== Korisnik.Uloga.PRODAVAC  || prijavljeni.getUloga()== Korisnik.Uloga.ADMINISTRATOR){
+            return new ResponseEntity<>(HttpStatus.FORBIDDEN);
+        }
+        Kupac prijavljeniKorisnik = (Kupac) prijavljeni;
+
+        List<Proizvod> proizvodi = proizvodService.findByKupac(prijavljeniKorisnik); //proizvodService.findAll();  //svi proizvodi
+        List<ProizvodDto>proizvodDtos=new ArrayList<>();
+
+        if(prijavljeniKorisnik == null || prijavljeniKorisnik.getUloga()== Korisnik.Uloga.PRODAVAC  || prijavljeniKorisnik.getUloga()== Korisnik.Uloga.ADMINISTRATOR){
+            return new ResponseEntity<>(HttpStatus.FORBIDDEN);
+        }
+
+        for(Proizvod proizvod:proizvodi) {
+            //if (Objects.equals(proizvod.getKupac().getId(), prijavljeniKorisnik.getId())) {
+                /*ProizvodDto proizvodDto=new ProizvodDto(proizvod.getNaziv(),proizvod.getOpis(), proizvod.getSlika(), proizvod.getCena(),
+                        proizvod.getKategorija().getNaziv(), proizvod.getTipProdaje(), proizvod.getDatum_objavljivanja(), proizvod.isProdat(),proizvod.getKupac().getKorisnickoIme()); */
+
+                ProizvodDto proizvodDto = new ProizvodDto();
+                proizvodDto.setId(proizvod.getId());
+                proizvodDto.setNaziv(proizvod.getNaziv());
+                proizvodDto.setOpis(proizvod.getOpis());
+                proizvodDto.setSlika(proizvod.getSlika());
+                proizvodDto.setCena(proizvod.getCena());
+                proizvodDto.setKategorija(proizvod.getKategorija());
+                //proizvodDto.setKategorijaNaziv(proizvod.getKategorija().getNaziv());
+                proizvodDto.setTipProdaje(proizvod.getTipProdaje());
+                proizvodDto.setDatum_objavljivanja(proizvod.getDatum_objavljivanja());
+                proizvodDto.setProdat(proizvod.isProdat());
+
+                proizvodDto.setProdavacKorisnickoIme(proizvod.getProdavac().getKorisnickoIme());
+
+                proizvodDtos.add(proizvodDto);
+
+            }
+
+        if(proizvodDtos.isEmpty()){
+            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+        }
+        return new ResponseEntity<>(proizvodDtos, HttpStatus.OK);
+    }
 
 
     //2.4

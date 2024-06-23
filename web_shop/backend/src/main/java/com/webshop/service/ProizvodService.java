@@ -3,6 +3,7 @@ package com.webshop.service;
 import com.webshop.dto.ProizvodDto;
 import com.webshop.model.Kategorija;
 import com.webshop.model.Korisnik;
+import com.webshop.model.Kupac;
 import com.webshop.model.Proizvod;
 import com.webshop.repository.ProizvodRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -78,6 +79,10 @@ public class ProizvodService {
 
     public Page<Proizvod> pageable(Pageable pageable) {
         return proizvodRepository.findAll(pageable);
+    }
+
+    public List<Proizvod> findByKupac(Kupac kupac) {
+        return proizvodRepository.findByKupac(kupac);
     }
 
 

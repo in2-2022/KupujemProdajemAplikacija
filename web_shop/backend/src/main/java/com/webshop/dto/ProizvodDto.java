@@ -23,6 +23,7 @@ public class ProizvodDto {
 
     private String kategorijaNaziv;
     private String kupacKorisnickoIme;
+    private String prodavacKorisnickoIme;
 
     private Long id;
 
@@ -173,5 +174,9 @@ public class ProizvodDto {
 
     public void setKupacKorisnickoIme(String kupacKorisnickoIme) {
         this.kupacKorisnickoIme = kupacKorisnickoIme;
+    }
+
+    public void setProdavacKorisnickoIme(String prodavacKorisnickoIme) {
+        this.prodavacKorisnickoIme = prodavacKorisnickoIme;
     }
 }

@@ -11,6 +11,9 @@
   <button v-on:click="mojiProizvodiNaProdaju">Moji Proizvodi Na Prodaju</button>
   <br> </br>
   <br> </br>
+  <button v-on:click="mojiKupljeniProizvodi">Moji Kupljeni Proizvodi </button>
+  <br> </br>
+  <br> </br>
   <button v-on:click="logout">Log out</button>
 </template>
 
@@ -26,6 +29,10 @@ export default {
 
     mojiProizvodiNaProdaju:function(){
       this.$router.push("/moji-proizvodi-na-prodaju");
+    },
+
+    mojiKupljeniProizvodi:function(){
+      this.$router.push("/moji-kupljeni-proizvodi");
     },
 
     logout:function(){

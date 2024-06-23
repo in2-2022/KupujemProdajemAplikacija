@@ -24,6 +24,8 @@ import PretragaTipProdajeView from '../views/PretragaTipProdajeView.vue'
 import PretragaKategorijaView from '../views/PretragaKategorijaView.vue'
 import PretragaSvihKategorijaView from '../views/PretragaSvihKategorijaView.vue'
 import ProizvodiPoKategorijamaView from '../views/ProizvodiPoKategorijamaView.vue'
+import OceniProdavcaView from '../views/OceniProdavcaView.vue'
+import MojiKupljeniProizvodiView from '../views/MojiKupljeniProizvodiView.vue'
 
 const routes = [
   {
@@ -154,6 +156,16 @@ const routes = [
     path: '/oceni-kupca/proizvod',
     name: 'oceni-kupca',
     component: OceniKupcaView
+  },
+  {
+    path: '/moji-kupljeni-proizvodi',
+    name: 'moji-kupljeni-proizvodi',
+    component: MojiKupljeniProizvodiView
+  },
+  {
+    path: '/oceni-prodavca/proizvod',
+    name: 'oceni-prodavca',
+    component: OceniProdavcaView
   }
 
 
