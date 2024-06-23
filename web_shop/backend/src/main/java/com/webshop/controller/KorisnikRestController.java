@@ -105,11 +105,14 @@ public class KorisnikRestController {
 
         System.out.println("Saved User ID: " + noviKorisnik.getId());
 
+        
+
 
         //konstruktor nad Korisnik objektom
         KorisnikDto noviKorisnikDto = new KorisnikDto(noviKorisnik.getId(), noviKorisnik.getIme(), noviKorisnik.getPrezime(),
                 noviKorisnik.getKorisnickoIme(), noviKorisnik.getMail(), noviKorisnik.getBroj_telefona(), noviKorisnik.getLozinka(),
                 noviKorisnik.getPotvrda_lozinke(), noviKorisnik.getUloga());
+
 
         return new ResponseEntity<>(noviKorisnikDto, HttpStatus.CREATED);
 
@@ -222,6 +225,24 @@ public class KorisnikRestController {
 
     }
 
+    @GetMapping(value= "/prijavljeni-korisnik", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<KorisnikAzuriranjeDto> prijavljeniKorisnik(HttpSession httpSession)
+    {
+
+        Korisnik prijavljeniKorisnik = (Korisnik) httpSession.getAttribute("korisnik");
+
+        KorisnikAzuriranjeDto korisnikDto= new KorisnikAzuriranjeDto(prijavljeniKorisnik.getIme(), prijavljeniKorisnik.getPrezime(), prijavljeniKorisnik.getKorisnickoIme(),
+                prijavljeniKorisnik.getMail(), prijavljeniKorisnik.getBroj_telefona(), prijavljeniKorisnik.getLozinka(), prijavljeniKorisnik.getPotvrda_lozinke(),
+                prijavljeniKorisnik.getDatum_rodjenja(), prijavljeniKorisnik.getProfilna_slika(), prijavljeniKorisnik.getOpis(), prijavljeniKorisnik.getUloga());
+
+
+        if(korisnikDto==null)  {
+            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+        }
+
+        return new ResponseEntity<>(korisnikDto, HttpStatus.OK);
+    }
+
 
     //tačke 2.2 i 3.2 (identične)
     @GetMapping(value= "/prikaz-profila-prodavca/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
@@ -271,7 +292,7 @@ public class KorisnikRestController {
                 kupac.getOpis(), kupac.getUloga(), kupac.isBlokiran(), kupac.getProsecna_ocena());
 
         if(kupacDto==null)  {
-            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+            return new ResponseEntity<>(HttpStatus.NOT_ACCEPTABLE);
         }
 
         return new ResponseEntity<>(kupacDto, HttpStatus.OK);

@@ -20,7 +20,7 @@
   <label for="opis">Opis profila:</label>
   <input v-model="korisnik.opis" /><br /> 
   <label for="uloga">Uloga:</label>
-  <input v-model="korisnik.uloga" /><br />
+  <input v-model="korisnik.uloga" readonly/><br />
 
   <button v-on:click="azuriranjeProfila()">azuriraj</button>
 </template>
@@ -35,23 +35,25 @@ export default {
       korisnik: {},
     };
   },
+  mounted() {
+      this.prijavljeniKorisnik();
+    },
+
   methods: {
- /*mounted() {
-      this.azuriranjeProfila();
-    },  
-      azuriranjeProfila(){
-      axios
-        .put("http://localhost:8080/api/korisnici/azuriranje-profila", this.korisnik, { withCredentials: true })
+    prijavljeniKorisnik:function(){
+       axios
+        .get("http://localhost:8080/api/korisnici/prijavljeni-korisnik", { withCredentials: true })
         .then((res) => {
-          console.log(res);
-          this.$router.push("/home");
+          this.korisnik = res.data;
         })
         .catch((err) => {
           console.log(err);
-          alert("Something went wrong!");
-        });  
-      }     */
-azuriranjeProfila:function(){
+        });
+    },
+
+  
+    
+  azuriranjeProfila:function(){
       fetch("http://localhost:8080/api/korisnici/azuriranje-profila", {
          method: "PUT",
          credentials: 'include',

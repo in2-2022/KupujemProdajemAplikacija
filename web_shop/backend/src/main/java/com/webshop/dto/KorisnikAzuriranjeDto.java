@@ -40,6 +40,20 @@ public class KorisnikAzuriranjeDto {
         this.opis = opis;
     }
 
+    public KorisnikAzuriranjeDto(String ime, String prezime, String korisnickoIme, String mail, String broj_telefona, String lozinka, String potvrda_lozinke, LocalDate datum_rodjenja, String profilna_slika, String opis, Korisnik.Uloga uloga) {
+        this.ime = ime;
+        this.prezime = prezime;
+        this.korisnickoIme = korisnickoIme;
+        this.mail = mail;
+        this.broj_telefona = broj_telefona;
+        this.lozinka = lozinka;
+        this.potvrda_lozinke = potvrda_lozinke;
+        this.datum_rodjenja = datum_rodjenja;
+        this.profilna_slika = profilna_slika;
+        this.opis = opis;
+        this.uloga = uloga;
+    }
+
     public String getOpis() {
         return opis;
     }
