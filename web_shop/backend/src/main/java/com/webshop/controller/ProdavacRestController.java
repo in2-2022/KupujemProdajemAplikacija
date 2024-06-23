@@ -204,26 +204,30 @@ public class ProdavacRestController {
             return new ResponseEntity<>(HttpStatus.NOT_FOUND);
         }
 
-        if(proizvod.getTipProdaje()== Proizvod.TipProdaje.AUKCIJA  && proizvod.getPonude().isEmpty()) {
-            proizvod.setCena(proizvodDto.getCena());
-            proizvod.setOpis(proizvodDto.getOpis());
-            proizvod.setSlika(proizvodDto.getSlika());
-            proizvod.setNaziv(proizvodDto.getNaziv());
-            proizvod.setKategorija(proizvodDto.getKategorija());
-            proizvod.setTip_prodaje(proizvodDto.getTipProdaje());
-            proizvod.setDatum_objavljivanja(proizvodDto.getDatum_objavljivanja());
-            proizvod.setProdat(proizvodDto.isProdat());
+        if(proizvod.getTipProdaje()== Proizvod.TipProdaje.AUKCIJA  ) {  //&& proizvod.getPonude().isEmpty()
+            if(proizvod.getPonude().isEmpty()) {
+                proizvod.setNaziv(proizvodDto.getNaziv());
+                proizvod.setOpis(proizvodDto.getOpis());
+                proizvod.setSlika(proizvodDto.getSlika());
+                proizvod.setCena(proizvodDto.getCena());
+                proizvod.setKategorija(proizvodDto.getKategorija());
+                proizvod.setTip_prodaje(proizvodDto.getTipProdaje());
+                proizvod.setDatum_objavljivanja(proizvodDto.getDatum_objavljivanja());
+                proizvod.setProdat(proizvodDto.isProdat());
 
-            proizvodService.save(proizvod);
+                proizvodService.save(proizvod);
 
-            proizvodDto=new ProizvodDto(proizvod);
-            return new ResponseEntity<>(proizvodDto, HttpStatus.OK);
+                proizvodDto = new ProizvodDto(proizvod);
+                return new ResponseEntity<>(proizvodDto, HttpStatus.OK);
+            }else if(!proizvod.getPonude().isEmpty()){
+                return new ResponseEntity<>(proizvodDto, HttpStatus.NOT_ACCEPTABLE);
+            }
            // if(proizvod.getTipProdaje()==Proizvod.TipProdaje.FIKSNA_CENA && proizvod.getPonude().isEmpty())
         }else  if(proizvod.getTipProdaje()==Proizvod.TipProdaje.FIKSNA_CENA){
             proizvod.setNaziv(proizvodDto.getNaziv());
-            proizvod.setCena(proizvodDto.getCena());
             proizvod.setOpis(proizvodDto.getOpis());
             proizvod.setSlika(proizvodDto.getSlika());
+            proizvod.setCena(proizvodDto.getCena());
             proizvod.setKategorija(proizvodDto.getKategorija());
             proizvod.setTip_prodaje(proizvodDto.getTipProdaje());
             proizvod.setDatum_objavljivanja(proizvodDto.getDatum_objavljivanja());

@@ -38,6 +38,40 @@
         </tr>
 
       </table>
+
+        <br> </br>
+        <br> </br>
+        <br> </br>
+
+      <form @submit.prevent="azurirajProizvod">
+        <label for="naziv">Naziv:</label>
+        <input v-model="selektovaniProizvod.naziv" /><br />  <br />
+
+        <label for="opis">Opis:</label>
+        <input v-model="selektovaniProizvod.opis" /><br /><br />
+
+        <label for="slika">Slika:</label>
+        <input v-model="selektovaniProizvod.slika" /><br /><br />
+
+        <label for="cena">Cena:</label>
+        <input v-model="selektovaniProizvod.cena" /><br /><br />
+
+        <label for="kategorija.naziv">Kategorija:</label>
+        <input v-model="selektovaniProizvod.kategorija.naziv" readonly/><br /><br />
+
+      
+        <label for="tipProdaje">Tip prodaje:</label>
+        <input  v-model="selektovaniProizvod.tipProdaje" /><br /> <br />
+
+        <label for="datum_objavljivanja">Datum objavljivanja:</label>
+        <input type="date" v-model="selektovaniProizvod.datum_objavljivanja" readonly /><br />  <br />
+
+        <label for="prodat">Prodat:</label>
+        <input type="bool" v-model="selektovaniProizvod.prodat" readonly /><br /> <br />    
+
+        <button v-on:click="update()">azuriraj proizvod</button> 
+            
+            </form> 
     </div>
 
     <br />
@@ -53,9 +87,30 @@ export default {
   name: "MojiProizvodiNaProdajuView",
   data: function () {
     return {
-      proizvod: {},
+     /* proizvod: { naziv: "",
+            opis: "",
+            slika: "",
+            cena: "",
+            kategorija: {
+                id:"",
+                naziv: ""
+            },
+            tipProdaje: "",
+            datum_objavljivanja: ""  ,
+            prodat: ""},  */
       proizvodi:[],
-      uloga:{}
+      selektovaniProizvod:{ 
+        naziv: "",
+            opis: "",
+            slika: "",
+            cena: "",
+            kategorija: {
+                id:"",
+                naziv: ""
+            },
+            tipProdaje: "",
+            datum_objavljivanja: ""  ,
+            prodat: ""}
     };
   },
 
@@ -99,7 +154,40 @@ export default {
     },
 
     azurirajProizvod(proizvod){
-        this.$router.push("/azuriraj-proizvod/?id=" + proizvod.id);
+      this.selektovaniProizvod = {
+        id: proizvod.id,
+        naziv: proizvod.naziv,
+        opis: proizvod.opis,
+        slika: proizvod.slika,
+        cena: proizvod.cena,
+        kategorija: {
+          id: proizvod.kategorija?.id || "",
+          naziv: proizvod.kategorija?.naziv || ""
+        },
+        tipProdaje: proizvod.tipProdaje,
+        datum_objavljivanja: proizvod.datum_objavljivanja,
+        prodat: proizvod.prodat
+      };
+    },
+
+    update(){
+      axios
+        .put("http://localhost:8080/api/azuriraj-proizvod/" + this.selektovaniProizvod.id, this.selektovaniProizvod, { withCredentials: true })
+        .then((res) => {
+          console.log(res);
+          this.$router.push("/moji-proizvodi-na-prodaju");
+        })
+        .catch((err) => {
+           if (err.response && err.response.status === 406) {
+            alert("Ova aukcija ima ponude, ne mozete azurirati proizvod");
+          this.errorMessage = "Ne može";
+        } else if(err.response && err.response.status === 400){
+            alert("Tip prodaje mora biti FIKSNA_CENA ili AUKCIJA");
+          }  else {
+            alert("Something went wrong");
+          console.log(err);
+        }
+        });
     }
 
   }, 
