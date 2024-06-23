@@ -69,6 +69,20 @@ public class ProizvodRestController {
         return new ResponseEntity<>(proizvodDtos, HttpStatus.OK);
     }
 
+    @GetMapping(value= "/api/neprodatiProizvodi", produces = MediaType.APPLICATION_JSON_VALUE)
+
+    public ResponseEntity<List<ProizvodDto>> getNeprodatiProizvodi() {
+        List<Proizvod> proizvodi = proizvodService.findAll();
+
+        List<ProizvodDto> proizvodDtos = proizvodi.stream()
+                .filter(proizvod -> !proizvod.isProdat()) // Ensure only unsold products are processed
+                .map(proizvod -> new ProizvodDto(proizvod.getId(), proizvod.getNaziv(), proizvod.getOpis(),
+                        proizvod.getKategorija(), proizvod.getCena(), proizvod.getSlika(), proizvod.getTipProdaje()))
+                .collect(Collectors.toList());
+
+        return new ResponseEntity<>(proizvodDtos, HttpStatus.OK);
+    }
+
 
 
     //1.1

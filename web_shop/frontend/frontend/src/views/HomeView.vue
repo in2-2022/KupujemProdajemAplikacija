@@ -21,8 +21,10 @@
   <br> </br>
   <br> </br>
   <button v-on:click="mojiProizvodiNaProdaju">Moji Proizvodi Na Prodaju</button>
+
   <br> </br>
   <br> </br>
+  <button v-on:click="logout">Log out</button>
   <button v-on:click="pregledRecenzija">Moje Recenzije Date Kupcima</button>
   </div>
 
@@ -30,6 +32,16 @@
   <div v-if="korisnik && korisnik.uloga === 'KUPAC'" id="kupciFunkcije">
   <h1>Za Kupce</h1>
   </div>
+  <br> </br>
+  <br> </br>
+
+
+  <button v-on:click="mojiKupljeniProizvodi">Moji Kupljeni Proizvodi </button>
+  <br> </br>
+  <br> </br>
+
+  <button v-on:click="kupiProizvod"> Kupovina proizvoda </button>
+
 
   <div v-if="korisnik && korisnik.uloga === 'ADMINISTRATOR'" id="adminFunkcije">
   <h1>Za Administratore</h1>
@@ -79,6 +91,14 @@ export default {
 
     mojiProizvodiNaProdaju:function(){
       this.$router.push("/moji-proizvodi-na-prodaju");
+    },
+
+    mojiKupljeniProizvodi:function(){
+      this.$router.push("/moji-kupljeni-proizvodi");
+    },
+
+    kupiProizvod:function () {
+      this.$router.push("/kupi-proizvod");
     },
 
     logout:function(){
