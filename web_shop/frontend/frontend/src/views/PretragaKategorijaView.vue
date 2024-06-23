@@ -1,7 +1,7 @@
 <template>
     <div>
       <div id="ProizvodiK">
-        <label for="kategorija">Kategorija:</label>
+        <label for="kategorija"> Id kategorije:</label>
         <input v-model="kategorija" /><br />
        
         <button v-on:click="pretragaK()"> Pretraži </button>
@@ -73,7 +73,12 @@
       fetch(url, {
          credentials: "include",
         })
-        .then((response) => response.json())
+        .then (response => {
+          if (response.status === 400) {
+            throw new Error ('Neispravni podaci za unos.');
+          }
+        return response.json();
+      })
         .then((data) => {
           console.log("Success:", data);
           this.proizvodi = data;

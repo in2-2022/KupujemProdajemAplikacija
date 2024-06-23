@@ -1,16 +1,16 @@
 <template>
     <h1> Pretraga i filtriranje proizvoda </h1>
   
-    <button v-on:click="nazivOpis"> Pretraga po nazivu i opisu proizvoda </button>
-    <br> </br>
-    <br> </br>
     <button v-on:click="cena"> Filtriranje cena proizvoda </button>
+    <br> </br>
+    <br> </br>
+    <button v-on:click="kategorija"> Pretraga proizvoda po kategoriji </button>
     <br> </br>
     <br> </br>
     <button v-on:click="tipProdaje"> Pretraga proizvoda po tipu prodaje </button>
     <br> </br>
     <br> </br>
-    <button v-on:click="kategorija"> Pretraga proizvoda po kategoriji </button>
+    <button v-on:click="nazivOpis"> Pretraga po nazivu i opisu proizvoda </button>
   </template>
   
   <script>

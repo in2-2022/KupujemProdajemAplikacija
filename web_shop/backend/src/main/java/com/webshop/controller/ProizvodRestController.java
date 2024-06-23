@@ -22,6 +22,9 @@ import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
+import static com.webshop.model.Proizvod.TipProdaje.AUKCIJA;
+import static com.webshop.model.Proizvod.TipProdaje.FIKSNA_CENA;
+
 @RestController
 @CrossOrigin
 public class ProizvodRestController {
@@ -109,7 +112,7 @@ public class ProizvodRestController {
 
     //1.2 - cena od do
     @GetMapping(value = "/api/proizvodiC1C2/{cena1}/{cena2}", produces = MediaType.APPLICATION_JSON_VALUE)
-    public ResponseEntity<List<Proizvod>> getProizvodi(@PathVariable(name = "cena1") double cena1, @PathVariable(name = "cena2") double cena2){
+    public ResponseEntity<List<Proizvod>> getProizvodiC1C2(@PathVariable(name = "cena1") double cena1, @PathVariable(name = "cena2") double cena2){
         List<Proizvod> proizvodi = proizvodService.findByCenaBetween(cena1, cena2);
         if(proizvodi.isEmpty())
             return new ResponseEntity<>(HttpStatus.NOT_FOUND);
@@ -118,7 +121,15 @@ public class ProizvodRestController {
 
     //1.2 - po tipu prodaje
     @GetMapping(value = "/api/proizvodiTP/{tipProdaje}", produces = MediaType.APPLICATION_JSON_VALUE)
-    public ResponseEntity<List<Proizvod>> getProizvodi(@PathVariable(name = "tipProdaje") Proizvod.TipProdaje tipProdaje){
+    public ResponseEntity<List<Proizvod>> getProizvodiTP(@PathVariable(name = "tipProdaje") String tipProdajeStr){
+
+        Proizvod.TipProdaje tipProdaje;
+        try {
+            tipProdaje = Proizvod.TipProdaje.valueOf(tipProdajeStr.toUpperCase());
+        } catch (IllegalArgumentException e) {
+            return new ResponseEntity<>(HttpStatus.FORBIDDEN);
+        }
+
         List<Proizvod> proizvodi = proizvodService.findByTipProdaje(tipProdaje);
         if(proizvodi.isEmpty())
             return new ResponseEntity<>(HttpStatus.NOT_FOUND);
@@ -127,7 +138,7 @@ public class ProizvodRestController {
 
     //1.2 - po kategoriji
     @GetMapping(value = "/api/proizvodiK/{kategorija}", produces = MediaType.APPLICATION_JSON_VALUE)
-    public ResponseEntity<List<Proizvod>> getProizvodi(@PathVariable(name = "kategorija") Kategorija kategorija){
+    public ResponseEntity<List<Proizvod>> getProizvodiK(@PathVariable(name = "kategorija") Kategorija kategorija){
         List<Proizvod> proizvodi = proizvodService.findByKategorija(kategorija);
         if(proizvodi.isEmpty())
             return new ResponseEntity<>(HttpStatus.NOT_FOUND);

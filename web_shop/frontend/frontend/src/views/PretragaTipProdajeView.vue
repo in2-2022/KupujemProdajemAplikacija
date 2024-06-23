@@ -2,8 +2,10 @@
     <div>
       <div id="ProizvodiTipProdaje">
         <label for="tipProdaje">Tip prodaje:</label>
-        <input v-model="tipProdaje" /><br />
-       
+        <select v-model="tipProdaje">
+        <option value="AUKCIJA">AUKCIJA</option>
+        <option value="FIKSNA_CENA">FIKSNA_CENA</option>
+        </select>
         <button v-on:click="pretragaTP()"> Pretraži </button>
          <br> </br>
        <br> </br>
@@ -73,14 +75,19 @@
       fetch(url, {
          credentials: "include",
         })
-        .then((response) => response.json())
+        .then (response => {
+          if (response.status === 403) {
+            throw new Error ('Neispravni podaci za unos.');
+          }
+        return response.json();
+      })
         .then((data) => {
           console.log("Success:", data);
           this.proizvodi = data;
         })
         .catch((error) => {
           console.error("Error:", error);
-          alert("Nema dostupnih ovakvih proizvoda.")
+          alert("Neispravni podaci za unos.")
         });
     }
     },
