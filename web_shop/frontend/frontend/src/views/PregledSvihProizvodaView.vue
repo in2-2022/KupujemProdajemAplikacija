@@ -13,11 +13,13 @@
        <div class="container-proizvodi">
          <table id="proizvodi">
            <tr>
+          <!--<th> ID</th>-->
              <th>Naziv</th>
              <th>Opis</th>
              <th>About</th>
            </tr>
            <tr v-for="proizvod in proizvodi ":key="proizvod.id">
+            <!--<td> {{ proizvod.id }}</td>-->
              <td>{{ proizvod.naziv}}</td>
              <td>{{ proizvod.opis }}</td>
              <td>
@@ -44,7 +46,7 @@
      name: "PregledSvihProizvodaView",
      data: function () {
        return {
-         //proizvod: {},
+         proizvod: {},
          proizvodi:[],
        };
      },
@@ -62,13 +64,14 @@
    
      },
 
-     /*methods: {
-      seeMore(proizvod) {
-      // Handle the 'see more' button click here
-      // For example, you could navigate to a detailed view page
-      this.$router.push({ name: "ProizvodDetalji", params: { id: proizvod.id } });
+     methods: {
+        seeMore:function(proizvod){       //ovde se desi greska
+  
+          this.$router.push("/proizvodi/proizvodId?id=" + proizvod.id);
+       
     }
-  }*/
+  }
+  
 
    };
    
@@ -76,7 +79,7 @@
    
    
    <style>
-   #sverecenzijeKupca h1 {
+   #ProizvodiNaProdaju h1 {
      color: #aa5ced;
    }
    
@@ -84,12 +87,12 @@
      color: #aa5ced;
    }
    
-   .container-recenzije {
+   .container-proizvodi {
      display: flex;
      justify-content: center;
    }  
    
-   #recenzije th {
+   #proizvodi th {
      padding-top: 12px;
      padding-bottom: 12px;
      text-align: left;
@@ -97,8 +100,8 @@
      color: white;
    }
    
-   #recenzije td,
-   #recenzije th {
+   #proizvodi td,
+   #proizvodi th {
      border: 1px solid #ddd;
      padding: 8px;
    }
@@ -107,7 +110,7 @@
      background-color: #f2f2f2;
    }
    
-   #recenzije tr:hover {
+   #proizvodi tr:hover {
      background-color: #ddd;
    }
    

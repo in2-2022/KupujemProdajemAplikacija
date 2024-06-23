@@ -10,7 +10,7 @@ public class KategorijaDto {
 
     private long id;
     private String naziv;
-    private List<Proizvod> proizvodi;
+    //private List<Proizvod> proizvodi;
 
     public KategorijaDto() {}
 
@@ -18,12 +18,20 @@ public class KategorijaDto {
         this.naziv = kategorija.getNaziv();
     }
 
-
+    /*public List<Proizvod> getProizvodi() {
+        return proizvodi;
+    }*/
 
     public KategorijaDto(long id, String naziv) {
         this.id = id;
         this.naziv = naziv;
     }
+
+    /*public KategorijaDto(long id, String naziv, List<Proizvod> proizvodi) {
+        this.id = id;
+        this.naziv = naziv;
+        this.proizvodi = proizvodi;
+    }*/
 
     public void setId(long id) {
         this.id = id;

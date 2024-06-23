@@ -65,6 +65,7 @@ export default {
     profilKorisnika: function (korisnik) {
       console.log("Selected user:", korisnik);
       console.log("User role:", korisnik.uloga);
+      
       if(korisnik.uloga=='PRODAVAC'){
         console.log("Id:", korisnik.id);
         this.$router.push("/korisnici/prikaz-profila-prodavca/?id="+ korisnik.id);

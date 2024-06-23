@@ -36,6 +36,7 @@ public class ProizvodDto {
 
     public void setCena(double cena) {
         this.cena = cena;}
+
     public ProizvodDto(Proizvod proizvod) {
         this.naziv = proizvod.getNaziv();
         this.opis = proizvod.getOpis();
@@ -46,6 +47,19 @@ public class ProizvodDto {
         this.datum_objavljivanja=proizvod.getDatum_objavljivanja();
         this.prodat = proizvod.isProdat();
 
+    }
+
+
+
+
+    public ProizvodDto(Long id, String naziv, String opis, Kategorija kategorija, double cena, String slika, Proizvod.TipProdaje tipProdaje) {
+        this.id = id;
+        this.naziv = naziv;
+        this.opis = opis;
+        this.kategorija = kategorija;
+        this.cena = cena;
+        this.slika = slika;
+        this.tipProdaje = tipProdaje;
     }
 
     public ProizvodDto(String naziv, String opis, String slika, double cena, Kategorija kategorija, Proizvod.TipProdaje tipProdaje) {
@@ -68,7 +82,13 @@ public class ProizvodDto {
         this.prodat = prodat;
     }
 
+    public Long getId() {
+        return id;
+    }
 
+    public void setId(Long id) {
+        this.id = id;
+    }
 
     public String getNaziv() {
         return naziv;

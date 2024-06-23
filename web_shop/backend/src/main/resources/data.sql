@@ -26,10 +26,10 @@ INSERT INTO recenzija(ocena, komentar, datum_recenzije, korisnik_id, prodavac_id
 //INSERT INTO recenzija(ocena, komentar, datum_recenzije, korisnik_id, prodavac_id, kupac_id) VALUES(3, 'okej', '2022-08-3', 3, null, 5);
 INSERT INTO recenzija(ocena, komentar, datum_recenzije, korisnik_id, prodavac_id, kupac_id) VALUES(2, 'ne svidja mi se', '2023-07-3', 4, null, 2);
 
-INSERT INTO proizvod (naziv, opis,slika,kategorija_id, cena, tip_prodaje, datum_objavljivanja,prodavac_id,recenzija_kupac, recenzija_prodavac, prodat, kupac_id) VALUES ('sto', 'drveni', '',1, '10000', 'FIKSNA_CENA', '2023-01-11', 3, 1, 1, 1, 1);
-INSERT INTO proizvod (naziv, opis,slika,kategorija_id, cena, tip_prodaje, datum_objavljivanja,prodavac_id,recenzija_kupac, recenzija_prodavac, prodat, kupac_id) VALUES ('muzicka ploca', 'fleetwood mac', '', 3, '3000', 'FIKSNA_CENA', '2024-2-3', 4, 0,0,0, null);
+INSERT INTO proizvod (naziv, opis,slika,kategorija_id, cena, tip_prodaje, datum_objavljivanja,prodavac_id,recenzija_kupac, recenzija_prodavac, prodat, kupac_id) VALUES ('sto', 'drveni', 'table.png',1, '10000', 'FIKSNA_CENA', '2023-01-11', 3, 1, 1, 1, 1);
+INSERT INTO proizvod (naziv, opis,slika,kategorija_id, cena, tip_prodaje, datum_objavljivanja,prodavac_id,recenzija_kupac, recenzija_prodavac, prodat, kupac_id) VALUES ('muzicka ploca', 'fleetwood mac', 'stolica.png', 3, '3000', 'FIKSNA_CENA', '2024-2-3', 4, 0,0,0, null);
 INSERT INTO proizvod (naziv, opis,slika,kategorija_id, cena, tip_prodaje, datum_objavljivanja,prodavac_id,recenzija_kupac, recenzija_prodavac, prodat, kupac_id) VALUES ('stolica', 'kozna', '', 1, '17000', 'AUKCIJA', '2022-10-5', 3, 0,0,0, null);
-INSERT INTO proizvod (naziv, opis,slika,kategorija_id, cena, tip_prodaje, datum_objavljivanja,prodavac_id,recenzija_kupac, recenzija_prodavac, prodat, kupac_id) VALUES ('mikser', 'beli', '', 2, '1900', 'FIKSNA_CENA', '2023-10-5', 4, 1,1,1, 2);
+INSERT INTO proizvod (naziv, opis,slika,kategorija_id, cena, tip_prodaje, datum_objavljivanja,prodavac_id,recenzija_kupac, recenzija_prodavac, prodat, kupac_id) VALUES ('mikser', 'beli', 'mikser.png', 2, '1900', 'FIKSNA_CENA', '2023-10-5', 4, 1,1,1, 2);
 INSERT INTO proizvod (naziv, opis,slika,kategorija_id, cena, tip_prodaje, datum_objavljivanja,prodavac_id,recenzija_kupac, recenzija_prodavac, prodat, kupac_id) VALUES ('CD', 'RadioHead', '', 3, '2200', 'FIKSNA_CENA', '2024-03-03', 3, 0,0,1, 1);
 
 INSERT INTO ponuda(cena,kupac_id, proizvod_id) VALUES ('19500',5, 3);

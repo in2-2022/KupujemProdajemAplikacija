@@ -1,9 +1,11 @@
 package com.webshop.controller;
 
 
+import com.webshop.dto.KategorijaDto;
 import com.webshop.dto.ProizvodDto;
 import com.webshop.model.Kategorija;
 import com.webshop.model.Proizvod;
+import com.webshop.service.KategorijaService;
 import com.webshop.service.ProizvodService;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
@@ -26,6 +28,8 @@ public class ProizvodRestController {
 
     @Autowired
     private ProizvodService proizvodService;
+    @Autowired
+    private KategorijaService kategorijaService;
 
     //1.1 sa paginacijom
     @GetMapping("/api/proizvod/{pagenum}")
@@ -54,8 +58,9 @@ public class ProizvodRestController {
     public ResponseEntity<List<ProizvodDto>> getAllProizvodi() {
         List<Proizvod> proizvodi = proizvodService.findAll();
         List<ProizvodDto> proizvodDtos = proizvodi.stream()
-                .map(proizvod -> new ProizvodDto(proizvod.getNaziv(), proizvod.getOpis(), proizvod.getSlika(), proizvod.getCena(),
-                        proizvod.getKategorija(), proizvod.getTipProdaje()))
+                .map(proizvod -> new ProizvodDto(proizvod.getId(), proizvod.getNaziv(), proizvod.getOpis(),proizvod.getKategorija(),
+                        proizvod.getCena(), proizvod.getSlika(),
+                         proizvod.getTipProdaje()))
                 .collect(Collectors.toList());
 
         return new ResponseEntity<>(proizvodDtos, HttpStatus.OK);
@@ -64,23 +69,34 @@ public class ProizvodRestController {
 
 
     //1.1
-    @GetMapping(value= "/api/proizvodID/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
-    public ResponseEntity<ProizvodDto> getProizvod(@PathVariable Long id)
+    @GetMapping(value= "/api/proizvodId/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<ProizvodDto> getProizvod(@PathVariable(name = "id") Long id)
     {
 
         Optional<Proizvod> optProizvod = this.proizvodService.findById(id);
-        Proizvod proizvod = optProizvod.get();
+        if (optProizvod.isPresent()) {
+            Proizvod proizvod = optProizvod.get();
 
-        ProizvodDto proizvodDto = new ProizvodDto(proizvod.getNaziv(), proizvod.getOpis(), proizvod.getSlika(), proizvod.getCena(),
-                proizvod.getKategorija(), proizvod.getTipProdaje());
-
-        if(proizvodDto==null)  {
+            ProizvodDto proizvodDto = new ProizvodDto(proizvod.getId(), proizvod.getNaziv(), proizvod.getOpis(), proizvod.getKategorija(), proizvod.getCena(),
+                    proizvod.getSlika(), proizvod.getTipProdaje());
+            return new ResponseEntity<>(proizvodDto, HttpStatus.OK);
+        }
+        else  {
             return new ResponseEntity<>(HttpStatus.NOT_FOUND);
         }
-
-        return new ResponseEntity<>(proizvodDto, HttpStatus.OK);
     }
 
+    /*@GetMapping(value = "/proizvodiNO", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<List<Proizvod>> getProizvodiByNazivAndOpis(
+            @RequestParam(name = "naziv") String naziv,
+            @RequestParam(name = "opis") String opis) {
+
+        List<Proizvod> proizvodi = proizvodService.findByNazivAndOpis(naziv, opis);
+        if(proizvodi.isEmpty()) {
+            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+        }
+        return new ResponseEntity<>(proizvodi, HttpStatus.OK);
+    }*/
 
     //1.2 - naziv i opis
     @GetMapping(value = "/api/proizvodiNO/{naziv}/{opis}", produces = MediaType.APPLICATION_JSON_VALUE)
@@ -116,6 +132,16 @@ public class ProizvodRestController {
         if(proizvodi.isEmpty())
             return new ResponseEntity<>(HttpStatus.NOT_FOUND);
         return new ResponseEntity<>(proizvodi, HttpStatus.OK);
+    }
+
+    @GetMapping(value= "/api/kategorije", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<List<KategorijaDto>> getAllKategorije() {
+        List<Kategorija> kategorije = kategorijaService.findAll();
+        List<KategorijaDto> kategorijaDtos = kategorije.stream()
+                .map(kategorija -> new KategorijaDto(kategorija.getId(), kategorija.getNaziv()))
+                .collect(Collectors.toList());
+
+        return new ResponseEntity<>(kategorijaDtos, HttpStatus.OK);
     }
 
     //1.3

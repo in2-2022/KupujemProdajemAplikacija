@@ -1,5 +1,7 @@
 package com.webshop.service;
 
+import com.webshop.dto.KategorijaDto;
+import com.webshop.dto.ProizvodDto;
 import com.webshop.model.Kategorija;
 import com.webshop.model.Korisnik;
 import com.webshop.repository.KategorijaRepository;
@@ -25,4 +27,6 @@ public class KategorijaService {
     {
         return this.kategorijaRepository.findByNaziv(naziv);
     }
+
+
 }

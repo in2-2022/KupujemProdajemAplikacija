@@ -11,11 +11,17 @@ import ProdavacProizvodiNaProdajuView from '../views/ProdavacProizvodiNaProdajuV
 import KupacRecenzijeOdKorisnikaView from '../views/KupacRecenzijeOdKorisnikaView.vue'
 import ProdavacRecenzijeOdKorisnikaView from '../views/ProdavacRecenzijeOdKorisnikaView.vue'
 
-//import PregledProizvodaView from '../views/PregledProizvodaView.vue'
 import RegistracijaView from '../views/RegistracijaView.vue'
 import PocetnaStranicaView from '../views/PocetnaStranicaView.vue'
 import PregledSvihProizvodaView from '../views/PregledSvihProizvodaView.vue'
-
+import ProizvodIDView from '../views/ProizvodIDView.vue'
+import PretragaFiltriranjeView from '../views/PretragaFiltriranjeView.vue'
+import PretragaNazivOpisView from '../views/PretragaNazivOpisView.vue'
+import PretragaCenaView from '../views/PretragaCenaView.vue'
+import PretragaTipProdajeView from '../views/PretragaTipProdajeView.vue'
+import PretragaKategorijaView from '../views/PretragaKategorijaView.vue'
+import PretragaSvihKategorijaView from '../views/PretragaSvihKategorijaView.vue'
+import ProizvodiPoKategorijamaView from '../views/ProizvodiPoKategorijamaView.vue'
 
 const routes = [
   {
@@ -42,6 +48,46 @@ const routes = [
     path: '/pregled-svih-proizvoda',
     name: 'pregled-svih-proizvoda',
     component: PregledSvihProizvodaView
+  },
+  {
+    path: '/pretraga-filtriranje',
+    name: 'pretraga-filtriranje',
+    component: PretragaFiltriranjeView
+  },
+  {
+    path: '/pretraga-naziv-opis',
+    name: 'pretraga-naziv-opis',
+    component: PretragaNazivOpisView
+  }, 
+  {
+    path: '/pretraga-cena',
+    name: 'pretraga-cena',
+    component: PretragaCenaView
+  }, 
+  {
+    path: '/pretraga-tipProdaje',
+    name: 'pretraga-tipProdaje',
+    component: PretragaTipProdajeView
+  }, 
+  {
+    path: '/pretraga-kategorija',
+    name: 'pretraga-kategorija',
+    component: PretragaKategorijaView
+  }, 
+  {
+    path: '/pretraga-svih-kategorija',
+    name: 'pretraga-svih-kategorija',
+    component: PretragaSvihKategorijaView
+  },
+  {
+    path: '/kategorija',
+    name: 'kategorija',
+    component: ProizvodiPoKategorijamaView
+  },
+  {
+    path: '/proizvodi/proizvodId',
+    name: 'proizvodId',
+    component: ProizvodIDView
   },
   {
     path: '/korisnici',
@@ -95,12 +141,7 @@ const routes = [
     name: 'dodajProizvod',
     component: DodavanjeProdajeView
   }
-  /*{
-    path: '/pregled-proizvoda',
-    name: 'PregledProizvoda',
-    component: PregledProizvodaView
 
-  }*/
 
 
 ]
