@@ -4,7 +4,7 @@
        <h1>Kategorije</h1>
        <br> </br>
        <br> </br>
-       <img alt="Shop" src="../assets/category.png"  width="500" 
+       <img alt="Shop" src="../assets/category1.png"  width="500" 
         height="300" />
          <br> </br>
        <br> </br>

@@ -2,7 +2,16 @@
 <template>
   <div id="home">
   <h1>Home page</h1>
-  <br> </br>
+      <br> </br>
+     <br> </br>
+      <br> </br>
+
+      <img alt="Slika" src="../assets/onlineshop.png"  width="400" 
+      height="300" />
+      <br> </br>
+      <br> </br>
+      <br> </br>
+      <br> </br>
   <a type="button" href="/" class="btn"> Welcome page</a>
   <br> </br>
   <br> </br>
@@ -101,18 +110,25 @@ export default {
 };
 </script>
 
-<style>
+
+<style >
+body {
+  background-color: #c7adcc; 
+  margin: 0;
+  font-family: Arial, sans-serif;
+}
+
+#home {
+  text-align: center;
+  padding: 20px;
+}
+
 #home h1 {
   color: #5c1054;
 }
-#prodavciFunkcije h1 {
-  color: #851179;
-}
 
-#kupciFunkcije h1 {
-  color: #851179;
-}
-
+#prodavciFunkcije h1,
+#kupciFunkcije h1,
 #adminFunkcije h1 {
   color: #851179;
 }

@@ -24,6 +24,7 @@
           <th>Azuriraj</th>
           <th>Oceni kupca</th>
           <th>Recenzija kupca</th>
+          <th>Prijavi kupca</th>
 
         </tr>
         <tr v-for="proizvod in proizvodi" :key="proizvod.id">
@@ -46,8 +47,13 @@
           <td v-if="proizvod.prodat === true">
             <button v-on:click="dodajOcenuKupcu(proizvod)">Oceni kupca </button>
           </td>
+          <td v-else></td>
           <td v-if="proizvod.prodat === true">
             <button v-on:click="pregledRecenzijaKupca(proizvod)">Recenzija kupca </button>
+          </td>
+          <td v-else></td>
+          <td v-if="proizvod.prodat === true">
+            <button v-on:click="prijaviKupca(proizvod)">Prijavi kupca </button>
           </td>
           <td v-else></td>
         </tr>
@@ -217,6 +223,10 @@ export default {
 
     pregledRecenzijaKupca(proizvod){
       this.$router.push("/recenzija-kupca/proizvod/" +proizvod.id  +"/kupac/" + proizvod.kupac.id);
+    },
+
+    prijaviKupca(proizvod){
+      this.$router.push("/podnesi-prijavu/kupac/" + proizvod.kupac.korisnickoIme);
     }
 
   }, 
