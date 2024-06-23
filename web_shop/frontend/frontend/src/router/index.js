@@ -10,6 +10,7 @@ import KupljeniProizvodiView from '../views/KupljeniProizvodiView.vue'
 import ProdavacProizvodiNaProdajuView from '../views/ProdavacProizvodiNaProdajuView.vue'
 import KupacRecenzijeOdKorisnikaView from '../views/KupacRecenzijeOdKorisnikaView.vue'
 import ProdavacRecenzijeOdKorisnikaView from '../views/ProdavacRecenzijeOdKorisnikaView.vue'
+import MojiProizvodiNaProdajuView from '../views/MojiProizvodiNaProdajuView.vue'
 
 import RegistracijaView from '../views/RegistracijaView.vue'
 import PocetnaStranicaView from '../views/PocetnaStranicaView.vue'
@@ -25,12 +26,12 @@ import ProizvodiPoKategorijamaView from '../views/ProizvodiPoKategorijamaView.vu
 
 const routes = [
   {
-    path: '/',           
+    path: '/',
     name: 'pocetna-stranica',
     component: PocetnaStranicaView
   },
   {
-    path: '/home',           
+    path: '/home',
     name: 'home',
     component: HomeView
   },
@@ -58,22 +59,22 @@ const routes = [
     path: '/pretraga-naziv-opis',
     name: 'pretraga-naziv-opis',
     component: PretragaNazivOpisView
-  }, 
+  },
   {
     path: '/pretraga-cena',
     name: 'pretraga-cena',
     component: PretragaCenaView
-  }, 
+  },
   {
     path: '/pretraga-tipProdaje',
     name: 'pretraga-tipProdaje',
     component: PretragaTipProdajeView
-  }, 
+  },
   {
     path: '/pretraga-kategorija',
     name: 'pretraga-kategorija',
     component: PretragaKategorijaView
-  }, 
+  },
   {
     path: '/pretraga-svih-kategorija',
     name: 'pretraga-svih-kategorija',
@@ -140,6 +141,12 @@ const routes = [
     path: '/dodavanje-proizvoda',
     name: 'dodajProizvod',
     component: DodavanjeProdajeView
+  } ,
+
+  {
+    path: '/moji-proizvodi-na-prodaju',
+    name: 'moji-proizvodi-na-prodaju',
+    component: MojiProizvodiNaProdajuView
   }
 
 

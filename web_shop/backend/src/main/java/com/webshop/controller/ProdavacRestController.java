@@ -44,7 +44,56 @@ public class ProdavacRestController {
     @Autowired
     private EmailService emailService;
 
+    @GetMapping(value = "/api/moji-proizvodi-na-prodaju")
+    public ResponseEntity<List<ProizvodDto>> mojiProizvodiNaProdaju(HttpSession session){
 
+        Korisnik prijavljeni = (Korisnik) session.getAttribute("korisnik");
+
+        if(prijavljeni == null || prijavljeni.getUloga()== Korisnik.Uloga.KUPAC  || prijavljeni.getUloga()== Korisnik.Uloga.ADMINISTRATOR){
+            return new ResponseEntity<>(HttpStatus.FORBIDDEN);
+        }
+        Prodavac prijavljeniKorisnik=(Prodavac) prijavljeni;
+
+        List<Proizvod> proizvodi=proizvodService.findAll();  //svi proizvodi
+        List<ProizvodDto>proizvodDtos=new ArrayList<>();
+
+        if(prijavljeniKorisnik == null || prijavljeniKorisnik.getUloga()== Korisnik.Uloga.KUPAC  || prijavljeniKorisnik.getUloga()== Korisnik.Uloga.ADMINISTRATOR){
+            return new ResponseEntity<>(HttpStatus.FORBIDDEN);
+        }
+
+        for(Proizvod proizvod:proizvodi) {
+            if(Objects.equals(proizvod.getProdavac().getId(), prijavljeniKorisnik.getId())){
+                /*ProizvodDto proizvodDto=new ProizvodDto(proizvod.getNaziv(),proizvod.getOpis(), proizvod.getSlika(), proizvod.getCena(),
+                        proizvod.getKategorija().getNaziv(), proizvod.getTipProdaje(), proizvod.getDatum_objavljivanja(), proizvod.isProdat(),proizvod.getKupac().getKorisnickoIme()); */
+                ProizvodDto proizvodDto=new ProizvodDto();
+                proizvodDto.setId(proizvod.getId());
+                proizvodDto.setNaziv(proizvod.getNaziv());
+                proizvodDto.setOpis(proizvod.getOpis());
+                proizvodDto.setSlika(proizvod.getSlika());
+                proizvodDto.setCena(proizvod.getCena());
+                proizvodDto.setKategorija(proizvod.getKategorija());
+                //proizvodDto.setKategorijaNaziv(proizvod.getKategorija().getNaziv());
+                proizvodDto.setTipProdaje(proizvod.getTipProdaje());
+                proizvodDto.setDatum_objavljivanja(proizvod.getDatum_objavljivanja());
+                proizvodDto.setProdat(proizvod.isProdat());
+                if(proizvod.getKupac() != null) {
+                    proizvodDto.setKupacKorisnickoIme(proizvod.getKupac().getKorisnickoIme());
+                }else{
+                    proizvodDto.setKupacKorisnickoIme("");
+                }
+
+
+                proizvodDtos.add(proizvodDto);
+
+            }
+        }
+
+        if(proizvodDtos.isEmpty()){
+            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+        }
+
+        return new ResponseEntity<>(proizvodDtos, HttpStatus.OK);
+    }
 
 
     //3.3
@@ -97,6 +146,10 @@ public class ProdavacRestController {
         Prodavac prijavljeniKorisnik = (Prodavac) httpSession.getAttribute("korisnik");
         Proizvod proizvod=proizvodService.getById(proizvodId);
 
+        if(prijavljeniKorisnik==null){
+            return new ResponseEntity<>(HttpStatus.FORBIDDEN);
+        }
+
         if (!prijavljeniKorisnik.getUloga().equals(Korisnik.Uloga.PRODAVAC)) {
             return new ResponseEntity<>("Prijavljeni korisnik nije prodavac",HttpStatus.UNAUTHORIZED);
         }
@@ -134,7 +187,7 @@ public class ProdavacRestController {
 
 
         }
-        return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+        return new ResponseEntity<>(HttpStatus.NOT_ACCEPTABLE);
 
     }
 
@@ -151,26 +204,30 @@ public class ProdavacRestController {
             return new ResponseEntity<>(HttpStatus.NOT_FOUND);
         }
 
-        if(proizvod.getTipProdaje()== Proizvod.TipProdaje.AUKCIJA  && proizvod.getPonude().isEmpty()) {
-            proizvod.setCena(proizvodDto.getCena());
-            proizvod.setOpis(proizvodDto.getOpis());
-            proizvod.setSlika(proizvodDto.getSlika());
-            proizvod.setNaziv(proizvodDto.getNaziv());
-            proizvod.setKategorija(proizvodDto.getKategorija());
-            proizvod.setTip_prodaje(proizvodDto.getTipProdaje());
-            proizvod.setDatum_objavljivanja(proizvodDto.getDatum_objavljivanja());
-            proizvod.setProdat(proizvodDto.isProdat());
+        if(proizvod.getTipProdaje()== Proizvod.TipProdaje.AUKCIJA  ) {  //&& proizvod.getPonude().isEmpty()
+            if(proizvod.getPonude().isEmpty()) {
+                proizvod.setNaziv(proizvodDto.getNaziv());
+                proizvod.setOpis(proizvodDto.getOpis());
+                proizvod.setSlika(proizvodDto.getSlika());
+                proizvod.setCena(proizvodDto.getCena());
+                proizvod.setKategorija(proizvodDto.getKategorija());
+                proizvod.setTip_prodaje(proizvodDto.getTipProdaje());
+                proizvod.setDatum_objavljivanja(proizvodDto.getDatum_objavljivanja());
+                proizvod.setProdat(proizvodDto.isProdat());
 
-            proizvodService.save(proizvod);
+                proizvodService.save(proizvod);
 
-            proizvodDto=new ProizvodDto(proizvod);
-            return new ResponseEntity<>(proizvodDto, HttpStatus.OK);
+                proizvodDto = new ProizvodDto(proizvod);
+                return new ResponseEntity<>(proizvodDto, HttpStatus.OK);
+            }else if(!proizvod.getPonude().isEmpty()){
+                return new ResponseEntity<>(proizvodDto, HttpStatus.NOT_ACCEPTABLE);
+            }
            // if(proizvod.getTipProdaje()==Proizvod.TipProdaje.FIKSNA_CENA && proizvod.getPonude().isEmpty())
         }else  if(proizvod.getTipProdaje()==Proizvod.TipProdaje.FIKSNA_CENA){
-            proizvod.setCena(proizvodDto.getCena());
+            proizvod.setNaziv(proizvodDto.getNaziv());
             proizvod.setOpis(proizvodDto.getOpis());
             proizvod.setSlika(proizvodDto.getSlika());
-            proizvod.setNaziv(proizvodDto.getNaziv());
+            proizvod.setCena(proizvodDto.getCena());
             proizvod.setKategorija(proizvodDto.getKategorija());
             proizvod.setTip_prodaje(proizvodDto.getTipProdaje());
             proizvod.setDatum_objavljivanja(proizvodDto.getDatum_objavljivanja());
