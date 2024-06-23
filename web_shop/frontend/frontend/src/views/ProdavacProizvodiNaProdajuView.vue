@@ -4,7 +4,7 @@
     <h1>Proizvodi na prodaju</h1>
     <br> </br>
     <br> </br>
-    <img alt="User" src="../assets/selling.png"  width="600" 
+    <img alt="User" src="../assets/selling1.png"  width="600" 
      height="300" />
       <br> </br>
     <br> </br>

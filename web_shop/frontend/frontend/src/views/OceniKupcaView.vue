@@ -37,7 +37,9 @@ export default {
         .then((res) => {
           console.log(res);
          // this.recenzija = res.data;
+          alert("Uspesno ste ocenili ovog kupca");
           this.$router.push("/moji-proizvodi-na-prodaju");
+          window.location.reload();
         })
         .catch((err) => {
           console.log(err);

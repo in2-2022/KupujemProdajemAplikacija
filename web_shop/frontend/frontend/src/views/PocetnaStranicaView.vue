@@ -1,7 +1,8 @@
 <template>
     <h1>Welcome</h1>
-    <img alt="User" src="../assets/shopping-cart.png"  width="350" 
-     height="300" />
+    <div class="image-container">
+      <img alt="User" src="../assets/shopping-cart1.png" width="350" height="300" />
+    </div>
      <br> </br>
   
     <button v-on:click="login"> Login </button>
@@ -90,3 +91,16 @@
   },
   };
   </script>
+
+  <style >
+
+.image-container {
+  display: inline-block;
+  background-color: #c7adcc;
+  padding: 20px;
+}
+
+button {
+  margin-top: 10px;
+}
+</style>

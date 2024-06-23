@@ -496,11 +496,18 @@ public class ProdavacRestController {
         proizvodi_prodavca = prijavljeniKorisnik.getProizvodi();
         boolean prodatKupcu = false;
 
-        for(Proizvod proizvod : proizvodi_prodavca) {
+       /* for(Proizvod proizvod : proizvodi_prodavca) {
             if(proizvod.getKupac().getId() == kupac.getId()){
                 prodatKupcu = true;
                 break;
 
+            }
+        }  */
+
+        for (Proizvod proizvod : proizvodi_prodavca) {
+            if (proizvod.getKupac() != null && proizvod.getKupac().getId() == kupac.getId()) {
+                prodatKupcu = true;
+                break;
             }
         }
 
