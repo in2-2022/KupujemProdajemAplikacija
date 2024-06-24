@@ -31,8 +31,7 @@
               <p v-else>No image available</p>
             </td>
             <td>{{ proizvod.tipProdaje }}</td>
-             <td>
-          </td>
+        
           </tr>
      
    
