@@ -18,7 +18,17 @@ public class RecenzijaDto {
     @JsonIgnore
     private Korisnik korisnik;
 
-   // @JsonIgnore
+    private  Long id;
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    // @JsonIgnore
     private Long korisnik_koji_je_dao_recenzijuId;
    // @JsonIgnore
     private Long korisnik_kome_je_data_recenzijaId;
@@ -55,6 +65,15 @@ public class RecenzijaDto {
     }
 
     public RecenzijaDto(double ocena, String komentar, LocalDate datum_recenzije, Long korisnik_koji_je_dao_recenzijuId, Long korisnik_kome_je_data_recenzijaId) {
+        this.ocena = ocena;
+        this.komentar = komentar;
+        this.datum_recenzije = datum_recenzije;
+        this.korisnik_koji_je_dao_recenzijuId = korisnik_koji_je_dao_recenzijuId;
+        this.korisnik_kome_je_data_recenzijaId = korisnik_kome_je_data_recenzijaId;
+    }
+
+    public RecenzijaDto(Long id, double ocena, String komentar, LocalDate datum_recenzije, Long korisnik_koji_je_dao_recenzijuId, Long korisnik_kome_je_data_recenzijaId) {
+        this.id = id;
         this.ocena = ocena;
         this.komentar = komentar;
         this.datum_recenzije = datum_recenzije;

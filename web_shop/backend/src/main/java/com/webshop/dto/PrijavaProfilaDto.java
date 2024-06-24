@@ -17,6 +17,16 @@ public class PrijavaProfilaDto {
     private Long prijavljeniKorisnikId;
     private PrijavaProfila.Status status_prijave;
 
+    private Long id;
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
     public PrijavaProfilaDto() {}
 
     public String getRazlog_prijave() {
@@ -48,6 +58,15 @@ public class PrijavaProfilaDto {
     }   */
 
     public PrijavaProfilaDto(String razlog_prijave, LocalDate datum_podnosenja_prijave, Long korisnik_koji_je_podneoId, Long prijavljeniKorisnikId, PrijavaProfila.Status status_prijave) {
+        this.razlog_prijave = razlog_prijave;
+        this.datum_podnosenja_prijave = datum_podnosenja_prijave;
+        this.korisnik_koji_je_podneoId = korisnik_koji_je_podneoId;
+        this.prijavljeniKorisnikId = prijavljeniKorisnikId;
+        this.status_prijave = status_prijave;
+    }
+
+    public PrijavaProfilaDto(Long id, String razlog_prijave, LocalDate datum_podnosenja_prijave, Long korisnik_koji_je_podneoId, Long prijavljeniKorisnikId, PrijavaProfila.Status status_prijave) {
+        this.id = id;
         this.razlog_prijave = razlog_prijave;
         this.datum_podnosenja_prijave = datum_podnosenja_prijave;
         this.korisnik_koji_je_podneoId = korisnik_koji_je_podneoId;

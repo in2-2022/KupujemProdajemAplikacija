@@ -107,7 +107,7 @@ public class PrijavaProfilaService {
 
     }
 
-    public void odbijPrijavu(Long id, Korisnik prijavljeniKorisnik){
+  /*  public void odbijPrijavu(Long id, Korisnik prijavljeniKorisnik){
 
         PrijavaProfila prijavaProfila=prijavaProfilaRepository.findById(id).get();
         Korisnik prijavljeni_korisnik=prijavaProfila.getPrijavljeni_korisnik();
@@ -123,6 +123,21 @@ public class PrijavaProfilaService {
        // emailRestController.odbijenaPodnosilacPrijave(email, razlog);
         emailService.odbijPrijavuPodnosilac(email);
 
+
+    }  */
+
+    public void odbijPrijavu(Long id, String razlogOdbijanja, Korisnik prijavljeniKorisnik) {
+        PrijavaProfila prijavaProfila=prijavaProfilaRepository.findById(id).get();
+        Korisnik prijavljeni_korisnik=prijavaProfila.getPrijavljeni_korisnik();
+        Korisnik korisnik_koji_je_podneo=prijavaProfila.getKorisnik_koji_podnosi_prijavu();
+
+        prijavaProfila.setStatus(PrijavaProfila.Status.ODBIJENA);
+        String email=korisnik_koji_je_podneo.getMail();
+        prijavaProfilaRepository.save(prijavaProfila);
+
+        String subject = "Obaveštenje o prijavi";
+        String message = "Poštovani, vaša prijava je odbijena. Razlog odbijanja: " + razlogOdbijanja;
+        emailService.sendEmail(email, subject, message);
 
     }
 

@@ -26,7 +26,7 @@
 
   <div v-if="korisnik && korisnik.uloga === 'PRODAVAC'" id="prodavciFunkcije">
   <h1>Za Prodavce</h1>
-  <button v-on:click="dodajProizvod">Postavi prodaju</button>
+  <button v-on:click="dodajProizvod">Postavi Prodaju</button>
   <br> </br>
   <br> </br>
   <button v-on:click="mojiProizvodiNaProdaju">Moji Proizvodi Na Prodaju</button>
@@ -42,17 +42,17 @@
    <button v-on:click="mojiKupljeniProizvodi">Moji Kupljeni Proizvodi </button>
   <br> </br>
   <br> </br>
-    <button v-on:click="kupiProizvod"> Kupovina proizvoda </button>
+    <button v-on:click="kupiProizvod"> Kupovina Proizvoda </button>
   </div>
   <br> </br>
   <br> </br>
 
-
-
-
-
   <div v-if="korisnik && korisnik.uloga === 'ADMINISTRATOR'" id="adminFunkcije">
   <h1>Za Administratore</h1>
+  <button v-on:click="getRecenzije">Sve Recenzije </button>
+  <br> </br>
+  <br> </br>
+  <button v-on:click="getPrijavaProfila">Sve Prijave Profila </button>
   </div>
 
 </template>
@@ -124,6 +124,14 @@ export default {
 
     pregledRecenzija:function(){
       this.$router.push("/prodavac-pregled-mojih-recenzija");
+    },
+
+    getRecenzije:function(){
+      this.$router.push("/recenzije/sve-recenzije");
+    },
+
+    getPrijavaProfila:function(){
+      this.$router.push("/prijave/sve-prijave");
     }
 },
 };

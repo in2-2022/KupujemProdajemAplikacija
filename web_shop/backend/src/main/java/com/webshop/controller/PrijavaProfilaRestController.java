@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping(value = "/api/prijave")
@@ -33,7 +34,7 @@ public class PrijavaProfilaRestController {
             List<PrijavaProfilaDto> prijavaProfilaDtos=new ArrayList<>();
 
             for(PrijavaProfila prijavaProfila:prijave){
-                    PrijavaProfilaDto prijavaProfilaDto=new PrijavaProfilaDto(prijavaProfila.getRazlog_prijave(), prijavaProfila.getDatum_podnosenja_prijave(),
+                    PrijavaProfilaDto prijavaProfilaDto=new PrijavaProfilaDto(prijavaProfila.getId(), prijavaProfila.getRazlog_prijave(), prijavaProfila.getDatum_podnosenja_prijave(),
                             prijavaProfila.getKorisnik_koji_podnosi_prijavu().getId(), prijavaProfila.getPrijavljeni_korisnik().getId(), prijavaProfila.getStatus());
 
 
@@ -60,11 +61,12 @@ public class PrijavaProfilaRestController {
             } catch (Exception e) {
                 return new ResponseEntity<>("Prijava nije prihvacena", HttpStatus.BAD_REQUEST);
             }
+
         }
         return new ResponseEntity<>("Prijavljeni korisnik nije admin", HttpStatus.UNAUTHORIZED);
     }
 
-    @PutMapping("/odbij-prijavu/{id}")
+   /* @PutMapping("/odbij-prijavu/{id}")
     public  ResponseEntity<?> odbijPrijavu(@PathVariable("id") Long id, HttpSession httpSession) {
 
         Korisnik prijavljeniKorisnik = (Korisnik) httpSession.getAttribute("korisnik");
@@ -72,6 +74,22 @@ public class PrijavaProfilaRestController {
         if(prijavljeniKorisnik!=null && prijavljeniKorisnik.getUloga()==Korisnik.Uloga.ADMINISTRATOR){
             try {
                 prijavaProfilaService.odbijPrijavu(id, prijavljeniKorisnik);
+                return ResponseEntity.ok().body("Prijava odbijena");
+            } catch (Exception e) {
+                return new ResponseEntity<>("Prijava nije odbijena", HttpStatus.BAD_REQUEST);
+            }
+        }
+        return new ResponseEntity<>("Prijavljeni korisnik nije admin", HttpStatus.UNAUTHORIZED);
+    }  */
+
+    @PutMapping("/odbij-prijavu/{id}")
+    public ResponseEntity<?> odbijPrijavu(@PathVariable("id") Long id, @RequestBody Map<String, String> requestBody, HttpSession httpSession) {
+        Korisnik prijavljeniKorisnik = (Korisnik) httpSession.getAttribute("korisnik");
+
+        if (prijavljeniKorisnik != null && prijavljeniKorisnik.getUloga() == Korisnik.Uloga.ADMINISTRATOR) {
+            try {
+                String razlogOdbijanja = requestBody.get("razlog");
+                prijavaProfilaService.odbijPrijavu(id, razlogOdbijanja, prijavljeniKorisnik);
                 return ResponseEntity.ok().body("Prijava odbijena");
             } catch (Exception e) {
                 return new ResponseEntity<>("Prijava nije odbijena", HttpStatus.BAD_REQUEST);

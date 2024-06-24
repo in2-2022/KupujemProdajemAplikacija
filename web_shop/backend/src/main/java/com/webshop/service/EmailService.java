@@ -45,10 +45,16 @@ public class EmailService {
         sendEmail(email, subject, message);
     }
 
-    public void odbijPrijavuPodnosilac(String email){
+   /* public void odbijPrijavuPodnosilac(String email){
         String subject = "Prijava naloga";
         String message = "Poštovani, prijava koju ste podneli je odbijena. " ;
        sendEmail(email, subject, message);
+    }  */
+
+    public void odbijPrijavuPodnosilac(String email, String razlogOdbijanja) {
+        String subject = "Obaveštenje o prijavi";
+        String message = "Poštovani, vaša prijava je odbijena. Razlog odbijanja: " + razlogOdbijanja;
+        sendEmail(email, subject, message);
     }
 
     public void aukcijaJeZavrsenaKupci(String email, Long proizvodId, Long KupacId){
