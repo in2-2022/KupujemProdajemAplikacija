@@ -33,23 +33,22 @@
 
   <br> </br>
   <br> </br>
-  <button v-on:click="logout">Log out</button>
   <button v-on:click="pregledRecenzija">Moje Recenzije Date Kupcima</button>
   </div>
 
 
   <div v-if="korisnik && korisnik.uloga === 'KUPAC'" id="kupciFunkcije">
   <h1>Za Kupce</h1>
+   <button v-on:click="mojiKupljeniProizvodi">Moji Kupljeni Proizvodi </button>
+  <br> </br>
+  <br> </br>
+    <button v-on:click="kupiProizvod"> Kupovina proizvoda </button>
   </div>
   <br> </br>
   <br> </br>
 
 
-  <button v-on:click="mojiKupljeniProizvodi">Moji Kupljeni Proizvodi </button>
-  <br> </br>
-  <br> </br>
 
-  <button v-on:click="kupiProizvod"> Kupovina proizvoda </button>
 
 
   <div v-if="korisnik && korisnik.uloga === 'ADMINISTRATOR'" id="adminFunkcije">
@@ -133,7 +132,7 @@ export default {
 
 <style >
 body {
-  background-color: #c7adcc; 
+  background-color: #e7cfff; 
   margin: 0;
   font-family: Arial, sans-serif;
 }
