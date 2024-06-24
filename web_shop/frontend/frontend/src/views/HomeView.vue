@@ -1,7 +1,7 @@
 
 <template>
   <div id="home">
-  <h1>Home page</h1>
+  <h1>HOME PAGE</h1>
       <br> </br>
      <br> </br>
       <br> </br>
@@ -12,47 +12,48 @@
       <br> </br>
       <br> </br>
       <br> </br>
-  <a type="button" href="/" class="btn"> Welcome page</a>
+  <a type="button" href="/" class="btnn"> Welcome page</a>
+  <br> </br>
   <br> </br>
   <br> </br>
   <a type="button" href="/korisnici" class="btn">Korisnici</a>
   <br> </br>
   <br> </br>
-  <button v-on:click="azuriranjeProfila()">Azuriraj svoj profil</button>
+  <button v-on:click="azuriranjeProfila()" class="btn">Azuriraj svoj profil</button>
   <br> </br>
   <br> </br>
-  <button v-on:click="logout">Log out</button>
+  <button v-on:click="logout" class="btn">Log out</button>
   </div>
 
   <div v-if="korisnik && korisnik.uloga === 'PRODAVAC'" id="prodavciFunkcije">
   <h1>Za Prodavce</h1>
-  <button v-on:click="dodajProizvod">Postavi Prodaju</button>
+  <button v-on:click="dodajProizvod" class="btn">Postavi Prodaju</button>
   <br> </br>
   <br> </br>
-  <button v-on:click="mojiProizvodiNaProdaju">Moji Proizvodi Na Prodaju</button>
+  <button v-on:click="mojiProizvodiNaProdaju" class="btn">Moji Proizvodi Na Prodaju</button>
 
   <br> </br>
   <br> </br>
-  <button v-on:click="pregledRecenzija">Moje Recenzije Date Kupcima</button>
+  <button v-on:click="pregledRecenzija" class="btn">Moje Recenzije Date Kupcima</button>
   </div>
 
 
   <div v-if="korisnik && korisnik.uloga === 'KUPAC'" id="kupciFunkcije">
   <h1>Za Kupce</h1>
-   <button v-on:click="mojiKupljeniProizvodi">Moji Kupljeni Proizvodi </button>
+   <button v-on:click="mojiKupljeniProizvodi" class="btn">Moji Kupljeni Proizvodi </button>
   <br> </br>
   <br> </br>
-    <button v-on:click="kupiProizvod"> Kupovina Proizvoda </button>
+    <button v-on:click="kupiProizvod" class="btn"> Kupovina Proizvoda </button>
   </div>
   <br> </br>
   <br> </br>
 
   <div v-if="korisnik && korisnik.uloga === 'ADMINISTRATOR'" id="adminFunkcije">
   <h1>Za Administratore</h1>
-  <button v-on:click="getRecenzije">Sve Recenzije </button>
+  <button v-on:click="getRecenzije" class="btn">Sve Recenzije </button>
   <br> </br>
   <br> </br>
-  <button v-on:click="getPrijavaProfila">Sve Prijave Profila </button>
+  <button v-on:click="getPrijavaProfila"  class="btn">Sve Prijave Profila </button>
   </div>
 
 </template>
@@ -138,7 +139,67 @@ export default {
 </script>
 
 
-<style >
+<style>
+body {
+  background-color: #e7cfff;
+  margin: 0;
+  font-family: Arial, sans-serif;
+}
+
+#home {
+  text-align: center;
+  padding: 20px;
+}
+
+#home h1 {
+  color: #5c1054;
+}
+
+h2 {
+  color: #851179;
+}
+
+
+
+.buttons {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.btn {
+  background-color: #612f5c;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  margin: 10px 0;
+  text-decoration: none;
+  cursor: pointer;
+  border-radius: 5px;
+  font-size: 16px;
+}
+
+.btn:hover {
+  background-color: #851179;
+}
+
+#prodavciFunkcije,
+#kupciFunkcije,
+#adminFunkcije {
+  margin-top: 40px;
+}
+
+button {
+  margin: 10px 0;
+}
+</style>
+
+
+
+<!--style >
+
+
 body {
   background-color: #e7cfff; 
   margin: 0;
@@ -160,7 +221,7 @@ body {
   color: #851179;
 }
 
-</style>
+</style>     -->
 
 
 

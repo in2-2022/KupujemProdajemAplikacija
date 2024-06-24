@@ -1,16 +1,18 @@
 <template>
     <h1> Pretraga i filtriranje proizvoda </h1>
+    <br> </br>
+    <br> </br>
   
-    <button v-on:click="cena"> Filtriranje cena proizvoda </button>
+    <button class="btn-customm" v-on:click="cena"> Filtriranje cena proizvoda </button>
     <br> </br>
     <br> </br>
-    <button v-on:click="kategorija"> Pretraga proizvoda po kategoriji </button>
+    <button class="btn-customm" v-on:click="kategorija"> Pretraga proizvoda po kategoriji </button>
     <br> </br>
     <br> </br>
-    <button v-on:click="tipProdaje"> Pretraga proizvoda po tipu prodaje </button>
+    <button class="btn-customm" v-on:click="tipProdaje"> Pretraga proizvoda po tipu prodaje </button>
     <br> </br>
     <br> </br>
-    <button v-on:click="nazivOpis"> Pretraga po nazivu i opisu proizvoda </button>
+    <button class="btn-customm" v-on:click="nazivOpis"> Pretraga po nazivu i opisu proizvoda </button>
   </template>
   
   <script>
@@ -37,4 +39,35 @@
   },
   };
   </script>
+
+  <style>
+.button-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.btn-customm {
+  width: 20%;
+  padding: 8px;
+  margin: 8px 0;
+  font-size: 16px;
+  font-weight: 400;
+  color: #fff;
+  background-color: #8b5d8f; 
+  border: none;
+  border-radius: 5px;
+  transition: background-color 0.3s ease;
+  text-transform: uppercase;
+}
+
+.btn-customm:hover {
+  background-color: #c95591; 
+}
+
+.btn-customm:focus {
+  outline: none;
+}
+
+  </style>
   

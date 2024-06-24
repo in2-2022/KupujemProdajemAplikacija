@@ -1,26 +1,26 @@
 <template>
-    <h1>Welcome</h1>
+    <h1>WELCOME</h1>
       <img alt="User" src="../assets/shopping-cart1.png" width="350" height="300" />
     
      <br> </br>
   
-    <button v-on:click="login"> Login </button>
+    <button class="btn-custom" v-on:click="login"> Login </button>
     <!--<a type="button" href="/login" class="btn"> Login </a>-->
     <br> </br>
     <br> </br>
-    <button v-on:click="registracija"> Registracija </button>
+    <button class="btn-custom" v-on:click="registracija"> Registracija </button>
     <br> </br>
     <br> </br>
-    <button v-on:click="pregledSvihProizvoda"> Pregled svih proizvoda </button>
+    <button class="btn-custom" v-on:click="pregledSvihProizvoda"> Pregled svih proizvoda </button>
     <br> </br>
     <br> </br>
-    <button v-on:click="pretragaKategorija"> Pregled i pretraga kategorija </button>
+    <button class="btn-custom" v-on:click="pretragaKategorija"> Pregled i pretraga kategorija </button>
     <br> </br>
     <br> </br>
-    <button v-on:click="pretragaIFiltriranje"> Pretraga i filtriranje proizvoda </button>
+    <button class="btn-custom" v-on:click="pretragaIFiltriranje"> Pretraga i filtriranje proizvoda </button>
     <br> </br>
     <br> </br>
-    <a v-if="korisnik && korisnik.uloga" type="button" href="/home" class="btn">Home page</a>
+    <a v-if="korisnik && korisnik.uloga" class="home-link" href="/home" >Home page</a>
     <!--<button v-on:click="logout">Log out</button>-->
   </template>
   
@@ -95,7 +95,71 @@
 
 
 
-button {
+/*button {
   margin-top: 10px;
+}  */
+
+
+
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+
+.container {
+  max-width: 600px;
+  font-family: 'Roboto', Arial, sans-serif;
+}
+
+h1 {
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.button-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.btn-custom {
+  width: 50%;
+  padding: 8px;
+  margin: 8px 0;
+  font-size: 16px;
+  font-weight: 400;
+  color: #fff;
+  background-color: #db60d7; 
+  border: none;
+  border-radius: 5px;
+  transition: background-color 0.3s ease;
+  text-transform: uppercase;
+}
+
+.btn-custom:hover {
+  background-color: #c95591; 
+}
+
+.btn-custom:focus {
+  outline: none;
+}
+
+a.btn-custom {
+  text-decoration: none;
+  color: #fff;
+  display: inline-block;
+}
+
+
+.home-link {
+  color: #bf62de;
+  text-decoration: none;
+  margin: 8px 0;
+  font-size: 16px;
+  font-weight: 400;
+  transition: background-color 0.3s ease;
+}
+
+.home-link:hover {
+  background-color: #c95591; /* Pink color */
+  border-radius: 5px;
+  padding: 8px;
 }
 </style>

@@ -1,13 +1,15 @@
 <template>
+  <a type="button" href="/home" class="btnn">Home page</a>
+  <br> </br>
+  <br> </br>
+  <a type="button" href="/" class="btnn"> Welcome page</a>
 <div>
    <div id="sveRecenzije">
     <h1>Sve recenzije</h1>
     <br> </br>
-    <br> </br>
     <img alt="User" src="../assets/rating.png"  width="500" 
      height="300" />
       <br> </br>
-    <br> </br>
     <div class="container-recenzije">
       <table id="recenzije">
         <tr>

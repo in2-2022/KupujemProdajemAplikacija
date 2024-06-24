@@ -1,7 +1,14 @@
 <template>
+  <a type="button" href="/home" class="btnn">Home page</a>
+  <br> </br>
+  <br> </br>
+  <a type="button" href="/" class="btnn"> Welcome page</a>
   <div>
     <div id="svePrijave">
       <h1>Sve prijave</h1>
+      <img alt="User" src="../assets/argument1.png"  width="300" 
+     height="300" />
+     <br> </br>
       <div class="container-prijave">
         <table id="prijave">
           <tr>
@@ -72,6 +79,7 @@ export default {
         window.location.reload();
       } catch (err) {
         console.error(err);
+       // window.location.reload();
         alert("Something went wrong!");
       }
     },
