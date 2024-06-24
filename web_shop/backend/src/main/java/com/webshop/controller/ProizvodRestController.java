@@ -38,7 +38,7 @@ public class ProizvodRestController {
     @GetMapping("/api/proizvod/{pagenum}")
     public ResponseEntity<List<Proizvod>> getProizvod(
             @PathVariable(name = "pagenum") int pagenum,
-            @RequestParam(name = "pagesize", defaultValue = "10") int pageSize,
+            @RequestParam(name = "pagesize", defaultValue = "2") int pageSize,
             HttpSession session) {
         Pageable pageable = PageRequest.of(pagenum, pageSize);
         Page<Proizvod> page = proizvodService.pageable(pageable);

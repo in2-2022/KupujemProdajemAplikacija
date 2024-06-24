@@ -51,10 +51,10 @@
   <button v-on:click="mojiKupljeniProizvodi" class="btn">Moji Kupljeni Proizvodi </button>
   <br> </br>
   <br> </br>
-    <button v-on:click="kupiProizvod"> Kupovina Proizvoda </button>
+    <button v-on:click="kupiProizvod" class="btn"> Kupovina Proizvoda </button>
     <br> </br>
   <br> </br>
-  <button v-on:click="pregledRecenzijaKupac">Moje Recenzije Date Prodavcima</button>
+  <button v-on:click="pregledRecenzijaKupac" class="btn">Moje Recenzije Date Prodavcima</button>
   </div>
   <br> </br>
   <br> </br>
