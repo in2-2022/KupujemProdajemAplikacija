@@ -29,7 +29,7 @@ public class RecenzijaRestController {
     private KorisnikService korisnikService;
 
     @GetMapping(value = "/sve-recenzije",produces = MediaType.APPLICATION_JSON_VALUE)
-    public ResponseEntity<List<RecenzijaDto>> getPrijavaProfila(HttpSession httpSession){
+    public ResponseEntity<List<RecenzijaDto>> getRecenzije(HttpSession httpSession){
         Korisnik prijavljeniKorisnik = (Korisnik) httpSession.getAttribute("korisnik");
 
         if(prijavljeniKorisnik.getUloga()==Korisnik.Uloga.ADMINISTRATOR){
@@ -42,12 +42,12 @@ public class RecenzijaRestController {
                         prijavaProfila.getKorisnik_koji_podnosi_prijavu().getId(), prijavaProfila.getPrijavljeni_korisnik().getId(), prijavaProfila.getStatus()); */
 
                 if(recenzija.getKorisnik().getUloga()==Korisnik.Uloga.PRODAVAC){
-                    RecenzijaDto recenzijaDto=new RecenzijaDto(recenzija.getOcena(),recenzija.getKomentar(),recenzija.getDatumRecenzije(),
+                    RecenzijaDto recenzijaDto=new RecenzijaDto(recenzija.getId(),recenzija.getOcena(),recenzija.getKomentar(),recenzija.getDatumRecenzije(),
                             recenzija.getKorisnik().getId(), recenzija.getKupac().getId());
                     recenzijaDtos.add(recenzijaDto);
                 }else {
 
-                    RecenzijaDto recenzijaDto = new RecenzijaDto(recenzija.getOcena(),recenzija.getKomentar(),recenzija.getDatumRecenzije(),
+                    RecenzijaDto recenzijaDto = new RecenzijaDto(recenzija.getId(), recenzija.getOcena(),recenzija.getKomentar(),recenzija.getDatumRecenzije(),
                             recenzija.getKorisnik().getId(), recenzija.getProdavac().getId());
                     recenzijaDtos.add(recenzijaDto);
 
@@ -67,6 +67,7 @@ public class RecenzijaRestController {
 
         if(prijavljeniKorisnik!=null && prijavljeniKorisnik.getUloga()==Korisnik.Uloga.ADMINISTRATOR){
             Recenzija recenzija=recenzijaService.getById(id);
+            recenzija.setId(recenzijaDto.getId());
             recenzija.setOcena(recenzijaDto.getOcena());
             recenzija.setKomentar(recenzijaDto.getKomentar());
             recenzija.setDatumRecenzije(recenzijaDto.getDatum_recenzije());
@@ -90,7 +91,7 @@ public class RecenzijaRestController {
     }
 
     @DeleteMapping(value="/obrisi-recenziju/{id}")
-    public ResponseEntity<String> obrisiRecenziju(@PathVariable Long id, HttpSession httpSession) {
+    public ResponseEntity<String> obrisiRecenziju(@PathVariable(value = "id") Long id, HttpSession httpSession) {
 
         Korisnik prijavljeniKorisnik = (Korisnik) httpSession.getAttribute("korisnik");
         List<Recenzija> sve_recenzije=recenzijaService.findAll();

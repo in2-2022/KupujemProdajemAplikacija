@@ -130,10 +130,8 @@ export default {
             },
             tipProdaje: "",
             datum_objavljivanja: ""  ,
-            prodat: ""},
-
-           
-
+            prodat: ""
+      },
 
     };
   },

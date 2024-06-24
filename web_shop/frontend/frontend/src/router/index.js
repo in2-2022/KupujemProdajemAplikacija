@@ -15,6 +15,8 @@ import OceniKupcaView from '../views/OceniKupcaView.vue'
 import PregledRecenzijaKupcaView from '../views/PregledRecenzijaKupcaView.vue'
 import ProdavacRecenzijeKupcimaView from '../views/ProdavacRecenzijeKupcimaView.vue'
 import PrijaviKupcaView from '../views/PrijaviKupcaView.vue'
+import SveRecenzijeView from '../views/SveRecenzijeView.vue'
+import SvePrijaveView from '../views/SvePrijaveView.vue'
 
 import RegistracijaView from '../views/RegistracijaView.vue'
 import PocetnaStranicaView from '../views/PocetnaStranicaView.vue'
@@ -212,6 +214,18 @@ const routes = [
     path: '/kupac-pregled-mojih-recenzija',
     name: 'kupac-pregled-mojih-recenzij',
     component: KupacRecenzijeProdavcimaView
+  },
+
+  {
+    path: '/recenzije/sve-recenzije',
+    name: 'sve-recenzije',
+    component: SveRecenzijeView
+  },
+
+  {
+    path: '/prijave/sve-prijave',
+    name: 'sve-prijave',
+    component: SvePrijaveView
   }
 
 
