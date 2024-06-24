@@ -384,23 +384,55 @@ public class ProdavacRestController {
             return new ResponseEntity<>("Niste prodali ovaj proizvod ovom kupcu",HttpStatus.NOT_FOUND);
         }
 
+        boolean daoJeRecenziju=false;
+
+
+/*
         if(!proizvod.isRecenzija_prodavac()){
             return new ResponseEntity<>("Morate prvo oceniti kupca da bi videli njegovu recenziju",HttpStatus.FORBIDDEN);
         }
 
         if(!proizvod.isRecenzija_kupac()){
             return new ResponseEntity<>("Kupac nije dao recenziju",HttpStatus.EXPECTATION_FAILED);
-        }
+        }   */
 
-        RecenzijaDto recenzija_od_kupca=new RecenzijaDto();
-        List<Recenzija> recenzije_koje_je_kupac_dao_prodavcu=new ArrayList<>();
-        for(Recenzija r:recenzije_prodavca){
-            if(Objects.equals(r.getKorisnik().getId(), kupac.getId())){
-               recenzije_koje_je_kupac_dao_prodavcu.add(r);
+        for(Recenzija recenzija:recenzije){
+            if(Objects.equals(recenzija.getKorisnik().getId(), prijavljeniKorisnik.getId())  && recenzija.getKupac().getId()==kupac.getId()) {
+                daoJeRecenziju = true;
+                break;
             }
         }
 
+        if(!daoJeRecenziju){
+            return new ResponseEntity<>(HttpStatus.FORBIDDEN);
+        }
+
+       // RecenzijaDto recenzija_od_kupca=new RecenzijaDto();
+        List<Recenzija> recenzije_koje_je_kupac_dao_prodavcu=new ArrayList<>();
+
+        if(daoJeRecenziju) {
+            for (Recenzija r : recenzije_prodavca) {
+                if (Objects.equals(r.getKorisnik().getId(), kupac.getId())) {
+                    recenzije_koje_je_kupac_dao_prodavcu.add(r);
+                }
+            }
+        }
+
+        if(recenzije_koje_je_kupac_dao_prodavcu.isEmpty()){
+            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+        }
+
+        List<RecenzijaDto> recenzijeDto = new ArrayList<>();
+
         for(Recenzija r:recenzije_koje_je_kupac_dao_prodavcu){
+            RecenzijaDto recenzijaDto=new RecenzijaDto(r.getId(),r.getOcena(), r.getKomentar(), r.getDatumRecenzije(), r.getKorisnik().getId(),
+                    r.getProdavac().getId());
+
+            recenzijeDto.add(recenzijaDto);
+
+        }
+
+       /* for(Recenzija r:recenzije_koje_je_kupac_dao_prodavcu){
             if(prodatKupcu){
                 recenzija_od_kupca.setDatum_recenzije(r.getDatumRecenzije());
                 recenzija_od_kupca.setOcena(r.getOcena());
@@ -408,7 +440,7 @@ public class ProdavacRestController {
                 recenzija_od_kupca.setKorisnik_koji_je_dao_recenzijuId(r.getKorisnik().getId());
                 recenzija_od_kupca.setKorisnik_kome_je_data_recenzijaId(r.getProdavac().getId());
             }
-        }
+        }   */
 
 
 
@@ -426,7 +458,7 @@ public class ProdavacRestController {
             }
         }   */
 
-        return new ResponseEntity<>(recenzija_od_kupca,HttpStatus.OK);
+        return new ResponseEntity<>(recenzijeDto,HttpStatus.OK);
 
 
 

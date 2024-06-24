@@ -1,17 +1,17 @@
 <template>
- <div id="recenzijaKupca">
-    <h1>Recenzija kupca</h1>
+ <div id="recenzijeKupca">
+    <h1>Recenzije kupca</h1>
     <br> </br>
     <br> </br>
-    <div class="container-recenzija">
-      <table id="recenzija">
+    <div class="container-recenzije">
+      <table id="recenzije">
         <tr>
           <th>Ocena</th>
           <th>Komentar</th>
           <th>Datum recenzije</th>
           <th>Id korisnika koji je dao recenziju</th>
         </tr>
-        <tr>
+        <tr v-for="recenzija in recenzije" :key="recenzija.id">
           <td>{{ recenzija.ocena }}</td>
           <td>{{ recenzija.komentar }}</td>
           <td>{{ recenzija.datum_recenzije }}</td>
@@ -36,7 +36,7 @@ export default {
   data: function () {
     return {
       recenzija: {},
-      //recenzije:[],
+      recenzije:[],
     };
   },
 
@@ -46,7 +46,7 @@ export default {
     axios
         .get("http://localhost:8080/api/proizvod/" + proizvodId +"/pregled-recenzije-kupca/" + kupacId , { withCredentials: true })
         .then((res) => {
-            this.recenzija= res.data;
+            this.recenzije= res.data;
         })
     
        .catch((err) => {
@@ -54,9 +54,9 @@ export default {
             alert("Morate prvo oceniti kupca da bi videli njegovu recenziju");
           this.errorMessage = "Ne može";
         } else if(err.response && err.response.status === 404){
-            alert("Niste prodali ovaj proizvod ovom kupcu");
-          }  else if(err.response && err.response.status === 409){
-            alert("Niste prodali ovaj proizvod");
+            alert("Kupac nije dao recenzije");
+          }  else if(err.response && err.response.status === 403){
+            alert("Niste ocenili kupca");
           }  else if(err.response && err.response.status === 400){
             alert("Proizvod nije kupljen");
           } else if(err.response && err.response.status === 417){
@@ -74,7 +74,7 @@ export default {
 
 
 <style scoped>
-#recenzijaKupca h1 {
+#recenzijeKupca h1 {
   color: #6b2bd9;
 }
 
@@ -82,18 +82,18 @@ h3 {
   color: #6b2bd9;
 }
 
-.container-recenzija {
+.container-recenzije {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
 }
 
-#recenzija {
+#recenzije {
   width: 100%;
   border-collapse: collapse;
 }
 
-#recenzija th {
+#recenzije th {
   padding-top: 12px;
   padding-bottom: 12px;
   text-align: left;
@@ -101,17 +101,17 @@ h3 {
   color: white;
 }
 
-#recenzija td,
-#recenzija th {
+#recenzije td,
+#recenzije th {
   border: 1px solid #ddd;
   padding: 8px;
 }
 
-#recenzija tr:nth-child(even) {
+#recenzije tr:nth-child(even) {
   background-color: #f2f2f2;
 }
 
-#recenzija tr:hover {
+#recenzije tr:hover {
   background-color: #ddd;
 }
 </style>
