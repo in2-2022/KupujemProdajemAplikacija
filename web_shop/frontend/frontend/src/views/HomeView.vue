@@ -34,16 +34,27 @@
 
   <br> </br>
   <br> </br>
-  <button v-on:click="pregledRecenzija" class="btn">Moje Recenzije Date Kupcima</button>
+  <button v-on:click="pregledRecenzijaProdavac" class="btn">Moje Recenzije Date Kupcima</button>
   </div>
+
+  <br> </br>
+  <br> </br>
 
 
   <div v-if="korisnik && korisnik.uloga === 'KUPAC'" id="kupciFunkcije">
   <h1>Za Kupce</h1>
-   <button v-on:click="mojiKupljeniProizvodi" class="btn">Moji Kupljeni Proizvodi </button>
+
   <br> </br>
   <br> </br>
-    <button v-on:click="kupiProizvod" class="btn"> Kupovina Proizvoda </button>
+
+
+  <button v-on:click="mojiKupljeniProizvodi" class="btn">Moji Kupljeni Proizvodi </button>
+  <br> </br>
+  <br> </br>
+    <button v-on:click="kupiProizvod"> Kupovina Proizvoda </button>
+    <br> </br>
+  <br> </br>
+  <button v-on:click="pregledRecenzijaKupac">Moje Recenzije Date Prodavcima</button>
   </div>
   <br> </br>
   <br> </br>
@@ -53,7 +64,7 @@
   <button v-on:click="getRecenzije" class="btn">Sve Recenzije </button>
   <br> </br>
   <br> </br>
-  <button v-on:click="getPrijavaProfila"  class="btn">Sve Prijave Profila </button>
+  <button v-on:click="getPrijavaProfila" class="btn">Sve Prijave Profila </button>
   </div>
 
 </template>
@@ -110,6 +121,10 @@ export default {
       this.$router.push("/kupi-proizvod");
     },
 
+    pregledRecenzijaKupac:function () {
+      this.$router.push("/kupac-pregled-mojih-recenzija");
+    },
+
     logout:function(){
       axios
         .post("http://localhost:8080/api/korisnici/logout", {}, { withCredentials: true })
@@ -123,7 +138,7 @@ export default {
         });
     },
 
-    pregledRecenzija:function(){
+    pregledRecenzijaProdavac:function(){
       this.$router.push("/prodavac-pregled-mojih-recenzija");
     },
 
@@ -201,7 +216,7 @@ button {
 
 
 body {
-  background-color: #e7cfff; 
+  background-color: #e7cfff;
   margin: 0;
   font-family: Arial, sans-serif;
 }

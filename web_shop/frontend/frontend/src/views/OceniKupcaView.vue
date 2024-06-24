@@ -1,4 +1,7 @@
 <template>
+   <br> </br>
+    <br> </br>
+  
   <label for="ocena">Ocena:</label>
   <input v-model="recenzija.ocena" /> </br>
   <label for="komentar">Komentar:</label>

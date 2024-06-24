@@ -1,9 +1,6 @@
 package com.webshop.dto;
 
-import com.webshop.model.Kategorija;
-import com.webshop.model.Kupac;
-import com.webshop.model.Ponuda;
-import com.webshop.model.Proizvod;
+import com.webshop.model.*;
 
 import java.net.URL;
 import java.time.LocalDate;
@@ -27,6 +24,7 @@ public class ProizvodDto {
     private String prodavacKorisnickoIme;
 
     private Kupac kupac;
+    private Prodavac prodavac;
 
     public Kupac getKupac() {
         return kupac;
@@ -36,9 +34,19 @@ public class ProizvodDto {
         this.kupac = kupac;
     }
 
+    public void setProdavac(Prodavac prodavac) {
+        this.prodavac = prodavac;
+    }
     // private Long  kupacId;
 
 
+    public Prodavac getProdavac() {
+        return prodavac;
+    }
+
+    public String getProdavacKorisnickoIme() {
+        return prodavacKorisnickoIme;
+    }
 
     private Long id;
 

@@ -1,5 +1,11 @@
 <template>
 
+<a type="button" href="/home" class="btn">Home page</a>
+  <br> </br>
+  <br> </br>
+  <a type="button" href="/" class="btn"> Welcome page</a>
+
+
     <div id="sviMojiProizvodi">
    <h1>Moji kupljeni proizvodi</h1>
    <br> </br>
@@ -15,6 +21,9 @@
          <th>Tip prodaje</th>
          <th>Datum objavljivanja</th>
          <th>Oceni prodavca</th>
+         <th>Recenzija prodavca</th>
+         <th>Prijava prodavca</th>
+
 
        </tr>
        <tr v-for="proizvod in proizvodi" :key="proizvod.id">
@@ -26,9 +35,18 @@
          <td>{{ proizvod.tipProdaje }}</td>
          <td>{{ proizvod.datum_objavljivanja }}</td>
          
-        
+        <td>
         <button v-on:click="dodajOcenuProdavcu(proizvod)"> Oceni prodavca </button>
-  
+        </td>
+
+        <td>
+        <button v-on:click="recenzijaProdavca(proizvod)"> Recenzija prodavca </button>
+        </td>
+
+        <td>
+        <button v-on:click="prijavaProdavca(proizvod)"> Prijavi prodavca </button>
+      
+      </td>
        </tr>
 
      </table>
@@ -62,6 +80,7 @@ export default {
    axios
      .get("http://localhost:8080/api/moji-kupljeni-proizvodi",  { withCredentials: true })
      .then((res) => {
+      console.log(res.data);
        this.proizvodi = res.data;
      })
      
@@ -79,7 +98,18 @@ export default {
 
    dodajOcenuProdavcu(proizvod){
      this.$router.push("/oceni-prodavca/proizvod/?id=" + proizvod.id);
-   }
+   },
+
+   recenzijaProdavca(proizvod){
+    console.log(proizvod); 
+      
+        this.$router.push("/recenzija-prodavca/proizvod/" + proizvod.id + "/prodavac/" + proizvod.prodavac.id);
+      
+    },
+
+    prijavaProdavca(proizvod){
+      this.$router.push("/podnesi-prijavu/prodavac/" + proizvod.prodavac.korisnickoIme);
+    }
 
  }, 
 

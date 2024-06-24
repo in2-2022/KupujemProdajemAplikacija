@@ -37,6 +37,7 @@
           <td>{{ proizvod.datum_objavljivanja }}</td>
           <td>{{ proizvod.prodat ? 'DA' : 'NE' }}</td>
           <td>{{ proizvod.kupac ? proizvod.kupac.korisnickoIme : ''  }}</td>
+          
           <td v-if="proizvod.tipProdaje === 'AUKCIJA'">
               <button v-on:click="krajAukcije(proizvod)">Kraj Aukcije</button>
             </td>
