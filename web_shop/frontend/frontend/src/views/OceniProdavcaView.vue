@@ -39,8 +39,13 @@
             this.$router.push("/home");
           })
           .catch((err) => {
-            console.log(err);
-            alert("Something went wrong!");
+        if (err.response && err.response.status === 400) {
+            alert("Ocena mora biti od 1 do 5");
+          this.errorMessage = "Ne može";
+        }else{
+          console.log(err);
+          alert("Something went wrong!");
+        }
           });  
       },
       updateDatumRecenzije() {

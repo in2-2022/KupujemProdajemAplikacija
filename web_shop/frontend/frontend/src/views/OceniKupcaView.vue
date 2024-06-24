@@ -39,11 +39,16 @@ export default {
          // this.recenzija = res.data;
           alert("Uspesno ste ocenili ovog kupca");
           this.$router.push("/moji-proizvodi-na-prodaju");
-          window.location.reload();
+          //window.location.reload();
         })
         .catch((err) => {
+          if (err.response && err.response.status === 400) {
+            alert("Ocena mora biti od 1 do 5");
+          this.errorMessage = "Ne može";
+        }else{
           console.log(err);
           alert("Something went wrong!");
+        }
         });  
     },
     updateDatumRecenzije() {
