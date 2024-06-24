@@ -1,4 +1,7 @@
 <template>
+   <br> </br>
+    <br> </br>
+  
     <label for="ocena">Ocena:</label>
     <input v-model="recenzija.ocena" /> </br>
     <label for="komentar">Komentar:</label>
@@ -36,7 +39,8 @@
           .post("http://localhost:8080/api/proizvod/"+ this.$route.query.id + "/oceni-prodavca" , this.recenzija, { withCredentials: true })
           .then((res) => {
             console.log(res);
-            this.$router.push("/home");
+            alert("Uspesno");
+            this.$router.push("/moji-kupljeni-proizvodi");
           })
           .catch((err) => {
         if (err.response && err.response.status === 400) {

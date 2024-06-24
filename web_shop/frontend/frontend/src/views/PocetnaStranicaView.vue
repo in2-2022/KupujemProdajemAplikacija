@@ -22,6 +22,8 @@
     <br> </br>
     <a v-if="korisnik && korisnik.uloga" type="button" href="/home" class="btn">Home page</a>
     <!--<button v-on:click="logout">Log out</button>-->
+    <br> </br>
+    <br> </br>
   </template>
   
   <script>

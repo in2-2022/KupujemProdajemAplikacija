@@ -1,5 +1,11 @@
 <template>
 
+<a type="button" href="/home" class="btn">Home page</a>
+  <br> </br>
+  <br> </br>
+  <a type="button" href="/" class="btn"> Welcome page</a>
+
+
     <div id="sviMojiProizvodi">
    <h1>Proizvodi na Prodaju</h1>
    <br> </br>

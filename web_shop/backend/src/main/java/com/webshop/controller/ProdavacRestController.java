@@ -76,6 +76,7 @@ public class ProdavacRestController {
                 proizvodDto.setTipProdaje(proizvod.getTipProdaje());
                 proizvodDto.setDatum_objavljivanja(proizvod.getDatum_objavljivanja());
                 proizvodDto.setProdat(proizvod.isProdat());
+
                 if(proizvod.getKupac()!=null) {
                     proizvodDto.setKupac(proizvod.getKupac());
                 }

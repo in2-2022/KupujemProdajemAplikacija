@@ -33,7 +33,7 @@
 
   <br> </br>
   <br> </br>
-  <button v-on:click="pregledRecenzija">Moje Recenzije Date Kupcima</button>
+  <button v-on:click="pregledRecenzijaProdavac">Moje Recenzije Date Kupcima</button>
   </div>
 
   <br> </br>
@@ -51,6 +51,9 @@
   <br> </br>
   <br> </br>
     <button v-on:click="kupiProizvod"> Kupovina Proizvoda </button>
+    <br> </br>
+  <br> </br>
+  <button v-on:click="pregledRecenzijaKupac">Moje Recenzije Date Prodavcima</button>
   </div>
   <br> </br>
   <br> </br>
@@ -121,6 +124,10 @@ export default {
       this.$router.push("/kupi-proizvod");
     },
 
+    pregledRecenzijaKupac:function () {
+      this.$router.push("/kupac-pregled-mojih-recenzija");
+    },
+
     logout:function(){
       axios
         .post("http://localhost:8080/api/korisnici/logout", {}, { withCredentials: true })
@@ -134,7 +141,7 @@ export default {
         });
     },
 
-    pregledRecenzija:function(){
+    pregledRecenzijaProdavac:function(){
       this.$router.push("/prodavac-pregled-mojih-recenzija");
     },
 

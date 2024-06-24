@@ -41,7 +41,7 @@ export default {
         .then((res) => {
           console.log(res);
          // this.prijavaProfila = res.data;
-          alert("Uspesno ste ocenili ovog kupca");
+          alert("Uspesno ste prijavili ovog kupca");
           this.$router.push("/moji-proizvodi-na-prodaju");
           //window.location.reload();
         })
