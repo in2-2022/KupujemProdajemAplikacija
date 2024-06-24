@@ -33,14 +33,17 @@
 
   <br> </br>
   <br> </br>
-  <button v-on:click="logout">Log out</button>
+
   <button v-on:click="pregledRecenzija">Moje Recenzije Date Kupcima</button>
   </div>
+
+  <br> </br>
+  <br> </br>
 
 
   <div v-if="korisnik && korisnik.uloga === 'KUPAC'" id="kupciFunkcije">
   <h1>Za Kupce</h1>
-  </div>
+ 
   <br> </br>
   <br> </br>
 
@@ -50,7 +53,9 @@
   <br> </br>
 
   <button v-on:click="kupiProizvod"> Kupovina proizvoda </button>
-
+  <br> </br>
+  <br> </br>
+</div>
 
   <div v-if="korisnik && korisnik.uloga === 'ADMINISTRATOR'" id="adminFunkcije">
   <h1>Za Administratore</h1>
