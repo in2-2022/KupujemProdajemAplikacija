@@ -30,6 +30,8 @@ import OceniProdavcaView from '../views/OceniProdavcaView.vue'
 import MojiKupljeniProizvodiView from '../views/MojiKupljeniProizvodiView.vue'
 import KupiProizvodView from '../views/KupiProizvodView.vue'
 import DajPonuduView from '../views/DajPonuduView.vue'
+import KupacRecenzijeProdavcimaView from '../views/KupacRecenzijeProdavcimaView.vue'
+import PregledRecenzijaProdavcaView from '../views/PregledRecenzijaProdavcaView.vue'
 
 const routes = [
   {
@@ -170,7 +172,7 @@ const routes = [
 
   {
     path: '/prodavac-pregled-mojih-recenzija',
-    name: '/prodavac-pregled-mojih-recenzij',
+    name: 'prodavac-pregled-mojih-recenzij',
     component: ProdavacRecenzijeKupcimaView
   },
   {
@@ -192,6 +194,17 @@ const routes = [
     path: '/daj-ponudu/proizvod',
     name: 'daj-ponudu',
     component: DajPonuduView
+  },
+  {
+    path: '/recenzija-prodavca/proizvod/:proizvodId/kupac/:kupacId',
+    name: 'recenzija-prodavca',
+    component: PregledRecenzijaProdavcaView
+  },
+
+  {
+    path: '/kupac-pregled-mojih-recenzija',
+    name: 'kupac-pregled-mojih-recenzij',
+    component: KupacRecenzijeProdavcimaView
   }
 
 

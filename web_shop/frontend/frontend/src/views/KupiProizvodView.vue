@@ -96,7 +96,7 @@ export default {
     },
     
     dajPonudu(proizvod){
-      this.$router.push("/daj-ponudu/proizvod/?id=" + proizvod.id);
+      this.$router.push("/daj-ponudu/proizvod?id=" + proizvod.id);
     }
 
  }, 
